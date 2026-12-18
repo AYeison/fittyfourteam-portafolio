@@ -16,10 +16,29 @@
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <!-- Fondo topográfico: retícula técnica con parallax de ratón a dos profundidades -->
+  <!-- Fondo topográfico: curvas de nivel en SVG con parallax de ratón a dos profundidades.
+       Cada capa deriva horizontalmente un periodo completo de la onda (bucle perfecto). -->
   <div class="topo" aria-hidden="true">
-    <div class="topo-layer topo-far" data-parallax="0.35"></div>
-    <div class="topo-layer topo-near" data-parallax="0.7"></div>
+    <svg class="topo-layer topo-far" data-parallax="0.35" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g class="drift drift-slow">
+        <path d="M-480 110 q60 -18 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0
+      M-480 230 q60 26 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0
+      M-480 350 q60 -14 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0
+      M-480 470 q60 30 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0
+      M-480 590 q60 -20 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0
+      M-480 710 q60 24 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0
+      M-480 830 q60 -16 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" />
+      </g>
+    </svg>
+    <svg class="topo-layer topo-near" data-parallax="0.7" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g class="drift drift-fast">
+        <path d="M-320 160 q80 -36 160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0
+      M-320 340 q80 24 160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0
+      M-320 520 q80 -44 160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0
+      M-320 700 q80 28 160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0
+      M-320 845 q80 -20 160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0" />
+      </g>
+    </svg>
   </div>
 
   <header class="site-header">
@@ -58,7 +77,7 @@
         <p class="hero-sub" data-hero>Demos · Experiencias Web · 2026</p>
       </div>
       <div class="hero-cue mono" aria-hidden="true">
-        <span class="cue-label">01 / Recepción</span>
+        <span class="cue-label">Recepción</span>
         <span class="cue-line"></span>
       </div>
     </section>
@@ -66,7 +85,6 @@
     <!-- Estudio -->
     <section class="studio" id="estudio" aria-labelledby="estudio-title">
       <div class="section-head">
-        <span class="mono section-index">02 / Estudio</span>
         <h2 class="section-title" id="estudio-title">Un equipo pequeño,<br />piezas a escala completa</h2>
         <p class="section-note">
           54 ESTUDIO diseña y construye experiencias web de principio a fin:
@@ -101,7 +119,6 @@
     <!-- Tecnologías -->
     <section class="tech" id="tecnologias" aria-labelledby="tech-title">
       <div class="section-head">
-        <span class="mono section-index">03 / Tecnologías</span>
         <h2 class="section-title" id="tech-title">Herramientas que ya dominamos</h2>
         <p class="section-note">Elegimos por problema, no por moda. Estas son las que aparecen una y otra vez en nuestro trabajo.</p>
       </div>
@@ -137,7 +154,6 @@
     <!-- Proceso -->
     <section class="process" id="proceso" aria-labelledby="proceso-title">
       <div class="section-head">
-        <span class="mono section-index">04 / Proceso</span>
         <h2 class="section-title" id="proceso-title">Cuatro pasos, sin cajas negras</h2>
       </div>
       <ol class="steps">
@@ -168,7 +184,6 @@
     <!-- Demos -->
     <section class="demos" id="demos" aria-labelledby="demos-title">
       <div class="section-head">
-        <span class="mono section-index">05 / Demos</span>
         <h2 class="section-title" id="demos-title">Piezas abiertas, listas para recorrer</h2>
         <p class="section-note">Vistas en vivo dentro de cada tarjeta. Cada demo es autocontenida y está acreditada al estudio.</p>
       </div>
@@ -247,7 +262,6 @@
     <!-- Marcas (contenido de ejemplo: sustituir por clientes reales) -->
     <section class="brands" id="marcas" aria-labelledby="marcas-title">
       <div class="section-head">
-        <span class="mono section-index">06 / Marcas</span>
         <h2 class="section-title" id="marcas-title">Dónde queremos estar</h2>
         <p class="section-note">Espacio reservado para los clientes del estudio.</p>
       </div>
@@ -263,7 +277,6 @@
     <!-- Reviews (contenido de ejemplo: sustituir por testimonios reales) -->
     <section class="reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="section-head">
-        <span class="mono section-index">07 / Reviews</span>
         <h2 class="section-title" id="reviews-title">Lo que dirán quienes trabajen con nosotros</h2>
       </div>
       <p class="demo-flag mono" data-reveal>Contenido de ejemplo — pendiente de testimonios reales</p>
@@ -292,7 +305,6 @@
     <!-- Fundador -->
     <section class="founder" id="fundador" aria-labelledby="founder-title">
       <div class="section-head">
-        <span class="mono section-index">08 / Fundador</span>
         <h2 class="section-title" id="founder-title">Quién está detrás</h2>
       </div>
       <div class="founder-card" data-reveal>
@@ -329,7 +341,6 @@
     <!-- FAQ -->
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="section-head">
-        <span class="mono section-index">09 / Preguntas</span>
         <h2 class="section-title" id="faq-title">Antes de escribirnos</h2>
       </div>
       <div class="faq-list" data-reveal>
@@ -359,7 +370,6 @@
 
     <!-- Contacto -->
     <section class="contact" id="contacto" aria-labelledby="contacto-title">
-      <span class="mono section-index">10 / Contacto</span>
       <h2 class="section-title" id="contacto-title">¿Una pieza así para<br />tu producto?</h2>
       <p class="section-note">
         Cuota abierta por trimestre. Se responde en menos de dos días laborables.

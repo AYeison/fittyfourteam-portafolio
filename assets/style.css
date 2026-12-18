@@ -75,28 +75,29 @@ img { height: auto; }
 .topo-layer {
   position: absolute;
   inset: -12%;
-  background-image:
-    linear-gradient(var(--line-soft) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
-  background-size: 96px 96px;
+  width: 124%;
+  height: 124%;
   will-change: transform;
 }
 
-.topo-near {
-  background-size: 24px 24px;
-  opacity: 0.35;
-  inset: -18%;
+.topo-layer path {
+  fill: none;
+  stroke: rgba(110, 117, 130, 0.14);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
 }
 
-/* Deriva lenta de la retícula: fondo vivo pero casi imperceptible.
-   Se anima background-position para no pisar el transform del parallax JS. */
-.topo-far { animation: drift 26s linear infinite; }
-.topo-near { animation: drift 14s linear infinite; }
+.topo-near path { stroke: rgba(110, 117, 130, 0.22); }
 
-@keyframes drift {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: 96px 96px, 96px 96px; }
-}
+/* Deriva horizontal de las curvas: un periodo exacto de la onda por ciclo
+   (240px lejos, 320px cerca) para un bucle sin costura. Se anima el <g>
+   interior para no pisar el transform del parallax JS sobre el <svg>. */
+.drift { will-change: transform; }
+.drift-slow { animation: drift-far 42s linear infinite; }
+.drift-fast { animation: drift-near 26s linear infinite; }
+
+@keyframes drift-far { to { transform: translateX(-240px); } }
+@keyframes drift-near { to { transform: translateX(-320px); } }
 
 /* ---- header ---- */
 
@@ -194,7 +195,7 @@ section { scroll-margin-top: 72px; }
   margin-top: 28px;
   color: var(--meta);
   font-size: 15px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
 }
 
 .hero-cue {
@@ -204,7 +205,7 @@ section { scroll-margin-top: 72px; }
   display: flex;
   align-items: center;
   gap: 14px;
-  color: var(--meta-brand); /* label grande: AA-large con 4.19:1 */
+  color: var(--meta);
 }
 
 .cue-line {
@@ -361,6 +362,8 @@ section { scroll-margin-top: 72px; }
   align-items: center;
   justify-content: center;
   gap: 14px;
+  padding: 24px;
+  text-align: center;
   background: var(--surface-2);
   transition: opacity 0.6s ease;
 }
@@ -602,7 +605,7 @@ section { scroll-margin-top: 72px; }
   font-weight: 700;
   font-size: 15px;
   letter-spacing: 0.18em;
-  color: var(--meta-brand);
+  color: var(--meta);
 }
 
 .review-grid {
@@ -678,7 +681,7 @@ section { scroll-margin-top: 72px; }
 
 /* ---- FAQ ---- */
 
-.faq-list { border-top: 1px solid var(--line); }
+.faq-list { border-top: 1px solid var(--line); padding-top: 12px; }
 
 .faq-item { border-bottom: 1px solid var(--line); }
 
@@ -689,7 +692,7 @@ section { scroll-margin-top: 72px; }
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding: 22px 4px;
+  padding: 22px 12px;
   font-family: var(--display);
   font-weight: 500;
   font-size: 17px;
@@ -716,7 +719,7 @@ section { scroll-margin-top: 72px; }
   font-size: 15px;
   line-height: 1.7;
   max-width: 68ch;
-  padding: 0 4px 24px;
+  padding: 0 12px 24px;
 }
 
 /* ---- responsive ---- */
