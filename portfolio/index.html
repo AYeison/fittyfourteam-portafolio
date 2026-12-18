@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Recreaciones de proyectos — 54 ESTUDIO</title>
-  <meta name="description" content="Carrusel de recreaciones de proyectos web antiguos: sitios estáticos completos mostrados en mockups de dispositivo." />
+  <meta name="description" content="Escena de proyectos recreados: cada sitio se explora en vivo dentro de un mockup de dispositivo, con cambio de página y de vista." />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0D0D0D" />
   <link rel="icon" type="image/png" href="../assets/brand/liv-isotipo-white.png" />
@@ -14,32 +14,52 @@
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#carrusel">Saltar al carrusel</a>
+  <a class="skip-link" href="#escenario">Saltar a la escena</a>
+
+  <!-- Lavado de color por proyecto: el acento del sitio activo tiñe el fondo -->
+  <div class="stage-wash" aria-hidden="true"></div>
+  <div class="stage-grid" aria-hidden="true"></div>
 
   <header class="site-header">
     <a class="back-link" href="../index.html">← 54 ESTUDIO</a>
     <div class="header-title">
       <h1>Recreaciones de proyectos</h1>
-      <p>Sitios estáticos reconstruidos a partir de capturas · navega cada uno dentro del mockup</p>
+      <p>Sitios estáticos reconstruidos a partir de capturas · explóralos en vivo</p>
     </div>
-    <label class="autoplay-toggle">
-      <input type="checkbox" id="autoplay" />
-      <span>Autoplay</span>
-    </label>
+    <a class="header-link" href="https://github.com/AYeison/fittyfourteam-portafolio" target="_blank" rel="noreferrer">GitHub</a>
   </header>
 
-  <main id="carrusel">
-    <div class="carousel" aria-roledescription="carrusel" aria-label="Proyectos recreados">
-      <button class="c-arrow prev" id="prev" aria-label="Proyecto anterior">←</button>
+  <main class="stage" id="escenario" aria-label="Proyectos recreados">
+    <!-- Riel de proyectos: la lista vertical de "personajes" -->
+    <nav class="rail" id="rail" aria-label="Elegir proyecto"></nav>
 
-      <div class="c-viewport">
-        <div class="c-track" id="track"><!-- slides generadas por assets/app.js --></div>
+    <!-- Escenario del proyecto activo -->
+    <section class="view" id="view" aria-live="polite">
+      <div class="view-info">
+        <span class="view-tag mono" id="view-tag"></span>
+        <h2 class="view-name" aria-live="polite"><span class="name-line" id="view-name"></span></h2>
+        <span class="view-rule" aria-hidden="true"></span>
+        <p class="view-desc" id="view-desc"></p>
+        <a class="view-link" id="view-link" href="#" target="_blank" rel="noreferrer">Abrir sitio completo <span aria-hidden="true">↗</span></a>
+        <div class="view-controls">
+          <div class="ctrl-group" id="device-group" role="group" aria-label="Dispositivo"></div>
+          <div class="ctrl-group" id="page-group" role="group" aria-label="Página del sitio"></div>
+        </div>
       </div>
 
-      <button class="c-arrow next" id="next" aria-label="Proyecto siguiente">→</button>
-    </div>
+      <div class="view-stage-wrap" id="stage-wrap">
+        <div class="mock-stage" id="mock-stage">
+          <iframe id="mock-frame" title="Vista en vivo del proyecto" tabindex="0"></iframe>
+        </div>
+      </div>
+    </section>
 
-    <div class="c-dots" id="dots" role="tablist" aria-label="Ir a proyecto"></div>
+    <!-- Flechas al estilo de selección de personaje -->
+    <div class="view-arrows">
+      <button class="arrow" id="prev" aria-label="Proyecto anterior">‹</button>
+      <span class="arrow-index mono" id="arrow-index">01 / 04</span>
+      <button class="arrow" id="next" aria-label="Proyecto siguiente">›</button>
+    </div>
   </main>
 
   <footer class="site-footer">
