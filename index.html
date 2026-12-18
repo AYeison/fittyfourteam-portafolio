@@ -22,6 +22,37 @@
     <canvas class="topo-canvas"></canvas>
   </div>
 
+  <!-- Intro del logo (storyboard 3.5s): la activa main.js solo si hay GSAP
+       y no hay reduced-motion; sin JS nunca aparece -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-stage" id="intro-stage">
+      <svg class="intro-mark" viewBox="88 30 270 160" fill="none" aria-hidden="true">
+        <!-- Anillos de expansión de la chispa -->
+        <circle class="intro-ring" cx="210" cy="70" r="26" stroke="#00D2C4" stroke-width="1.5" opacity="0"/>
+        <circle class="intro-ring" cx="210" cy="70" r="26" stroke="#6E7582" stroke-width="1" opacity="0"/>
+        <circle class="intro-ring" cx="210" cy="70" r="26" stroke="#00D2C4" stroke-width="1" opacity="0"/>
+        <!-- Marcas de registro del unveil -->
+        <g class="intro-ticks" stroke="#6E7582" stroke-width="2" stroke-linecap="round">
+          <line x1="100" y1="70" x2="88" y2="70"/>
+          <line x1="118" y1="34" x2="118" y2="46"/>
+          <line x1="330" y1="52" x2="342" y2="40"/>
+          <line x1="352" y1="168" x2="340" y2="168"/>
+        </g>
+        <!-- Símbolo LiV: trazos monolinea redondeados -->
+        <g class="intro-sym" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+          <path class="p-L" d="M118 58 L118 148 Q118 168 138 168 L178 168" stroke-width="26"/>
+          <path class="p-dash" d="M140 112 L172 112" stroke-width="16"/>
+          <path class="p-i" d="M210 104 L210 168" stroke-width="26"/>
+          <path class="p-V" d="M236 58 L282 168 L328 58" stroke-width="26"/>
+          <path class="p-Vswoosh" d="M236 58 L282 168 L328 58" stroke="#00D2C4" stroke-width="6"/>
+        </g>
+        <circle class="intro-dot" cx="210" cy="70" r="14" fill="#FFFFFF"/>
+        <circle class="intro-dotglow" cx="210" cy="70" r="14" fill="#00D2C4" opacity="0"/>
+      </svg>
+      <div class="intro-word"><span id="intro-word">54 ESTUDIO</span></div>
+    </div>
+  </div>
+
   <header class="site-header">
     <a class="brand-lockup" href="#contenido" aria-label="54 ESTUDIO — inicio">
       <!-- Isotipo LiV real (PNG del brand kit; proporción 1:1) -->
