@@ -201,87 +201,6 @@
     watch(dotLinks)
   }
 
-  if (reduced || !window.gsap) return
-
-  gsap.registerPlugin(ScrollTrigger)
-
-  // Entrada del hero: el isotipo entra con escala, las palabras suben tras
-  // su máscara, la línea de la señal se dibuja al final. El estado inicial
-  // (oculto) lo pone el CSS bajo html.anim: así no hay destello entre el
-  // primer paint y la animación. Los tweens terminan en el estado final y
-  // limpian el transform; la opacidad inline (1) queda y pisa la del CSS.
-  gsap
-    .timeline({ defaults: { ease: 'power3.out' } })
-    .fromTo(
-      '.hero-mark',
-      { y: 24, scale: 0.94 },
-      { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'power2.out', clearProps: 'transform' }
-    )
-    .to('.word-line', { y: 0, duration: 1.0, stagger: 0.14 }, '-=0.55')
-    .fromTo(
-      '[data-hero]:not(.hero-mark)',
-      { y: 14, filter: 'blur(6px)' },
-      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, clearProps: 'transform,filter' },
-      '-=0.45'
-    )
-    .to('.hero-rule', { scaleX: 1, duration: 0.8, ease: 'power2.inOut' }, '-=0.4')
-    .to('.hero-cue', { opacity: 1, duration: 0.6 }, '-=0.4')
-    .to(
-      '.cue-line',
-      { scaleX: 1, transformOrigin: 'left center', duration: 0.7, ease: 'power2.inOut' },
-      '<'
-    )
-
-  // Reveals de cards/filas: el CSS los tiene en opacity 0 (html.anim) hasta
-  // que entran en viewport; aquí solo se anima hacia el estado visible. Con
-  // .from el elemento se pintaba visible y luego saltaba a oculto (destello).
-  ScrollTrigger.batch('[data-reveal]', {
-    start: 'top 86%',
-    once: true,
-    onEnter: (els) => {
-      gsap.fromTo(
-        els,
-        { y: 44, scale: 0.985 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          stagger: 0.09,
-          duration: 0.9,
-          ease: 'power3.out',
-          clearProps: 'transform',
-        }
-      )
-    },
-  })
-
-  // Titulares de sección: suben desenfocándose hacia el foco (blur solo en
-  // unos pocos elementos y por una pasada corta; el cuerpo nunca se anima
-  // con blur)
-  ScrollTrigger.batch('.section-head', {
-    start: 'top 88%',
-    once: true,
-    onEnter: (els) => {
-      els.forEach((el) => {
-        const title = el.querySelector('.section-title')
-        const tl = gsap.timeline()
-        tl.fromTo(
-          el,
-          { y: 30 },
-          { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform' }
-        )
-        if (title) {
-          tl.fromTo(
-            title,
-            { filter: 'blur(10px)' },
-            { filter: 'blur(0px)', duration: 1.0, ease: 'power2.out', clearProps: 'filter' },
-            0
-          )
-        }
-      })
-    },
-  })
-
   // ------------------------------------------------------------------
   // Carrusel 3D de demos: el centro de frente, los vecinos girados en
   // profundidad. Los iframes cargan solo cuando la tarjeta es centro o
@@ -297,13 +216,32 @@
     let dragMoved = false
     const pad = (n) => String(n).padStart(2, '0')
 
+    // Los iframes solo piden src cuando la sección está cerca del viewport:
+    // abrir la página no dispara cuatro cargas de golpe
+    let reelSeen = false
     const loadAround = (i) => {
+      if (!reelSeen) return
       items.forEach((el, j) => {
         if (Math.abs(j - i) <= 1) {
           const f = el.querySelector('iframe')
           if (f && !f.src && f.dataset.src) f.src = f.dataset.src
         }
       })
+    }
+
+    if ('IntersectionObserver' in window) {
+      const reelIO = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            reelSeen = true
+            loadAround(reelIdx)
+            reelIO.disconnect()
+          }
+        })
+      }, { rootMargin: '600px 0px' })
+      reelIO.observe(reelTrack)
+    } else {
+      reelSeen = true
     }
 
     const layoutReel = () => {
@@ -426,4 +364,86 @@
       if (Math.abs(dy) >= 60) step(dy > 0 ? 1 : -1)
     }, { passive: true })
   }
+
+  if (reduced || !window.gsap) return
+
+  gsap.registerPlugin(ScrollTrigger)
+
+  // Entrada del hero: el isotipo entra con escala, las palabras suben tras
+  // su máscara, la línea de la señal se dibuja al final. El estado inicial
+  // (oculto) lo pone el CSS bajo html.anim: así no hay destello entre el
+  // primer paint y la animación. Los tweens terminan en el estado final y
+  // limpian el transform; la opacidad inline (1) queda y pisa la del CSS.
+  gsap
+    .timeline({ defaults: { ease: 'power3.out' } })
+    .fromTo(
+      '.hero-mark',
+      { y: 24, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'power2.out', clearProps: 'transform' }
+    )
+    .to('.word-line', { y: 0, duration: 1.0, stagger: 0.14 }, '-=0.55')
+    .fromTo(
+      '[data-hero]:not(.hero-mark)',
+      { y: 14, filter: 'blur(6px)' },
+      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, clearProps: 'transform,filter' },
+      '-=0.45'
+    )
+    .to('.hero-rule', { scaleX: 1, duration: 0.8, ease: 'power2.inOut' }, '-=0.4')
+    .to('.hero-cue', { opacity: 1, duration: 0.6 }, '-=0.4')
+    .to(
+      '.cue-line',
+      { scaleX: 1, transformOrigin: 'left center', duration: 0.7, ease: 'power2.inOut' },
+      '<'
+    )
+
+  // Reveals de cards/filas: el CSS los tiene en opacity 0 (html.anim) hasta
+  // que entran en viewport; aquí solo se anima hacia el estado visible. Con
+  // .from el elemento se pintaba visible y luego saltaba a oculto (destello).
+  ScrollTrigger.batch('[data-reveal]', {
+    start: 'top 86%',
+    once: true,
+    onEnter: (els) => {
+      gsap.fromTo(
+        els,
+        { y: 44, scale: 0.985 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          stagger: 0.09,
+          duration: 0.9,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        }
+      )
+    },
+  })
+
+  // Titulares de sección: suben desenfocándose hacia el foco (blur solo en
+  // unos pocos elementos y por una pasada corta; el cuerpo nunca se anima
+  // con blur)
+  ScrollTrigger.batch('.section-head', {
+    start: 'top 88%',
+    once: true,
+    onEnter: (els) => {
+      els.forEach((el) => {
+        const title = el.querySelector('.section-title')
+        const tl = gsap.timeline()
+        tl.fromTo(
+          el,
+          { y: 30 },
+          { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform' }
+        )
+        if (title) {
+          tl.fromTo(
+            title,
+            { filter: 'blur(10px)' },
+            { filter: 'blur(0px)', duration: 1.0, ease: 'power2.out', clearProps: 'filter' },
+            0
+          )
+        }
+      })
+    },
+  })
+
 })()
