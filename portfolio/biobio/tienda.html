@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tienda — BIOBIO Technology</title>
+<meta name="description" content="BIOBIO Technology Service Computacional — tienda de tecnología y accesorios (recreación estática)." />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html">
+    <span class="mark">B</span>
+    <span>Biobio<small>Technology Service</small></span>
+  </a>
+  <nav class="main-nav" aria-label="Principal">
+    <a href="tienda.html" class="active">Tienda</a>
+    <a href="producto.html">Productos</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+  <form class="search" role="search" onsubmit="return false">
+    <input type="search" placeholder="¿Qué estás buscando?" aria-label="Buscar" />
+    <button aria-label="Buscar">⌕</button>
+  </form>
+  <div class="header-actions">
+    <button class="theme-toggle" aria-label="Cambiar tema claro/oscuro"></button>
+    <a class="cart" href="#" aria-label="Carrito de compras">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l3 13h11l3-9H6"/></svg>
+      <span class="badge">0</span>
+    </a>
+  </div>
+</header>
+
+<div class="shop-layout">
+  <aside class="filters">
+  <h3>Precio</h3>
+  <form data-price-filter>
+    <div class="price-row"><span class="chip">Min</span><input name="min" inputmode="numeric" /></div>
+    <div class="price-row"><span class="chip">Max</span><input name="max" inputmode="numeric" /></div>
+    <button class="filter-btn" type="submit">Filtrar</button>
+  </form>
+  <h3 style="margin-top:20px">Categorías</h3>
+  <ul class="cat-list"><li><a href="#" data-cat-link="accesorios">Accesorios</a></li><li><a href="#" data-cat-link="otros">Ampolletas</a></li><li><a href="#" data-cat-link="audifonos">Audífonos</a></li><li><a href="#" data-cat-link="otros">Cámaras de Seguridad</a></li><li><a href="#" data-cat-link="otros">Cámaras IP</a></li><li><a href="#" data-cat-link="focos">Focos</a></li><li><a href="#" data-cat-link="gamer">Gamer</a></li><li><a href="#" data-cat-link="otros">Iluminación</a></li><li><a href="#" data-cat-link="impresoras">Impresoras</a></li><li><a href="#" data-cat-link="otros">Luz Calida</a></li><li><a href="#" data-cat-link="otros">Luz Fría</a></li><li><a href="#" data-cat-link="mouse">Mouse</a></li></ul>
+</aside>
+  <div>
+    <span class="chip">Todos</span>
+    <div class="product-grid">
+<article class="product" data-price="15900" data-cat="mouse"><div class="ph"><svg viewBox="0 0 64 64" fill="none"><rect x="18" y="10" width="28" height="44" rx="14" fill="#5f8a96"/><line x1="32" y1="16" x2="32" y2="26" stroke="#22303a" stroke-width="3"/><rect x="24" y="4" width="16" height="8" rx="3" fill="#8fb7c2"/></svg></div><div class="body"><span class="price">$15.900</span><span class="off">11% de rebaja</span><p class="desc">Mouse wifi gaming ultra sonico solo para pros</p><a class="add" href="producto.html?id=mouse-gaming">Añadir</a></div></article>
+<article class="product" data-price="17900" data-cat="audifonos"><div class="ph"><svg viewBox="0 0 64 64" fill="none"><path d="M12 40V32a20 20 0 0 1 40 0v8" stroke="#e58fb1" stroke-width="6" stroke-linecap="round"/><rect x="8" y="38" width="12" height="18" rx="6" fill="#f4a7c3"/><rect x="44" y="38" width="12" height="18" rx="6" fill="#f4a7c3"/><circle cx="22" cy="22" r="4" fill="#f2b8cd"/><circle cx="42" cy="22" r="4" fill="#f2b8cd"/></svg></div><div class="body"><span class="price">$17.900</span><span class="off">10% de rebaja</span><p class="desc">Audífonos monster RGB con orejas de gato</p><a class="add" href="producto.html?id=audifonos-monster">Añadir</a></div></article>
+<article class="product" data-price="5900" data-cat="focos"><div class="ph"><svg viewBox="0 0 64 64" fill="none"><rect x="12" y="14" width="40" height="40" rx="6" fill="#f4f6f7" stroke="#c9d4da" stroke-width="2"/><rect x="20" y="22" width="24" height="24" fill="#eef4f6" stroke="#c9d4da"/><rect x="26" y="56" width="12" height="6" fill="#c9d4da"/></svg></div><div class="body"><span class="price">$5.900</span><span class="off">34% de rebaja</span><p class="desc">Foco 24w luz fria sobrepuesto cuadrado</p><a class="add" href="producto.html?id=foco-24-fria">Añadir</a></div></article>
+<article class="product" data-price="6900" data-cat="focos"><div class="ph"><span class="flag-soldout">AGOTADO</span><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#f4f6f7" stroke="#c9d4da" stroke-width="2"/><circle cx="32" cy="32" r="12" fill="#eef4f6" stroke="#c9d4da"/><rect x="26" y="56" width="12" height="6" fill="#c9d4da"/></svg></div><div class="body"><span class="price">$6.900</span><p class="desc">Foco 18w luz fria sobrepuesto redondo</p><span class="stock-note">Agotado temporalmente</span><button class="add" disabled>Añadir</button></div></article>
+<article class="product" data-price="4900" data-cat="focos"><div class="ph"><svg viewBox="0 0 64 64" fill="none"><rect x="12" y="14" width="40" height="40" rx="6" fill="#f4f6f7" stroke="#c9d4da" stroke-width="2"/><rect x="20" y="22" width="24" height="24" fill="#eef4f6" stroke="#c9d4da"/><rect x="26" y="56" width="12" height="6" fill="#c9d4da"/></svg></div><div class="body"><span class="price">$4.900</span><p class="desc">Foco 12w luz fria sobrepuesto cuadrado</p><a class="add" href="producto.html?id=foco-12-fria">Añadir</a></div></article>
+<article class="product" data-price="3900" data-cat="focos"><div class="ph"><svg viewBox="0 0 64 64" fill="none"><rect x="12" y="14" width="40" height="40" rx="6" fill="#f4f6f7" stroke="#c9d4da" stroke-width="2"/><rect x="20" y="22" width="24" height="24" fill="#eef4f6" stroke="#c9d4da"/><rect x="26" y="56" width="12" height="6" fill="#c9d4da"/></svg></div><div class="body"><span class="price">$3.900</span><p class="desc">Foco 6w luz fria sobrepuesto cuadrado</p><a class="add" href="producto.html?id=foco-6-fria">Añadir</a></div></article>
+<article class="product" data-price="3900" data-cat="focos"><div class="ph"><svg viewBox="0 0 64 64" fill="none"><rect x="12" y="14" width="40" height="40" rx="6" fill="#f4f6f7" stroke="#c9d4da" stroke-width="2"/><rect x="20" y="22" width="24" height="24" fill="#eef4f6" stroke="#c9d4da"/><rect x="26" y="56" width="12" height="6" fill="#c9d4da"/></svg></div><div class="body"><span class="price">$3.900</span><p class="desc">Foco 6w luz calida sobrepuesto cuadrado</p><a class="add" href="producto.html?id=foco-6-calida">Añadir</a></div></article>
+<article class="product" data-price="6900" data-cat="accesorios"><div class="ph"><svg viewBox="0 0 64 64" fill="none"><rect x="10" y="16" width="44" height="32" rx="4" fill="#22262a"/><ellipse cx="32" cy="32" rx="14" ry="10" fill="#15181b"/><text x="32" y="36" text-anchor="middle" font-size="9" fill="#9aa7ad" font-family="Arial">Ultra</text></svg></div><div class="body"><span class="price">$6.900</span><p class="desc">Mouse pad Ultra</p><a class="add" href="producto.html?id=mousepad-ultra">Añadir</a></div></article>
+<article class="product" data-price="17900" data-cat="gamer"><div class="ph"><svg viewBox="0 0 64 64" fill="none"><rect x="4" y="24" width="38" height="18" rx="3" fill="#2b2f33"/><g fill="#8a9199"><rect x="8" y="28" width="4" height="4"/><rect x="14" y="28" width="4" height="4"/><rect x="20" y="28" width="4" height="4"/><rect x="26" y="28" width="12" height="4"/><rect x="8" y="34" width="20" height="4"/><rect x="30" y="34" width="8" height="4"/></g><rect x="46" y="22" width="14" height="22" rx="7" fill="#5f8a96"/></svg></div><div class="body"><span class="price">$17.900</span><p class="desc">Combo teclado y mouse inalámbrico Slim 8500X mlab</p><a class="add" href="producto.html?id=combo-slim">Añadir</a></div></article>
+<article class="product" data-price="8900" data-cat="accesorios"><div class="ph"><svg viewBox="0 0 64 64" fill="none"><rect x="6" y="20" width="52" height="24" rx="4" fill="#2b2f33"/><g fill="#8a9199"><rect x="11" y="25" width="5" height="5"/><rect x="19" y="25" width="5" height="5"/><rect x="27" y="25" width="5" height="5"/><rect x="35" y="25" width="5" height="5"/><rect x="43" y="25" width="5" height="5"/><rect x="11" y="33" width="29" height="5"/><rect x="43" y="33" width="10" height="5"/></g></svg></div><div class="body"><span class="price">$8.900</span><p class="desc">Teclado de escritorio UT-K100U</p><a class="add" href="producto.html?id=teclado-k100u">Añadir</a></div></article>
+<article class="product" data-price="7900" data-cat="accesorios"><div class="ph"><span class="flag-soldout">AGOTADO</span><svg viewBox="0 0 64 64" fill="none"><rect x="6" y="20" width="52" height="24" rx="4" fill="#2b2f33"/><g fill="#8a9199"><rect x="11" y="25" width="5" height="5"/><rect x="19" y="25" width="5" height="5"/><rect x="27" y="25" width="5" height="5"/><rect x="35" y="25" width="5" height="5"/><rect x="43" y="25" width="5" height="5"/><rect x="11" y="33" width="29" height="5"/><rect x="43" y="33" width="10" height="5"/></g></svg></div><div class="body"><span class="price">$7.900</span><p class="desc">Teclado inalámbrico compacto</p><span class="stock-note">Agotado temporalmente</span><button class="add" disabled>Añadir</button></div></article>
+<article class="product" data-price="45900" data-cat="impresoras"><div class="ph"><span class="flag-soldout">AGOTADO</span><svg viewBox="0 0 64 64" fill="none"><rect x="10" y="24" width="44" height="20" rx="4" fill="#2b2f33"/><rect x="16" y="14" width="24" height="10" fill="#f4f6f7"/><rect x="20" y="44" width="24" height="8" fill="#f4f6f7"/><circle cx="46" cy="34" r="3" fill="#21b06e"/></svg></div><div class="body"><span class="price">$45.900</span><p class="desc">Impresora térmica de recibos 80mm</p><span class="stock-note">Agotado temporalmente</span><button class="add" disabled>Añadir</button></div></article>
+</div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <span>© 2021 BIOBIO Technology Service Computacional — recreación estática de 54 ESTUDIO</span>
+  <span><a href="nosotros.html">Nosotros</a> · <a href="contacto.html">Contacto</a></span>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

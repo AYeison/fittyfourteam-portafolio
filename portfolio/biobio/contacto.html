@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contacto — BIOBIO Technology</title>
+<meta name="description" content="BIOBIO Technology Service Computacional — tienda de tecnología y accesorios (recreación estática)." />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html">
+    <span class="mark">B</span>
+    <span>Biobio<small>Technology Service</small></span>
+  </a>
+  <nav class="main-nav" aria-label="Principal">
+    <a href="tienda.html">Tienda</a>
+    <a href="producto.html">Productos</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html" class="active">Contacto</a>
+  </nav>
+  <form class="search" role="search" onsubmit="return false">
+    <input type="search" placeholder="¿Qué estás buscando?" aria-label="Buscar" />
+    <button aria-label="Buscar">⌕</button>
+  </form>
+  <div class="header-actions">
+    <button class="theme-toggle" aria-label="Cambiar tema claro/oscuro"></button>
+    <a class="cart" href="#" aria-label="Carrito de compras">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l3 13h11l3-9H6"/></svg>
+      <span class="badge">0</span>
+    </a>
+  </div>
+</header>
+
+<div class="page">
+  <h1>Contacto</h1>
+  <p class="lead">Escríbenos por cualquier consulta de stock, precios o garantías.</p>
+  <div class="contact-grid">
+    <form onsubmit="return false">
+      <div class="field"><label for="n">Nombre</label><input id="n" required /></div>
+      <div class="field"><label for="m">Correo</label><input id="m" type="email" required /></div>
+      <div class="field"><label for="t">Mensaje</label><textarea id="t" rows="5" required></textarea></div>
+      <button class="send" type="submit">Enviar</button>
+    </form>
+    <div class="info-box">
+      <h3>Datos de contacto</h3>
+      <p>Teléfono: +56 9 1234 5678 (supuesto)</p>
+      <p>Horario: lun a sáb, 10:00–19:00 (supuesto)</p>
+      <p>Correo: contacto@biobiotechnology.cl (supuesto)</p>
+      <div class="map-ph">UBICACIÓN DE REFERENCIA</div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <span>© 2021 BIOBIO Technology Service Computacional — recreación estática de 54 ESTUDIO</span>
+  <span><a href="nosotros.html">Nosotros</a> · <a href="contacto.html">Contacto</a></span>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
