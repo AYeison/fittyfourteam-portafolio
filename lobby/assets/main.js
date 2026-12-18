@@ -599,23 +599,22 @@
   // limpian el transform; la opacidad inline (1) queda y pisa la del CSS.
   gsap
     .timeline({ defaults: { ease: 'power3.out' }, delay: introDelay })
+    .fromTo('.hero-kicker', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.55 }, 0.05)
+    .to('.word-line', { y: 0, duration: 0.9, stagger: 0.13 }, '-=0.35')
     .fromTo(
-      '.hero-mark',
-      { y: 24, scale: 0.94 },
-      { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'power2.out', clearProps: 'transform' }
+      '.hero-sub',
+      { opacity: 0, y: 14, filter: 'blur(6px)' },
+      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7, clearProps: 'transform,filter' },
+      '-=0.5'
     )
-    .to('.word-line', { y: 0, duration: 1.0, stagger: 0.14 }, '-=0.55')
+    .fromTo('.hero-cta > *', { opacity: 0, y: 14 }, { opacity: 1, y: 0, stagger: 0.08, duration: 0.5 }, '-=0.4')
+    .fromTo('.hero-stats > div', { opacity: 0, y: 14 }, { opacity: 1, y: 0, stagger: 0.08, duration: 0.5 }, '-=0.35')
+    .fromTo('.hero-marquee', { opacity: 0 }, { opacity: 1, duration: 0.6 }, '-=0.3')
+    .fromTo('.hero-cue', { opacity: 0 }, { opacity: 1, duration: 0.5 }, '-=0.3')
     .fromTo(
-      '[data-hero]:not(.hero-mark)',
-      { y: 14, filter: 'blur(6px)' },
-      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, clearProps: 'transform,filter' },
-      '-=0.45'
-    )
-    .to('.hero-rule', { scaleX: 1, duration: 0.8, ease: 'power2.inOut' }, '-=0.4')
-    .to('.hero-cue', { opacity: 1, duration: 0.6 }, '-=0.4')
-    .to(
       '.cue-line',
-      { scaleX: 1, transformOrigin: 'left center', duration: 0.7, ease: 'power2.inOut' },
+      { scaleX: 0, transformOrigin: 'left center' },
+      { scaleX: 1, duration: 0.7, ease: 'power2.inOut' },
       '<'
     )
 
