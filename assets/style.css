@@ -636,8 +636,23 @@ main { position: relative; z-index: 1; }
 
 .reel-item .demo-screen { inset: 0; }
 
-.reel-item.is-near { filter: brightness(0.42) saturate(0.85); }
-.reel-item.is-mid { filter: brightness(0.28) saturate(0.7); opacity: 0.5; }
+/* Atenuado con una capa superpuesta en vez de filter: filter en hijos de
+   un contexto preserve-3d rompe el orden de profundidad y las capas
+   laterales pueden pintarse encima del centro */
+.reel-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #0D0D0D;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  pointer-events: none;
+}
+
+.reel-item.is-near::after { opacity: 0.55; }
+.reel-item.is-mid::after { opacity: 0.72; }
+.reel-item .scene-frame { z-index: 2; }
+.reel-item .demo-screen { z-index: 1; }
 .reel-item.is-far { opacity: 0; pointer-events: none; }
 
 /* Flechas de la presentación: relleno que barre, acento en el borde y
@@ -768,14 +783,17 @@ main { position: relative; z-index: 1; }
 
 .poster-note { color: var(--meta); }
 
-/* Viñeta: oscurece bordes para que el panel se lea sobre la vista en vivo */
+/* Viñeta: en el carrusel es solo un borde muy sutil (el panel de texto ya
+   no vive dentro de la tarjeta); la versión pesada hundía el preview */
 .scene-vignette {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(13, 13, 13, 0.55), transparent 26%, transparent 52%, rgba(13, 13, 13, 0.92)),
-    radial-gradient(120% 90% at 50% 40%, transparent 60%, rgba(13, 13, 13, 0.5));
+  background: linear-gradient(180deg, rgba(13, 13, 13, 0.28), transparent 22%, transparent 80%, rgba(13, 13, 13, 0.38));
+}
+
+.reel-item .scene-vignette {
+  background: linear-gradient(180deg, rgba(13, 13, 13, 0.16), transparent 18%, transparent 100%);
 }
 
 /* Marco de esquinas de la escena */
