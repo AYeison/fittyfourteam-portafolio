@@ -599,12 +599,17 @@ main { position: relative; z-index: 1; }
    profundidad (perspectiva compartida en el stage), los lejanos ocultos */
 .reel { position: relative; }
 
+/* Escenario 16:9: las tarjetas viven a 1280x720, así que el stage respeta
+   esa proporción y el escalado "cover" del iframe encaja sin recortes raros.
+   overflow hidden corta las capas laterales en el borde (estilo coverflow)
+   en vez de dejarlas flotar sobre el panel de texto */
 .reel-stage {
   position: relative;
-  height: min(62vh, 560px);
-  min-height: 400px;
+  aspect-ratio: 16 / 9;
+  max-height: 540px;
   perspective: 1500px;
-  perspective-origin: 50% 40%;
+  perspective-origin: 50% 50%;
+  overflow: hidden;
 }
 
 .reel-track {
@@ -617,7 +622,7 @@ main { position: relative; z-index: 1; }
   position: absolute;
   left: 50%;
   top: 0;
-  width: min(880px, 76%);
+  width: 100%;
   height: 100%;
   transform: translateX(-50%);
   transform-style: preserve-3d;
@@ -1107,11 +1112,7 @@ main { position: relative; z-index: 1; }
   .craft-n { grid-row: 1; }
   .craft-name { grid-column: 2; }
   .craft-desc { grid-column: 2; }
-  .reel-stage { height: 58vw; min-height: 300px; }
-  .reel-item { width: 92%; }
-  .demo-panel { padding: 90px 22px 26px; }
-  .demo-name { font-size: 24px; }
-  .demo-desc { font-size: 13px; }
+  .reel-stage { max-height: none; }
   .section-head { margin-bottom: 44px; }
   .ornament { width: 170px; }
   .ornament { background-size: 64px 1px, 64px 1px; }

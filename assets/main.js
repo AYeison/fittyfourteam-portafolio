@@ -317,13 +317,13 @@
           el.style.transform =
             o === 0
               ? 'translateX(-50%) translateZ(0) rotateY(0deg)'
-              : `translateX(calc(-50% + ${o * 72}%)) translateY(4%) translateZ(${-o * 260}px) rotateY(${o * -22}deg) scale(0.92)`
+              : `translateX(calc(-50% + ${o * 74}%)) translateY(3%) translateZ(${-o * 240}px) rotateY(${o * -20}deg) scale(0.9)`
         } else if (a === 1) {
-          el.style.transform = `translateX(calc(-50% + ${o * 58}%)) translateY(2.5%) translateZ(-320px) rotateY(${o * -30}deg) scale(0.96)`
+          el.style.transform = `translateX(calc(-50% + ${o * 64}%)) translateY(2%) translateZ(-300px) rotateY(${o * -28}deg) scale(0.94)`
         } else if (a === 2) {
-          el.style.transform = `translateX(calc(-50% + ${o * 82}%)) translateY(5%) translateZ(-620px) rotateY(${o * -38}deg) scale(0.9)`
+          el.style.transform = `translateX(calc(-50% + ${o * 92}%)) translateY(4%) translateZ(-580px) rotateY(${o * -36}deg) scale(0.88)`
         } else {
-          el.style.transform = `translateX(calc(-50% + ${o * 96}%)) translateY(8%) translateZ(-900px) rotateY(${o * -44}deg) scale(0.84)`
+          el.style.transform = `translateX(calc(-50% + ${o * 112}%)) translateY(6%) translateZ(-850px) rotateY(${o * -42}deg) scale(0.82)`
         }
       })
     }
