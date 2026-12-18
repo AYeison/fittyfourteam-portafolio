@@ -629,6 +629,53 @@ section { scroll-margin-top: 72px; }
 
 .review figcaption { color: var(--meta); }
 
+/* ---- fundador ---- */
+
+.founder-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 48px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 40px;
+  align-items: start;
+}
+
+.founder-portrait {
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.founder-portrait img { opacity: 0.5; }
+
+.founder-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.founder-role { color: var(--accent); margin-bottom: 20px; }
+
+.founder-bio {
+  color: var(--meta);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 58ch;
+  margin-bottom: 14px;
+}
+
+.founder-links {
+  display: flex;
+  gap: 32px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
 /* ---- FAQ ---- */
 
 .faq-list { border-top: 1px solid var(--line); }
@@ -680,6 +727,7 @@ section { scroll-margin-top: 72px; }
   .tech-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .review-grid { grid-template-columns: 1fr; }
   .brand-row { grid-template-columns: repeat(2, 1fr); }
+  .founder-card { grid-template-columns: 180px 1fr; gap: 32px; padding: 32px 28px; }
 }
 
 @media (max-width: 720px) {
@@ -693,6 +741,8 @@ section { scroll-margin-top: 72px; }
   .tech-grid { grid-template-columns: 1fr; }
   .brand-row { grid-template-columns: 1fr 1fr; }
   .faq-item summary { font-size: 15px; }
+  .founder-card { grid-template-columns: 1fr; }
+  .founder-portrait { max-width: 180px; }
   .craft-row { grid-template-columns: 40px 1fr; grid-template-rows: auto auto; }
   .craft-n { grid-row: 1; }
   .craft-name { grid-column: 2; }
