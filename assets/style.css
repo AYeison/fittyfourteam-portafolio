@@ -88,6 +88,16 @@ img { height: auto; }
   inset: -18%;
 }
 
+/* Deriva lenta de la retícula: fondo vivo pero casi imperceptible.
+   Se anima background-position para no pisar el transform del parallax JS. */
+.topo-far { animation: drift 26s linear infinite; }
+.topo-near { animation: drift 14s linear infinite; }
+
+@keyframes drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 96px 96px, 96px 96px; }
+}
+
 /* ---- header ---- */
 
 .site-header {
@@ -510,11 +520,166 @@ section { scroll-margin-top: 72px; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
+/* ---- CTA de sección ---- */
+
+.section-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+  color: var(--accent);
+  text-decoration: none;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  transition: gap 0.25s var(--ease), color 0.25s ease;
+}
+
+.section-cta:hover { gap: 16px; color: var(--text); }
+
+/* ---- technologies ---- */
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.tech-group {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 28px 26px;
+}
+
+.tech-cat {
+  color: var(--meta);
+  display: block;
+  margin-bottom: 18px;
+}
+
+.tech-group ul { list-style: none; }
+
+.tech-group li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.tech-group li:first-child { border-top: 0; }
+
+/* ---- marcas / reviews: placeholders marcados ---- */
+
+.demo-flag {
+  display: inline-block;
+  color: var(--meta);
+  border: 1px dashed var(--line);
+  padding: 6px 12px;
+  margin-bottom: 28px;
+}
+
+.brand-row {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.brand-row li {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 40px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-word {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  color: var(--meta-brand);
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.review {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.review blockquote {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+  flex: 1;
+}
+
+.review figcaption { color: var(--meta); }
+
+/* ---- FAQ ---- */
+
+.faq-list { border-top: 1px solid var(--line); }
+
+.faq-item { border-bottom: 1px solid var(--line); }
+
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 4px;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 17px;
+  transition: color 0.25s ease;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+  content: '+';
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease);
+}
+
+.faq-item[open] summary::after { transform: rotate(45deg); }
+
+.faq-item summary:hover { color: var(--accent); }
+
+.faq-item p {
+  color: var(--meta);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 68ch;
+  padding: 0 4px 24px;
+}
+
 /* ---- responsive ---- */
 
 @media (max-width: 1080px) {
   .steps { grid-template-columns: repeat(2, 1fr); }
   .craft-row { grid-template-columns: 48px 220px 1fr; gap: 24px; }
+  .tech-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .review-grid { grid-template-columns: 1fr; }
+  .brand-row { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 720px) {
@@ -525,6 +690,9 @@ section { scroll-margin-top: 72px; }
   .studio, .process, .demos, .contact { padding-left: 20px; padding-right: 20px; }
   .hero-cue { left: 20px; }
   .steps { grid-template-columns: 1fr; }
+  .tech-grid { grid-template-columns: 1fr; }
+  .brand-row { grid-template-columns: 1fr 1fr; }
+  .faq-item summary { font-size: 15px; }
   .craft-row { grid-template-columns: 40px 1fr; grid-template-rows: auto auto; }
   .craft-n { grid-row: 1; }
   .craft-name { grid-column: 2; }
