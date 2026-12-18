@@ -16,29 +16,11 @@
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <!-- Fondo topográfico: curvas de nivel en SVG con parallax de ratón a dos profundidades.
-       Cada capa deriva horizontalmente un periodo completo de la onda (bucle perfecto). -->
+  <!-- Fondo topográfico vivo: canvas con curvas de nivel que derivan y reaccionan
+       al ratón. Sin JS queda fondo liso (mejora progresiva); con reduced-motion
+       se dibuja un fotograma fijo. -->
   <div class="topo" aria-hidden="true">
-    <svg class="topo-layer topo-far" data-parallax="0.35" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <g class="drift drift-slow">
-        <path d="M-480 110 q60 -18 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0
-      M-480 230 q60 26 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0
-      M-480 350 q60 -14 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0
-      M-480 470 q60 30 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0
-      M-480 590 q60 -20 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0
-      M-480 710 q60 24 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0
-      M-480 830 q60 -16 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" />
-      </g>
-    </svg>
-    <svg class="topo-layer topo-near" data-parallax="0.7" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <g class="drift drift-fast">
-        <path d="M-320 160 q80 -36 160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0
-      M-320 340 q80 24 160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0
-      M-320 520 q80 -44 160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0
-      M-320 700 q80 28 160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0
-      M-320 845 q80 -20 160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0" />
-      </g>
-    </svg>
+    <canvas class="topo-canvas"></canvas>
   </div>
 
   <header class="site-header">
