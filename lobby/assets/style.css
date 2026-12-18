@@ -141,10 +141,30 @@ img { height: auto; }
 }
 
 .site-nav a {
+  position: relative;
   color: var(--meta);
   text-decoration: none;
   transition: color 0.25s ease;
 }
+
+/* Subrayado con origen a la izquierda: entra creciendo, sale encogiéndose */
+.site-nav a:not(.nav-cta)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+
+.site-nav a:not(.nav-cta):hover::after,
+.site-nav a:not(.nav-cta)[aria-current='true']::after { transform: scaleX(1); }
+
+.site-nav a[aria-current='true'] { color: var(--text); }
 
 .site-nav a:hover { color: var(--text); }
 
