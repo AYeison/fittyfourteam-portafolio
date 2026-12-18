@@ -320,13 +320,13 @@
           el.style.transform =
             o === 0
               ? 'translateX(-50%)'
-              : `translateX(calc(-50% + ${o * 56}%)) scale(0.78) perspective(1100px) rotateY(${o * -14}deg)`
+              : `translateX(calc(-50% + ${o * 46}%)) scale(0.82) perspective(1100px) rotateY(${o * -14}deg)`
         } else if (a === 1) {
-          el.style.transform = `translateX(calc(-50% + ${o * 40}%)) scale(0.8) perspective(1200px) rotateY(${o * -18}deg)`
+          el.style.transform = `translateX(calc(-50% + ${o * 32}%)) scale(0.84) perspective(1200px) rotateY(${o * -18}deg)`
         } else if (a === 2) {
-          el.style.transform = `translateX(calc(-50% + ${o * 68}%)) scale(0.6) perspective(1200px) rotateY(${o * -14}deg)`
+          el.style.transform = `translateX(calc(-50% + ${o * 56}%)) scale(0.64) perspective(1200px) rotateY(${o * -14}deg)`
         } else {
-          el.style.transform = `translateX(calc(-50% + ${o * 88}%)) scale(0.5) perspective(1200px) rotateY(${o * -12}deg)`
+          el.style.transform = `translateX(calc(-50% + ${o * 74}%)) scale(0.54) perspective(1200px) rotateY(${o * -12}deg)`
         }
       })
     }
