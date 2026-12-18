@@ -42,23 +42,35 @@
       { y: 0.90, amp: 12, wl: 440, speed: 0.06, phase: 3.5, alpha: 0.12 },
       { y: 0.63, amp: 18, wl: 500, speed: 0.03, phase: 4.8, alpha: 0.07, accent: true },
     ]
+    // Color de cada curva precalculado: el bucle de dibujo no construye
+    // strings por frame
+    LINES.forEach((l) => {
+      l.stroke = l.accent
+        ? `rgba(0, 210, 196, ${l.alpha})`
+        : `rgba(110, 117, 130, ${l.alpha})`
+    })
 
     // Partículas: motas que ascienden muy despacio, con vaivén y parallax de
     // ratón según profundidad. Unas pocas en turquesa; el resto gris marca.
-    const MOTES = Array.from({ length: 42 }, (_, i) => ({
-      x: Math.random(),
-      y: Math.random(),
-      size: 0.8 + Math.random() * 1.5,
-      rise: 0.008 + Math.random() * 0.02,
-      sway: 14 + Math.random() * 26,
-      phase: Math.random() * Math.PI * 2,
-      depth: 0.35 + Math.random() * 0.65,
-      accent: i % 7 === 0,
-      alpha: 0.10 + Math.random() * 0.22,
-    }))
+    const MOTES = Array.from({ length: 42 }, (_, i) => {
+      const alpha = 0.10 + Math.random() * 0.22
+      return {
+        x: Math.random(),
+        y: Math.random(),
+        size: 0.8 + Math.random() * 1.5,
+        rise: 0.008 + Math.random() * 0.02,
+        sway: 14 + Math.random() * 26,
+        phase: Math.random() * Math.PI * 2,
+        depth: 0.35 + Math.random() * 0.65,
+        fill:
+          i % 7 === 0
+            ? `rgba(0, 210, 196, ${alpha})`
+            : `rgba(110, 117, 130, ${alpha})`,
+      }
+    })
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       W = window.innerWidth
       H = window.innerHeight
       canvas.width = W * dpr
@@ -70,6 +82,7 @@
     // Combamiento local: la curva se aparta del cursor con una gaussiana
     // estrecha; el efecto es un "eco" suave, nunca un agujero.
     const bump = (x, baseY) => {
+      if (mouse.x < -9000) return 0
       const dx = x - mouse.x
       const g = Math.exp(-(dx * dx) / 64800) // sigma = 180px
       const dy = mouse.y - baseY
@@ -83,9 +96,7 @@
         const y = ((m.y - t * m.rise) % 1 + 1) % 1
         const x = m.x * W + Math.sin(t * 0.4 + m.phase) * m.sway + mx * -30 * m.depth
         const yy = y * H + my * -20 * m.depth
-        ctx.fillStyle = m.accent
-          ? `rgba(0, 210, 196, ${m.alpha})`
-          : `rgba(110, 117, 130, ${m.alpha})`
+        ctx.fillStyle = m.fill
         ctx.beginPath()
         ctx.arc(x, yy, m.size, 0, Math.PI * 2)
         ctx.fill()
@@ -98,9 +109,7 @@
       ctx.lineWidth = 1
       for (const line of LINES) {
         const baseY = line.y * H
-        ctx.strokeStyle = line.accent
-          ? `rgba(0, 210, 196, ${line.alpha})`
-          : `rgba(110, 117, 130, ${line.alpha})`
+        ctx.strokeStyle = line.stroke
         ctx.beginPath()
         for (let x = -40; x <= W + 40; x += 14) {
           const yy =
@@ -122,13 +131,14 @@
     }
 
     let hidden = document.hidden
+    let last = 0
     const tick = (now) => {
-      if (!hidden) {
-        mouse.x += (mouse.tx - mouse.x) * 0.06
-        mouse.y += (mouse.ty - mouse.y) * 0.06
-        draw(now / 1000)
-      }
       requestAnimationFrame(tick)
+      if (hidden || now - last < 33) return
+      last = now
+      mouse.x += (mouse.tx - mouse.x) * 0.06
+      mouse.y += (mouse.ty - mouse.y) * 0.06
+      draw(now / 1000)
     }
     requestAnimationFrame(tick)
 
@@ -276,12 +286,20 @@
     }
     const segs = progressBox ? [...progressBox.children] : []
 
+    // Ciclo de vida de las vistas: cargar centro ± 1, DESCARGAR el resto.
+    // Sin esto, cada demo que se visita queda corriendo sus propios bucles
+    // de animación (Three.js, canvas, scroll) para siempre y el sitio
+    // consume más cuanto más tiempo llevas en él.
     const loadAround = (i) => {
       if (!reelSeen) return
       items.forEach((el, j) => {
+        const f = el.querySelector('iframe')
+        if (!f) return
         if (Math.abs(j - i) <= 1) {
-          const f = el.querySelector('iframe')
-          if (f && !f.src && f.dataset.src) f.src = f.dataset.src
+          if (!f.getAttribute('src') && f.dataset.src) f.src = f.dataset.src
+        } else if (f.getAttribute('src') && f.getAttribute('src') !== 'about:blank') {
+          f.src = 'about:blank'
+          el.classList.remove('live')
         }
       })
     }
