@@ -17,6 +17,33 @@
   fitIframes()
   window.addEventListener('resize', fitIframes)
 
+  // Nav activo: la sección visible marca su enlace (wayfinding, no animación;
+  // IntersectionObserver para que funcione también con reduced-motion)
+  const navLinks = new Map(
+    [...document.querySelectorAll('.site-nav a[href^="#"]')]
+      .map((a) => [a.getAttribute('href').slice(1), a])
+  )
+  if (navLinks.size && 'IntersectionObserver' in window) {
+    const setCurrent = (id) => {
+      navLinks.forEach((link, key) => {
+        if (key === id) link.setAttribute('aria-current', 'true')
+        else link.removeAttribute('aria-current')
+      })
+    }
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setCurrent(entry.target.id)
+        })
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    )
+    navLinks.forEach((_link, id) => {
+      const section = document.getElementById(id)
+      if (section) spy.observe(section)
+    })
+  }
+
   if (reduced || !window.gsap) return
 
   gsap.registerPlugin(ScrollTrigger)
