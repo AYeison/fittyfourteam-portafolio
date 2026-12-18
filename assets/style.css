@@ -601,21 +601,23 @@ main { position: relative; z-index: 1; }
 
 /* Escenario 16:9: las tarjetas viven a 1280x720, así que el stage respeta
    esa proporción y el escalado "cover" del iframe encaja sin recortes raros.
+   Sin perspective/preserve-3d en el contenedor: en Chromium, perspective en
+   un elemento con overflow hidden rompe el ordenado por Z (la activa queda
+   detrás de las vecinas). La profundidad es determinista: cada tarjeta lleva
+   perspective() dentro de su propio transform y el orden lo decide el
+   z-index explícito que pone layoutReel().
    overflow hidden corta las capas laterales en el borde (estilo coverflow)
    en vez de dejarlas flotar sobre el panel de texto */
 .reel-stage {
   position: relative;
   aspect-ratio: 16 / 9;
   max-height: 540px;
-  perspective: 1500px;
-  perspective-origin: 50% 50%;
   overflow: hidden;
 }
 
 .reel-track {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
 }
 
 .reel-item {
@@ -625,8 +627,7 @@ main { position: relative; z-index: 1; }
   width: 100%;
   height: 100%;
   transform: translateX(-50%);
-  transform-style: preserve-3d;
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
   will-change: transform;
   text-decoration: none;
   color: var(--text);
@@ -651,8 +652,12 @@ main { position: relative; z-index: 1; }
 
 .reel-item.is-near::after { opacity: 0.55; }
 .reel-item.is-mid::after { opacity: 0.72; }
+/* El overlay tiene que pintar ENCIMA de la vista y del marco, o el
+   atenuado nunca se ve (quedaba debajo: z auto < z 1 del screen) */
+.reel-item::after { z-index: 3; }
 .reel-item .scene-frame { z-index: 2; }
 .reel-item .demo-screen { z-index: 1; }
+.reel-item.is-center::after { opacity: 0; }
 .reel-item.is-far { opacity: 0; pointer-events: none; }
 
 /* Flechas de la presentación: relleno que barre, acento en el borde y

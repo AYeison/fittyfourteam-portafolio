@@ -313,17 +313,20 @@
         el.classList.toggle('is-mid', a === 2)
         el.classList.toggle('is-far', a >= 3)
         el.style.zIndex = 10 - a
+        // Profundidad determinista: perspective() y rotateY viven dentro del
+        // transform de CADA tarjeta (sin contexto 3D compartido) y el orden
+        // de apilado lo fija el z-index — la activa siempre al frente
         if (narrow) {
           el.style.transform =
             o === 0
-              ? 'translateX(-50%) translateZ(0) rotateY(0deg)'
-              : `translateX(calc(-50% + ${o * 74}%)) translateY(3%) translateZ(${-o * 240}px) rotateY(${o * -20}deg) scale(0.9)`
+              ? 'translateX(-50%)'
+              : `translateX(calc(-50% + ${o * 56}%)) scale(0.78) perspective(1100px) rotateY(${o * -14}deg)`
         } else if (a === 1) {
-          el.style.transform = `translateX(calc(-50% + ${o * 64}%)) translateY(2%) translateZ(-300px) rotateY(${o * -28}deg) scale(0.94)`
+          el.style.transform = `translateX(calc(-50% + ${o * 40}%)) scale(0.8) perspective(1200px) rotateY(${o * -18}deg)`
         } else if (a === 2) {
-          el.style.transform = `translateX(calc(-50% + ${o * 92}%)) translateY(4%) translateZ(-580px) rotateY(${o * -36}deg) scale(0.88)`
+          el.style.transform = `translateX(calc(-50% + ${o * 68}%)) scale(0.6) perspective(1200px) rotateY(${o * -14}deg)`
         } else {
-          el.style.transform = `translateX(calc(-50% + ${o * 112}%)) translateY(6%) translateZ(-850px) rotateY(${o * -42}deg) scale(0.82)`
+          el.style.transform = `translateX(calc(-50% + ${o * 88}%)) scale(0.5) perspective(1200px) rotateY(${o * -12}deg)`
         }
       })
     }
