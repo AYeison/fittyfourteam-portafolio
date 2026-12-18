@@ -257,7 +257,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .name-line.in { animation: none; }
-  .view, .rail-item, .rail-thumb { transition: none; }
+  .view, .rail-item, .rail-thumb, .stage-wash, .screen::after { transition: none; }
 }
 
 .view-rule {
@@ -292,6 +292,16 @@ body {
 }
 
 .view-link:hover { background: var(--accent); border-color: var(--accent); color: #0D0D0D; }
+
+.back-link:focus-visible,
+.header-link:focus-visible,
+.view-link:focus-visible,
+.rail-item:focus-visible,
+.ctrl:focus-visible,
+.arrow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 .view-controls {
   display: flex;
@@ -370,6 +380,25 @@ body {
   height: 100%;
 }
 
+/* Aviso de carga: la vista se atenua mientras el iframe trae la pagina */
+.screen::after {
+  content: 'Cargando vista…';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(13, 13, 13, 0.72);
+  color: var(--meta);
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.mock-stage.is-loading .screen::after { opacity: 1; }
+
 /* ---------- flechas de navegación ---------- */
 
 .view-arrows {
@@ -401,6 +430,13 @@ body {
   border-color: var(--accent);
   color: var(--accent);
 }
+
+.arrow:active { transform: scale(0.92); }
+.view-link:active { transform: translateY(1px); }
+.ctrl:active { transform: translateY(1px); }
+.rail-item:active .rail-thumb { transform: scale(0.95); }
+
+.rail-thumb { transition: box-shadow 0.25s ease, color 0.25s ease, transform 0.15s ease; }
 
 .arrow-index { font-size: 12px; color: var(--meta); }
 
@@ -435,6 +471,7 @@ body {
   .view-info { padding-right: 0; }
   .view-desc { max-width: none; }
   .view-stage-wrap { min-height: 60vh; }
+  .view-stage-wrap.tall { min-height: 78vh; }
 
   .view-arrows { position: static; justify-content: center; padding-bottom: 18px; }
   .site-footer { flex-direction: column; gap: 6px; text-align: center; }
@@ -443,5 +480,23 @@ body {
 @media (max-width: 520px) {
   .view-name { font-size: 30px; }
   .view-stage-wrap { min-height: 52vh; }
+  .view-stage-wrap.tall { min-height: 74vh; }
   .arrow { width: 42px; height: 42px; }
+  .ctrl { font-size: 11px; padding: 7px 10px; }
+}
+
+/* Objetivos tactiles generosos en pantallas de dedo */
+@media (pointer: coarse) {
+  .ctrl { padding: 10px 14px; }
+  .arrow { width: 50px; height: 50px; }
+}
+
+/* Escritorio con ventana baja: compactar para que el mockup respire */
+@media (min-width: 981px) and (max-height: 720px) {
+  .site-header { padding: 10px 32px; }
+  .stage { padding: 16px 32px; gap: 22px; }
+  .view-name { font-size: clamp(24px, 3vw, 40px); margin: 10px 0 12px; }
+  .view-desc { margin-bottom: 14px; }
+  .view-controls { margin-top: 16px; }
+  .view-arrows { bottom: 20px; }
 }
