@@ -112,7 +112,14 @@ main { position: relative; z-index: 1; }
   color: var(--text);
 }
 
-.liv-mark { color: var(--text); display: block; }
+/* Isotipo del header: dimensiones fijas para que nada lo deforme */
+.liv-mark {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
 
 .brand-name {
   font-family: var(--display);
