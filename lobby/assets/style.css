@@ -215,7 +215,7 @@ section { scroll-margin-top: 72px; }
   background: var(--accent);
 }
 
-.studio, .process, .demos, .contact {
+.studio, .tech, .process, .demos, .brands, .reviews, .founder, .faq, .contact {
   padding: 16vh 40px 10vh;
   max-width: 1240px;
   margin: 0 auto;
@@ -489,6 +489,7 @@ section { scroll-margin-top: 72px; }
   font-size: 15px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 4px;
+  overflow-wrap: anywhere;
   transition: color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -636,7 +637,7 @@ section { scroll-margin-top: 72px; }
 
 .founder-card {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 220px minmax(0, 1fr);
   gap: 48px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -738,7 +739,7 @@ section { scroll-margin-top: 72px; }
   .brand-name { font-size: 13px; }
   .site-nav { gap: 14px; font-size: 12px; }
   .site-nav a.nav-cta { padding: 6px 10px; }
-  .studio, .process, .demos, .contact { padding-left: 20px; padding-right: 20px; }
+  .studio, .tech, .process, .demos, .brands, .reviews, .founder, .faq, .contact { padding-left: 20px; padding-right: 20px; }
   .hero-cue { left: 20px; }
   .steps { grid-template-columns: 1fr; }
   .tech-grid { grid-template-columns: 1fr; }
