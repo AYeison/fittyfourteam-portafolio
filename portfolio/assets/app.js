@@ -101,12 +101,19 @@
   let switching = false
   const loaded = new Set()
 
+  // Estado de carga: la vista activa se atenua con un aviso mientras el
+  // iframe trae la pagina nueva (cambio de proyecto o de pagina interna)
+  const setFrame = (src) => {
+    stage.classList.add('is-loading')
+    frame.src = src
+  }
+  frame.addEventListener('load', () => stage.classList.remove('is-loading'))
+
   // ---------- riel de proyectos ----------
   PROJECTS.forEach((p, i) => {
     const btn = document.createElement('button')
     btn.className = 'rail-item'
     btn.style.setProperty('--accent', p.accent)
-    btn.setAttribute('role', 'tab')
     btn.setAttribute('aria-label', `${p.name}`)
     btn.innerHTML = `
       <span class="rail-thumb mono" aria-hidden="true">${p.short.slice(0, 2)}</span>
@@ -150,7 +157,9 @@
         pageGroup.querySelectorAll('.page-ctrl').forEach((b) =>
           b.setAttribute('aria-pressed', String(b === btn))
         )
-        frame.src = `./${PROJECTS[current].dir}/${btn.dataset.page}`
+        const file = btn.dataset.page
+        const src = frame.getAttribute('src') || ''
+        if (!src.endsWith('/' + file)) setFrame(`./${PROJECTS[current].dir}/${file}`)
       })
     })
   }
@@ -159,6 +168,7 @@
   function applyDevice() {
     const d = DEVICES[device]
     stage.className = 'mock-stage device-' + device
+    stageWrap.classList.toggle('tall', device !== 'desktop')
 
     let screen = stage.querySelector('.screen')
     if (!screen) {
@@ -193,6 +203,7 @@
     const p = PROJECTS[i]
     view.style.setProperty('--accent', p.accent)
     wash.style.setProperty('--accent', p.accent)
+    frame.title = `Vista en vivo de ${p.name}`
     viewTag.textContent = `54 ESTUDIO · ${p.tag}`
     viewName.textContent = p.name
     viewDesc.textContent = p.desc
@@ -202,13 +213,14 @@
     applyDevice()
     arrowIndex.textContent = `${String(i + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`
     railItems.forEach((btn, j) => {
-      btn.setAttribute('aria-selected', String(j === i))
       btn.classList.toggle('active', j === i)
+      if (j === i) btn.setAttribute('aria-current', 'true')
+      else btn.removeAttribute('aria-current')
     })
 
     if (!loaded.has(i)) {
       loaded.add(i)
-      frame.src = `./${p.dir}/${p.pages[0][1]}`
+      setFrame(`./${p.dir}/${p.pages[0][1]}`)
     }
 
     history.replaceState(null, '', `?proyecto=${i + 1}`)
@@ -242,8 +254,10 @@
   document.getElementById('prev').addEventListener('click', () => goTo(current - 1))
   document.getElementById('next').addEventListener('click', () => goTo(current + 1))
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') goTo(current - 1)
-    if (e.key === 'ArrowRight') goTo(current + 1)
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+    const t = e.target
+    if (t && t.closest && t.closest('button, a, input, select, textarea')) return
+    goTo(e.key === 'ArrowRight' ? current + 1 : current - 1)
   })
 
   window.addEventListener('resize', fitStage)
