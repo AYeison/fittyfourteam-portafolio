@@ -1,0 +1,260 @@
+/* Venezuelan Treats — recreación estática (rosa, script, redondeado) */
+:root {
+  --pink: #ef8ba1;
+  --pink-deep: #e4707e;
+  --pink-soft: #f7c6d0;
+  --ink: #46323a;
+  --muted: #8a6b74;
+  --white: #fff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Baloo 2', 'Segoe UI', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+.top-strip {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 40px;
+  background: var(--pink-deep);
+  color: #fff;
+  font-size: 13.5px;
+}
+.top-strip .socials { display: flex; gap: 14px; }
+.top-strip a:hover { opacity: 0.85; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 10px 40px;
+  background: linear-gradient(100deg, #f4a7b8, #ee93a7);
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.wordmark {
+  font-family: 'Pacifico', cursive;
+  color: #fff;
+  font-size: 21px;
+  line-height: 1;
+  text-shadow: 0 2px 8px rgba(120, 30, 50, 0.35);
+}
+.wordmark small {
+  display: block;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  margin-top: 3px;
+}
+.main-nav { display: flex; flex-wrap: wrap; gap: 24px; margin: 0 auto; }
+.main-nav a {
+  font-family: 'Pacifico', cursive;
+  color: #fff;
+  font-size: 17px;
+  text-shadow: 0 2px 8px rgba(120, 30, 50, 0.3);
+  transition: transform 0.25s ease;
+}
+.main-nav a:hover { transform: scale(1.06); }
+.main-nav a.active { text-decoration: underline wavy rgba(255,255,255,0.8) 2px; text-underline-offset: 6px; }
+.header-icons { display: flex; gap: 14px; }
+.header-icons a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: grid;
+  place-items: center;
+}
+.header-icons a:hover { background: rgba(255, 255, 255, 0.4); }
+
+/* ---- hero ---- */
+.hero {
+  min-height: 82vh;
+  display: grid;
+  place-items: center;
+  padding: 60px 40px;
+  background:
+    radial-gradient(60% 80% at 72% 45%, rgba(255, 255, 255, 0.28), transparent 60%),
+    linear-gradient(115deg, #fbd3dc 0%, var(--pink) 45%, var(--pink-deep) 100%);
+  position: relative;
+  overflow: hidden;
+}
+/* señal circular de paleta helada, como el letrero de la referencia */
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -160px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #f7b7c6, #d95d76 65%, #b8435c);
+  box-shadow: inset 0 0 0 18px rgba(255, 255, 255, 0.14), 0 40px 90px rgba(120, 30, 50, 0.35);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+.hero-copy h1 {
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  font-size: clamp(34px, 4.6vw, 60px);
+  line-height: 1.25;
+  color: #fff;
+  text-shadow: 0 3px 14px rgba(120, 30, 50, 0.35);
+}
+.hero-copy p {
+  margin-top: 16px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+}
+.buy-card {
+  justify-self: center;
+  background: #fff;
+  color: var(--pink-deep);
+  font-family: 'Pacifico', cursive;
+  font-size: 30px;
+  padding: 38px 56px;
+  box-shadow: 0 24px 60px rgba(120, 30, 50, 0.35);
+  transition: transform 0.25s ease;
+}
+.buy-card:hover { transform: translateY(-4px) rotate(-1deg); }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 70px 32px;
+}
+.feature { text-align: center; padding: 26px 20px; border: 2px dashed var(--pink-soft); border-radius: 22px; }
+.feature h3 { font-family: 'Pacifico', cursive; font-weight: 400; color: var(--pink-deep); margin-bottom: 8px; font-size: 22px; }
+.feature p { color: var(--muted); font-size: 15px; }
+
+/* ---- páginas ---- */
+.page { max-width: 1080px; margin: 0 auto; padding: 60px 32px; }
+.page h1 { font-family: 'Pacifico', cursive; font-weight: 400; font-size: clamp(30px, 4vw, 44px); color: var(--pink-deep); margin-bottom: 10px; }
+.page .lead { color: var(--muted); margin-bottom: 32px; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
+.product {
+  border: 2px solid var(--pink-soft);
+  border-radius: 22px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(228, 112, 126, 0.25); }
+.product .ph { height: 170px; }
+.product h3 { font-size: 16.5px; padding: 14px 16px 4px; }
+.product .price { display: block; padding: 0 16px; color: var(--pink-deep); font-weight: 800; font-size: 18px; }
+.product .buy {
+  display: inline-block;
+  margin: 12px 16px 16px;
+  background: var(--pink-deep);
+  color: #fff;
+  font-weight: 700;
+  padding: 9px 26px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14.5px;
+}
+.product .buy:hover { background: #d4586a; }
+
+/* fotos placeholder dulces */
+.ph { min-height: 170px; }
+.t1 { background: linear-gradient(150deg, #fbd3a5, #e8a86a 60%, #b97b3f); }
+.t2 { background: linear-gradient(150deg, #c98d5e, #8f5a32 60%, #5c3820); }
+.t3 { background: linear-gradient(150deg, #f6e3cf, #e0b98d 60%, #a97c55); }
+.t4 { background: linear-gradient(150deg, #f7f0e6, #e6d3ba 60%, #c2a278); }
+.t5 { background: linear-gradient(150deg, #f9c77e, #ef9d4f 60%, #c46f28); }
+.t6 { background: linear-gradient(150deg, #f6e3c8, #ddb177 60%, #ab7f45); }
+.ph.big { min-height: 340px; border-radius: 24px; }
+
+.story { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.story p { margin-bottom: 12px; color: var(--muted); }
+.story .lead { color: var(--ink); font-size: 17px; }
+
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+.recipe { border: 2px solid var(--pink-soft); border-radius: 22px; overflow: hidden; }
+.recipe h3 { font-family: 'Pacifico', cursive; font-weight: 400; color: var(--pink-deep); padding: 14px 16px 2px; font-size: 20px; }
+.recipe p { padding: 0 16px 18px; color: var(--muted); font-size: 14.5px; }
+
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+input, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid var(--pink-soft);
+  border-radius: 14px;
+  background: #fffafb;
+  font-family: inherit;
+  color: var(--ink);
+}
+.info-card { background: #fff5f7; border: 2px solid var(--pink-soft); border-radius: 22px; padding: 26px; }
+.info-card h3 { font-family: 'Pacifico', cursive; font-weight: 400; color: var(--pink-deep); margin-bottom: 12px; }
+.info-card p { margin-bottom: 8px; }
+.map-ph {
+  height: 190px;
+  margin-top: 14px;
+  border: 2px dashed var(--pink-soft);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+.wa-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 30;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.site-footer {
+  border-top: 2px solid var(--pink-soft);
+  padding: 26px 40px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.site-footer a:hover { color: var(--pink-deep); }
+
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero::after { right: -240px; opacity: 0.6; }
+  .features { grid-template-columns: 1fr; }
+  .story, .contact-grid { grid-template-columns: 1fr; }
+  .main-nav { gap: 12px; }
+  .main-nav a { font-size: 15px; }
+  .top-strip, .site-header, .site-footer { padding-left: 20px; padding-right: 20px; }
+}

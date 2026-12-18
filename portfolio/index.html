@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recreaciones de proyectos — 54 ESTUDIO</title>
+  <meta name="description" content="Carrusel de recreaciones de proyectos web antiguos: sitios estáticos completos mostrados en mockups de dispositivo." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0D0D0D" />
+  <link rel="icon" type="image/png" href="../assets/brand/liv-isotipo-white.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#carrusel">Saltar al carrusel</a>
+
+  <header class="site-header">
+    <a class="back-link" href="../index.html">← 54 ESTUDIO</a>
+    <div class="header-title">
+      <h1>Recreaciones de proyectos</h1>
+      <p>Sitios estáticos reconstruidos a partir de capturas · navega cada uno dentro del mockup</p>
+    </div>
+    <label class="autoplay-toggle">
+      <input type="checkbox" id="autoplay" />
+      <span>Autoplay</span>
+    </label>
+  </header>
+
+  <main id="carrusel">
+    <div class="carousel" aria-roledescription="carrusel" aria-label="Proyectos recreados">
+      <button class="c-arrow prev" id="prev" aria-label="Proyecto anterior">←</button>
+
+      <div class="c-viewport">
+        <div class="c-track" id="track"><!-- slides generadas por assets/app.js --></div>
+      </div>
+
+      <button class="c-arrow next" id="next" aria-label="Proyecto siguiente">→</button>
+    </div>
+
+    <div class="c-dots" id="dots" role="tablist" aria-label="Ir a proyecto"></div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 54 ESTUDIO · Recreaciones demostrativas</span>
+    <a href="https://github.com/AYeison/fittyfourteam-portafolio" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
