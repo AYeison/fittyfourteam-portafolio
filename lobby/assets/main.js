@@ -5,6 +5,13 @@
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+  // Estados iniciales ocultos (CSS html.anim) solo cuando la animación va a
+  // correr: sin JS, sin GSAP o con reduced-motion el contenido es visible
+  // desde el primer paint
+  if (!reduced && window.gsap && window.ScrollTrigger) {
+    document.documentElement.classList.add('anim')
+  }
+
   // ------------------------------------------------------------------
   // Fondo vivo (canvas): curvas de nivel que derivan y se comban alrededor
   // del cursor, más partículas en deriva lenta con parallax de ratón.
@@ -199,44 +206,52 @@
   gsap.registerPlugin(ScrollTrigger)
 
   // Entrada del hero: el isotipo entra con escala, las palabras suben tras
-  // su máscara, la línea de la señal se dibuja al final
+  // su máscara, la línea de la señal se dibuja al final. El estado inicial
+  // (oculto) lo pone el CSS bajo html.anim: así no hay destello entre el
+  // primer paint y la animación. Los tweens terminan en el estado final y
+  // limpian el transform; la opacidad inline (1) queda y pisa la del CSS.
   gsap
     .timeline({ defaults: { ease: 'power3.out' } })
-    .from('.hero-mark', {
-      opacity: 0,
-      y: 24,
-      scale: 0.94,
-      duration: 1.1,
-      ease: 'power2.out',
-    })
-    .from('.word-line', { yPercent: 110, duration: 1.0, stagger: 0.14 }, '-=0.55')
-    .from(
+    .fromTo(
+      '.hero-mark',
+      { y: 24, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'power2.out', clearProps: 'transform' }
+    )
+    .to('.word-line', { y: 0, duration: 1.0, stagger: 0.14 }, '-=0.55')
+    .fromTo(
       '[data-hero]:not(.hero-mark)',
-      { opacity: 0, y: 14, filter: 'blur(6px)', duration: 0.8 },
+      { y: 14, filter: 'blur(6px)' },
+      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, clearProps: 'transform,filter' },
       '-=0.45'
     )
-    .from('.hero-rule', { scaleX: 0, duration: 0.8, ease: 'power2.inOut' }, '-=0.4')
-    .from('.hero-cue', { opacity: 0, duration: 0.6 }, '-=0.4')
-    .from(
+    .to('.hero-rule', { scaleX: 1, duration: 0.8, ease: 'power2.inOut' }, '-=0.4')
+    .to('.hero-cue', { opacity: 1, duration: 0.6 }, '-=0.4')
+    .to(
       '.cue-line',
-      { scaleX: 0, transformOrigin: 'left center', duration: 0.7, ease: 'power2.inOut' },
+      { scaleX: 1, transformOrigin: 'left center', duration: 0.7, ease: 'power2.inOut' },
       '<'
     )
 
-  // Reveals de cards/filas: suben, asientan y dejan limpio el inline style
+  // Reveals de cards/filas: el CSS los tiene en opacity 0 (html.anim) hasta
+  // que entran en viewport; aquí solo se anima hacia el estado visible. Con
+  // .from el elemento se pintaba visible y luego saltaba a oculto (destello).
   ScrollTrigger.batch('[data-reveal]', {
     start: 'top 86%',
     once: true,
     onEnter: (els) => {
-      gsap.from(els, {
-        y: 44,
-        opacity: 0,
-        scale: 0.985,
-        stagger: 0.09,
-        duration: 0.9,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      })
+      gsap.fromTo(
+        els,
+        { y: 44, scale: 0.985 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          stagger: 0.09,
+          duration: 0.9,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        }
+      )
     },
   })
 
@@ -250,9 +265,18 @@
       els.forEach((el) => {
         const title = el.querySelector('.section-title')
         const tl = gsap.timeline()
-        tl.from(el, { opacity: 0, y: 30, duration: 0.9, ease: 'power3.out' })
+        tl.fromTo(
+          el,
+          { y: 30 },
+          { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform' }
+        )
         if (title) {
-          tl.from(title, { filter: 'blur(10px)', duration: 1.0, ease: 'power2.out' }, 0)
+          tl.fromTo(
+            title,
+            { filter: 'blur(10px)' },
+            { filter: 'blur(0px)', duration: 1.0, ease: 'power2.out', clearProps: 'filter' },
+            0
+          )
         }
       })
     },
