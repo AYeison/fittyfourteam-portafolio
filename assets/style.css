@@ -788,6 +788,111 @@ main { position: relative; z-index: 1; }
 
 .poster-note { color: var(--meta); }
 
+/* Barra de título tipo ventana sobre cada vista: marca a la izquierda,
+   pieza y metadatos hacia la derecha, glifos de ventana al extremo */
+.screen-chrome {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  background: linear-gradient(180deg, rgba(16, 16, 19, 0.96), rgba(13, 13, 15, 0.9));
+  border: 1px solid rgba(110, 117, 130, 0.26);
+  border-bottom-color: rgba(110, 117, 130, 0.2);
+  pointer-events: none;
+}
+
+.screen-chrome img { width: 15px; height: 15px; object-fit: contain; flex: none; }
+
+.chrome-brand {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--text);
+  flex: none;
+}
+
+.chrome-sep { width: 1px; height: 14px; background: rgba(110, 117, 130, 0.35); flex: none; }
+
+.chrome-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chrome-meta {
+  margin-left: auto;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--meta);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chrome-dots { display: flex; align-items: center; gap: 8px; margin-left: 12px; flex: none; }
+
+.chrome-dots i { display: block; width: 8px; height: 8px; }
+
+.chrome-dots i:nth-child(1) { width: 10px; height: 1.5px; background: #6E7582; }
+
+.chrome-dots i:nth-child(2) { border: 1px solid #6E7582; }
+
+.chrome-dots i:nth-child(3) {
+  background:
+    linear-gradient(45deg, transparent 40%, #6E7582 40%, #6E7582 60%, transparent 60%),
+    linear-gradient(-45deg, transparent 40%, #6E7582 40%, #6E7582 60%, transparent 60%);
+}
+
+/* Borde fino de la tarjeta (el remate superior lo pone la barra) */
+.reel-item .demo-screen {
+  border: 1px solid rgba(110, 117, 130, 0.26);
+  border-top: 0;
+}
+
+/* Mini-pager en la esquina inferior derecha de la vista activa */
+.chrome-pager {
+  position: absolute;
+  right: 26px;
+  bottom: 30px;
+  z-index: 12;
+  display: flex;
+}
+
+.chrome-pager button {
+  width: 34px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  background: rgba(13, 13, 13, 0.82);
+  border: 1px solid rgba(110, 117, 130, 0.35);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.chrome-pager button + button { border-left: 0; }
+
+.chrome-pager button:hover { border-color: var(--accent); color: var(--accent); }
+
+.chrome-pager button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .chrome-meta { display: none; }
+  .chrome-pager { right: 14px; bottom: 14px; }
+}
+
 /* Viñeta: en el carrusel es solo un borde muy sutil (el panel de texto ya
    no vive dentro de la tarjeta); la versión pesada hundía el preview */
 .scene-vignette {
@@ -1195,7 +1300,7 @@ html.anim .cue-line { transform: scaleX(0); transform-origin: left center; }
 .show-name {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(30px, 3.2vw, 46px);
+  font-size: clamp(32px, 3.5vw, 54px);
   line-height: 1.05;
   letter-spacing: 0.01em;
   margin-bottom: 16px;

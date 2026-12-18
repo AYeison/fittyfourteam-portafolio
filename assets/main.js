@@ -400,6 +400,10 @@
     document.getElementById('reel-prev')?.addEventListener('click', () => go(reelIdx - 1))
     document.getElementById('reel-next')?.addEventListener('click', () => go(reelIdx + 1))
 
+    document.querySelectorAll('.chrome-pager button').forEach((b) => {
+      b.addEventListener('click', () => go(reelIdx + Number(b.dataset.pager)))
+    })
+
     items.forEach((el, j) => {
       el.addEventListener('click', (e) => {
         if (dragMoved) { e.preventDefault(); e.stopPropagation(); return }
