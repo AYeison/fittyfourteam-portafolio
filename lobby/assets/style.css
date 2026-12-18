@@ -666,7 +666,7 @@ main { position: relative; z-index: 1; }
   transition: opacity 0.6s ease;
 }
 
-.demo-scene.live iframe { opacity: 1; }
+.reel-item.live iframe { opacity: 1; }
 
 .demo-poster {
   position: absolute;
@@ -682,7 +682,7 @@ main { position: relative; z-index: 1; }
   transition: opacity 0.6s ease;
 }
 
-.demo-scene.live .demo-poster { opacity: 0; pointer-events: none; }
+.reel-item.live .demo-poster { opacity: 0; pointer-events: none; }
 
 .poster-mark {
   font-family: var(--display);
@@ -995,12 +995,12 @@ main { position: relative; z-index: 1; }
    ------------------------------------------------------------------ */
 
 @media (hover: hover) {
-  .demo-scene .scene-frame { opacity: 0.85; }
-  .demo-scene:hover .scene-frame { --tick: rgba(0, 210, 196, 0.85); opacity: 1; }
-  .demo-scene:hover .demo-name { color: var(--accent); }
+  .reel-item .scene-frame { opacity: 0.85; }
+  .reel-item.is-center:hover .scene-frame { --tick: rgba(0, 210, 196, 0.85); opacity: 1; }
+  .reel-item.is-center:hover .demo-name { color: var(--accent); }
   .demo-go { transition: border-color 0.3s ease; }
-  .demo-scene:hover .demo-go { border-color: var(--accent); }
-  .demo-scene:hover .demo-go::before { transform: scaleX(1); }
+  .reel-item.is-center:hover .demo-go { border-color: var(--accent); }
+  .reel-item.is-center:hover .demo-go::before { transform: scaleX(1); }
 }
 
 /* ------------------------------------------------------------------
