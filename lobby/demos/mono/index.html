@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONO — demo · 54 ESTUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d0d; --surface: #141414; --line: rgba(110, 117, 130, 0.24);
+      --text: #ffffff; --meta: #6e7582; --accent: #6ee7c8;
+      --display: 'Space Grotesk', sans-serif; --body: 'Inter', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg); color: var(--text); font-family: var(--body);
+      font-weight: 300; min-height: 100vh; display: flex; flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent); color: var(--bg); }
+    .mono { font-family: var(--display); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; }
+    .back {
+      position: fixed; top: 20px; left: 20px; z-index: 10;
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--meta); text-decoration: none; font-family: var(--display);
+      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1px solid var(--line); background: rgba(13, 13, 13, 0.8);
+      padding: 10px 16px; backdrop-filter: blur(6px);
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .back:hover { color: var(--accent); border-color: var(--accent); }
+    .cover { flex: 1; display: flex; align-items: center; padding: 0 min(9vw, 120px); position: relative; }
+    .cover::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 72px 72px; opacity: 0.25;
+    }
+    .cover-inner { position: relative; max-width: 620px; }
+    .kicker { color: var(--meta); margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+    .kicker::before { content: ''; width: 8px; height: 8px; background: var(--accent); }
+    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(52px, 9vw, 120px); letter-spacing: -0.01em; line-height: 1; }
+    h1 span { color: var(--accent); }
+    .lede { margin-top: 24px; color: var(--meta); font-size: 17px; line-height: 1.6; max-width: 42ch; }
+    .panel {
+      margin-top: 48px; background: var(--surface); border: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .panel > div { padding: 20px 22px; border-right: 1px solid var(--line); }
+    .panel > div:last-child { border-right: 0; }
+    .panel .mono { color: var(--meta); margin-bottom: 10px; }
+    .panel strong { font-family: var(--display); font-weight: 500; font-size: 22px; }
+    footer { display: flex; justify-content: space-between; padding: 24px min(9vw, 120px); border-top: 1px solid var(--line); color: var(--meta); font-size: 13px; }
+    footer a { color: var(--meta); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+    @media (max-width: 720px) { .panel { grid-template-columns: 1fr; } .panel > div { border-right: 0; border-bottom: 1px solid var(--line); } .cover { padding: 96px 24px 48px; } }
+  </style>
+</head>
+<body>
+  <a class="back" href="./../../index.html">← 54 ESTUDIO</a>
+  <section class="cover">
+    <div class="cover-inner">
+      <p class="kicker mono">Demo · SaaS de productividad</p>
+      <h1>MONO<span>.</span></h1>
+      <p class="lede">Un dashboard oscuro para equipos que trabajan en silencio: una tarea a la vista, el resto fuera del camino.</p>
+      <div class="panel">
+        <div><p class="mono">Enfoque</p><strong>Producto</strong></div>
+        <div><p class="mono">Acento</p><strong>Menta</strong></div>
+        <div><p class="mono">Estado</p><strong>En camino</strong></div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <span>© 2026 54 ESTUDIO · Demo demostrativa</span>
+    <a href="./../../index.html">Volver al lobby</a>
+  </footer>
+</body>
+</html>

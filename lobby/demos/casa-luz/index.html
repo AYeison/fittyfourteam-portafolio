@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASA LUZ — demo · 54 ESTUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d0d; --line: rgba(110, 117, 130, 0.24);
+      --text: #ffffff; --meta: #6e7582; --amber: #d9a05b;
+      --serif: 'Fraunces', Georgia, serif; --body: 'Inter', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg); color: var(--text); font-family: var(--body);
+      font-weight: 300; min-height: 100vh; display: flex; flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--amber); color: var(--bg); }
+    .mono { font-family: var(--body); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; }
+    .back {
+      position: fixed; top: 20px; left: 20px; z-index: 10;
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--meta); text-decoration: none; font-size: 12px;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1px solid var(--line); background: rgba(13, 13, 13, 0.8);
+      padding: 10px 16px; backdrop-filter: blur(6px);
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .back:hover { color: var(--amber); border-color: var(--amber); }
+    .hero {
+      flex: 1; display: flex; align-items: flex-end; position: relative; overflow: hidden;
+      min-height: 78vh;
+    }
+    /* Escena del hero: "luz de sala" dibujada con capas CSS, sin foto externa */
+    .room { position: absolute; inset: 0; }
+    .room .wall { position: absolute; inset: 0; background: #131110; }
+    .room .glow {
+      position: absolute; left: 50%; bottom: -30%; width: 90vmin; height: 90vmin;
+      transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(217, 160, 91, 0.32), rgba(217, 160, 91, 0.08) 55%, transparent 75%);
+    }
+    .room .table {
+      position: absolute; left: 50%; bottom: 0; width: 74vmin; height: 22vmin;
+      transform: translateX(-50%);
+      background: #1c1713;
+      border-top: 1px solid rgba(217, 160, 91, 0.5);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+    .room .candle {
+      position: absolute; left: 50%; bottom: 21vmin; transform: translateX(-50%);
+      width: 3px; height: 12vmin; background: #e8e2d4;
+    }
+    .room .flame {
+      position: absolute; left: 50%; bottom: 33vmin; transform: translateX(-50%);
+      width: 10px; height: 18px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+      background: var(--amber);
+      animation: sway 3.2s ease-in-out infinite alternate;
+    }
+    @keyframes sway {
+      from { transform: translateX(-50%) rotate(-3deg) scaleY(1); }
+      to { transform: translateX(-52%) rotate(4deg) scaleY(1.06); }
+    }
+    @media (prefers-reduced-motion: reduce) { .room .flame { animation: none; } }
+    .hero-inner { position: relative; padding: 0 min(9vw, 120px) 96px; max-width: 760px; }
+    .kicker { color: var(--amber); margin-bottom: 24px; }
+    h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(48px, 8vw, 108px); line-height: 1.04; }
+    h1 em { font-style: italic; color: var(--amber); }
+    .lede { margin-top: 24px; color: var(--meta); font-size: 17px; line-height: 1.65; max-width: 40ch; }
+    footer { display: flex; justify-content: space-between; padding: 24px min(9vw, 120px); border-top: 1px solid var(--line); color: var(--meta); font-size: 13px; }
+    footer a { color: var(--meta); text-decoration: none; }
+    footer a:hover { color: var(--amber); }
+  </style>
+</head>
+<body>
+  <a class="back" href="./../../index.html">← 54 ESTUDIO</a>
+  <section class="hero">
+    <div class="room" aria-hidden="true">
+      <div class="wall"></div>
+      <div class="glow"></div>
+      <div class="table"></div>
+      <div class="candle"></div>
+      <div class="flame"></div>
+    </div>
+    <div class="hero-inner">
+      <p class="kicker mono">Demo · Restaurante de autor</p>
+      <h1>La mesa se sirve<br />con <em>luz baja</em></h1>
+      <p class="lede">Doce cubiertos por noche y una carta que cambia con el mercado. El sitio la sigue con la misma calma.</p>
+    </div>
+  </section>
+  <footer>
+    <span>© 2026 54 ESTUDIO · Demo demostrativa</span>
+    <a href="./../../index.html">Volver al lobby</a>
+  </footer>
+</body>
+</html>

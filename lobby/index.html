@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>54 ESTUDIO — Demos · Experiencias Web</title>
+  <meta name="description" content="Portfolio de demos de 54 ESTUDIO. Experiencias web autocontenidas: 3D, scroll narrativo, producto." />
+  <link rel="icon" href="./assets/brand/liv-isotipo-white.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+
+  <!-- Fondo topográfico: grid técnico que reacciona al ratón con parallax suave -->
+  <div class="topo" aria-hidden="true">
+    <div class="topo-layer topo-far" data-parallax="0.35"></div>
+    <div class="topo-layer topo-near" data-parallax="0.7"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand-lockup" href="./index.html" aria-label="54 ESTUDIO — inicio">
+      <!-- Isotipo LiV: SVG inline de respaldo mientras cargan los PNG -->
+      <svg class="liv-mark" viewBox="0 0 124 64" width="34" height="18" aria-hidden="true" fill="none" stroke="currentColor">
+        <path d="M22 8 V44 Q22 54 32 54 H58" stroke-width="10" stroke-linecap="round" />
+        <path d="M33 32 H49" stroke-width="8" stroke-linecap="round" />
+        <circle cx="70" cy="13" r="5" fill="currentColor" stroke="none" />
+        <path d="M70 26 V54" stroke-width="10" stroke-linecap="round" />
+        <path d="M82 8 L97 54 L112 8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="brand-name">54 ESTUDIO</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#demos">Demos</a>
+      <a href="https://github.com/AYeison/fittyfourteam-portafolio" target="_blank" rel="noreferrer">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero cinematográfico: isotipo y wordmark con reveal escalonado -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="hero-mark" data-reveal-mark>
+          <img src="./assets/brand/liv-isotipo-white.png" alt="Isotipo LiV de 54 ESTUDIO" width="220" height="115"
+               onerror="this.replaceWith(heroMarkFallback())" />
+        </div>
+        <h1 class="hero-word" aria-label="54 ESTUDIO">
+          <span class="word-mask"><span class="word-line">54</span></span>
+          <span class="word-mask"><span class="word-line">ESTUDIO</span></span>
+        </h1>
+        <p class="hero-sub" data-reveal-sub>Demos · Experiencias Web · 2026</p>
+      </div>
+      <div class="hero-cue" aria-hidden="true">
+        <span class="cue-label mono">01 / LOBBY</span>
+        <span class="cue-line"></span>
+      </div>
+    </section>
+
+    <!-- Grid editorial de demos -->
+    <section class="demos" id="demos">
+      <div class="section-head">
+        <span class="mono section-index">02 / DEMOS</span>
+        <h2 class="section-title">Piezas abiertas, listas para recorrer</h2>
+        <p class="section-note">Piezas autocontenidas, acreditadas a 54 ESTUDIO. Recorre cada una a pantalla completa.</p>
+      </div>
+
+      <div class="demo-grid">
+        <a class="demo-card" href="./demos/atelier-noir/" data-reveal-card>
+          <div class="demo-screen">
+            <div class="demo-poster">
+              <span class="poster-mark">LiV</span>
+              <span class="mono poster-note">Cargando demo…</span>
+            </div>
+            <!-- Iframe en vivo: lazy-load; el poster cubre hasta que dispara onload -->
+            <iframe src="./demos/atelier-noir/" title="Demo ATELIER NOIR" loading="lazy"
+                    tabindex="-1" scrolling="no"
+                    onload="this.closest('.demo-screen').classList.add('live')"></iframe>
+          </div>
+          <div class="demo-meta">
+            <div>
+              <h3 class="demo-name">ATELIER NOIR</h3>
+              <p class="demo-desc">Moda editorial en 3D: prenda escultórica, scroll-driven y configurador en vivo</p>
+            </div>
+            <div class="demo-tags">
+              <span class="studio-tag mono"><span class="dot"></span>54 ESTUDIO</span>
+              <span class="open-hint">Abrir demo ↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="demo-card" href="./demos/mono/" data-reveal-card>
+          <div class="demo-screen">
+            <div class="demo-poster">
+              <span class="poster-mark">LiV</span>
+              <span class="mono poster-note">Cargando demo…</span>
+            </div>
+            <iframe src="./demos/mono/" title="Demo MONO" loading="lazy"
+                    tabindex="-1" scrolling="no"
+                    onload="this.closest('.demo-screen').classList.add('live')"></iframe>
+          </div>
+          <div class="demo-meta">
+            <div>
+              <h3 class="demo-name">MONO</h3>
+              <p class="demo-desc">SaaS de productividad: dashboard oscuro, densidad de datos, foco</p>
+            </div>
+            <div class="demo-tags">
+              <span class="studio-tag mono"><span class="dot"></span>54 ESTUDIO</span>
+              <span class="open-hint">Abrir demo ↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="demo-card" href="./demos/casa-luz/" data-reveal-card>
+          <div class="demo-screen">
+            <div class="demo-poster">
+              <span class="poster-mark">LiV</span>
+              <span class="mono poster-note">Cargando demo…</span>
+            </div>
+            <iframe src="./demos/casa-luz/" title="Demo CASA LUZ" loading="lazy"
+                    tabindex="-1" scrolling="no"
+                    onload="this.closest('.demo-screen').classList.add('live')"></iframe>
+          </div>
+          <div class="demo-meta">
+            <div>
+              <h3 class="demo-name">CASA LUZ</h3>
+              <p class="demo-desc">Restaurante de autor: hero fotográfico, parallax y carta medida</p>
+            </div>
+            <div class="demo-tags">
+              <span class="studio-tag mono"><span class="dot"></span>54 ESTUDIO</span>
+              <span class="open-hint">Abrir demo ↗</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="outro">
+      <span class="mono section-index">03 / CONTACTO</span>
+      <h2 class="section-title">¿Una pieza así para tu producto?</h2>
+      <a class="cta-line" href="https://github.com/AYeison/fittyfourteam-portafolio" target="_blank" rel="noreferrer">
+        Escríbenos por GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 54 ESTUDIO · Demos demostrativas</span>
+    <a href="https://github.com/AYeison/fittyfourteam-portafolio" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="./assets/main.js"></script>
+</body>
+</html>
