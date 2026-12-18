@@ -1344,3 +1344,162 @@ html.anim .cue-line { transform: scaleX(0); transform-origin: left center; }
   color: var(--text);
   transform: translateY(110%);
 }
+
+/* ------------------------------------------------------------------
+   Hero rediseñado: titular editorial con acento de trazo, CTAs, stats
+   de estudio y marquee de capacidades. El logo vive en la intro y en
+   el header; el hero vende con tipografía y movimiento.
+   ------------------------------------------------------------------ */
+
+.hero-inner { display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--meta);
+  margin-bottom: 26px;
+}
+
+.kicker-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.hero-word {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(44px, 8.2vw, 108px);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-align: center;
+}
+
+/* Palabra acentuada: trazo turquesa sin relleno; al hover del titular
+   se rellena (el mismo gesto del carrusel, unificado) */
+.word-accent {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent);
+  transition: color 0.4s ease;
+}
+
+.hero-word:hover .word-accent { color: var(--accent); }
+
+.hero-sub {
+  max-width: 58ch;
+  text-align: center;
+  color: var(--meta);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 26px 0 30px;
+}
+
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-bottom: 34px;
+}
+
+.hero-ghost {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--meta);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.hero-ghost:hover { color: var(--text); border-color: var(--accent); }
+.hero-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.hero-stats {
+  display: flex;
+  gap: 44px;
+}
+
+.stat { text-align: center; }
+
+.stat dt {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--text);
+}
+
+.stat dd {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--meta);
+  margin-top: 4px;
+}
+
+/* Marquee: banda de capacidades en deriva continua; se pausa al hover */
+.hero-marquee {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 66px;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(13, 13, 13, 0.55);
+  backdrop-filter: blur(4px);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  pointer-events: auto;
+}
+
+.mq-track {
+  display: flex;
+  width: max-content;
+  animation: mq-drift 30s linear infinite;
+}
+
+.hero-marquee:hover .mq-track { animation-play-state: paused; }
+
+.mq-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 13px 20px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--meta);
+  white-space: nowrap;
+}
+
+.mq-item::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  opacity: 0.65;
+}
+
+@keyframes mq-drift {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-track { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .hero-sub { font-size: 14px; }
+  .hero-cta { flex-direction: column; gap: 16px; }
+  .hero-stats { gap: 26px; }
+  .stat dt { font-size: 21px; }
+  .hero-marquee { bottom: 58px; }
+  .mq-item { font-size: 10px; padding: 11px 14px; }
+}
