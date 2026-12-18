@@ -202,23 +202,80 @@
   }
 
   // ------------------------------------------------------------------
-  // Carrusel 3D de demos: el centro de frente, los vecinos girados en
-  // profundidad. Los iframes cargan solo cuando la tarjeta es centro o
-  // vecina (data-src → src). Click en un vecino lo trae al centro; el
-  // centro navega a la demo.
+  // Presentación de trabajos: escenario 3D (pila con perspectiva) +
+  // panel de contexto sincronizado + intersticial de transición +
+  // progreso segmentado, flechas con relleno y teclado. Los iframes
+  // cargan solo cuando la sección es visible y la tarjeta es centro o
+  // vecina (data-src → src).
   // ------------------------------------------------------------------
   const reelTrack = document.getElementById('reel-track')
   if (reelTrack) {
     const items = [...reelTrack.querySelectorAll('.reel-item')]
-    const countEl = document.getElementById('reel-count')
+    const info = document.getElementById('show-info')
+    const kickerEl = document.getElementById('show-kicker')
+    const nameEl = document.getElementById('show-name')
+    const descEl = document.getElementById('show-desc')
+    const metaEl = document.getElementById('show-meta')
+    const linkEl = document.getElementById('show-link')
+    const interEl = document.getElementById('show-inter')
+    const progressBox = document.getElementById('show-progress')
+
+    const SLIDES = [
+      {
+        name: 'Nuestros trabajos',
+        desc: 'Cuatro sitios completos recreados desde capturas reales: e-commerce de tecnología, portafolio de artista, salón de belleza y dulcería venezolana. Cada uno se recorre en vivo dentro de mockups de dispositivo.',
+        meta: '4 SITIOS · MULTI-PÁGINA · MOCKUPS DESKTOP/TABLET/MÓVIL',
+        cta: 'Abrir la escena',
+        link: './portfolio/',
+        hint: 'la escena completa del portfolio',
+      },
+      {
+        name: 'ATELIER NOIR',
+        desc: 'Pieza de moda editorial en 3D: una prenda escultórica flotando en luz de estudio, scroll narrativo que la revela y configurador de variantes en vivo.',
+        meta: 'THREE.JS · GSAP · SCROLL-DRIVEN',
+        cta: 'Explorar la demo',
+        link: './demos/atelier-noir/',
+        hint: 'moda editorial en 3D',
+      },
+      {
+        name: 'MONO',
+        desc: 'Producto SaaS de productividad: dashboard oscuro de alta densidad, jerarquía de datos medida y micro-interacciones en cada control.',
+        meta: 'REACT · DASHBOARD · DARK UI',
+        cta: 'Explorar la demo',
+        link: './demos/mono/',
+        hint: 'producto SaaS en modo oscuro',
+      },
+      {
+        name: 'CASA LUZ',
+        desc: 'Restaurante de autor: hero fotográfico con parallax, carta medida palabra a palabra y una reserva que se siente como entrar al local.',
+        meta: 'PARALLAX · HERO FOTOGRÁFICO · MENÚ',
+        cta: 'Explorar la demo',
+        link: './demos/casa-luz/',
+        hint: 'restaurante de autor',
+      },
+    ]
+
     let reelIdx = 0
+    let busy = false
     let dragX = null
     let dragMoved = false
+    let reelSeen = false
     const pad = (n) => String(n).padStart(2, '0')
 
-    // Los iframes solo piden src cuando la sección está cerca del viewport:
-    // abrir la página no dispara cuatro cargas de golpe
-    let reelSeen = false
+    // Progreso segmentado (cada segmento salta a su slide)
+    if (progressBox) {
+      SLIDES.forEach((_sl, i) => {
+        const seg = document.createElement('button')
+        seg.className = 'seg'
+        seg.setAttribute('role', 'tab')
+        seg.setAttribute('aria-label', `Ir a ${SLIDES[i].name}`)
+        seg.innerHTML = '<span class="bar"></span>'
+        seg.addEventListener('click', () => go(i))
+        progressBox.appendChild(seg)
+      })
+    }
+    const segs = progressBox ? [...progressBox.children] : []
+
     const loadAround = (i) => {
       if (!reelSeen) return
       items.forEach((el, j) => {
@@ -244,36 +301,88 @@
       reelSeen = true
     }
 
+    // Profundidad 3D: escala/rotación/Z/brillo según distancia al activo.
+    // En pantallas pequeñas se comprime el abanico para legibilidad.
     const layoutReel = () => {
+      const narrow = window.innerWidth < 760
       items.forEach((el, j) => {
         const o = j - reelIdx
+        const a = Math.abs(o)
         el.classList.toggle('is-center', o === 0)
-        el.classList.toggle('is-neighbor', Math.abs(o) === 1)
-        el.classList.toggle('is-far', Math.abs(o) >= 2)
-        el.style.zIndex = 10 - Math.abs(o)
-        el.style.transform =
-          o === 0
-            ? 'translateX(-50%) translateZ(0) rotateY(0deg)'
-            : Math.abs(o) === 1
-              ? `translateX(calc(-50% + ${o * 60}%)) translateY(3%) translateZ(-240px) rotateY(${o * -26}deg)`
-              : `translateX(calc(-50% + ${o * 78}%)) translateY(6%) translateZ(-460px) rotateY(${o * -32}deg)`
+        el.classList.toggle('is-near', a === 1)
+        el.classList.toggle('is-mid', a === 2)
+        el.classList.toggle('is-far', a >= 3)
+        el.style.zIndex = 10 - a
+        if (narrow) {
+          el.style.transform =
+            o === 0
+              ? 'translateX(-50%) translateZ(0) rotateY(0deg)'
+              : `translateX(calc(-50% + ${o * 72}%)) translateY(4%) translateZ(${-o * 260}px) rotateY(${o * -22}deg) scale(0.92)`
+        } else if (a === 1) {
+          el.style.transform = `translateX(calc(-50% + ${o * 58}%)) translateY(2.5%) translateZ(-320px) rotateY(${o * -30}deg) scale(0.96)`
+        } else if (a === 2) {
+          el.style.transform = `translateX(calc(-50% + ${o * 82}%)) translateY(5%) translateZ(-620px) rotateY(${o * -38}deg) scale(0.9)`
+        } else {
+          el.style.transform = `translateX(calc(-50% + ${o * 96}%)) translateY(8%) translateZ(-900px) rotateY(${o * -44}deg) scale(0.84)`
+        }
       })
-      if (countEl) countEl.textContent = `${pad(reelIdx + 1)} / ${pad(items.length)}`
-      loadAround(reelIdx)
     }
 
-    const goReel = (i) => {
-      reelIdx = Math.max(0, Math.min(items.length - 1, i))
-      layoutReel()
+    const paint = (i) => {
+      const sl = SLIDES[i]
+      if (kickerEl) kickerEl.textContent = `${pad(i + 1)} / ${pad(SLIDES.length)}`
+      if (nameEl) nameEl.textContent = sl.name
+      if (descEl) descEl.textContent = sl.desc
+      if (metaEl) metaEl.textContent = sl.meta
+      if (linkEl) {
+        linkEl.href = sl.link
+        linkEl.innerHTML = `${sl.cta} <span aria-hidden="true">→</span>`
+      }
+      segs.forEach((seg, j) => {
+        seg.setAttribute('aria-selected', String(j === i))
+        seg.classList.toggle('active', j === i)
+      })
     }
 
-    document.getElementById('reel-prev')?.addEventListener('click', () => goReel(reelIdx - 1))
-    document.getElementById('reel-next')?.addEventListener('click', () => goReel(reelIdx + 1))
+    // Avance narrativo: el panel sale, aparece una línea de contexto
+    // (intersticial) mientras las diapositivas se mueven, y entra el
+    // nuevo contenido sincronizado con el escenario.
+    const go = (i) => {
+      const next = (i + SLIDES.length) % SLIDES.length
+      if (busy || next === reelIdx) return
+      if (reduced || !info) {
+        reelIdx = next
+        layoutReel()
+        paint(reelIdx)
+        loadAround(reelIdx)
+        return
+      }
+      busy = true
+      if (interEl) {
+        interEl.textContent = `${pad(next + 1)} — ${SLIDES[next].hint}`
+        interEl.classList.add('show')
+      }
+      info.classList.add('swap')
+      setTimeout(() => {
+        reelIdx = next
+        layoutReel()
+        paint(reelIdx)
+        loadAround(reelIdx)
+      }, 300)
+      setTimeout(() => {
+        interEl && interEl.classList.remove('show')
+        info.classList.remove('swap')
+        busy = false
+      }, 1000)
+    }
+
+    document.getElementById('reel-prev')?.addEventListener('click', () => go(reelIdx - 1))
+    document.getElementById('reel-next')?.addEventListener('click', () => go(reelIdx + 1))
 
     items.forEach((el, j) => {
       el.addEventListener('click', (e) => {
         if (dragMoved) { e.preventDefault(); e.stopPropagation(); return }
-        if (j !== reelIdx) { e.preventDefault(); goReel(j) }
+        if (j !== reelIdx) { e.preventDefault(); go(j) }
       })
     })
 
@@ -286,10 +395,20 @@
       if (dragX === null) return
       const dx = e.clientX - dragX
       dragX = null
-      if (Math.abs(dx) >= 48) goReel(reelIdx + (dx < 0 ? 1 : -1))
+      if (Math.abs(dx) >= 48) go(reelIdx + (dx < 0 ? 1 : -1))
+    })
+
+    // Teclado: cuando la sección Trabajos está activa, ← → navegan la presentación
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+      const active = document.querySelector('.site-nav a[aria-current="true"]')
+      if (!active || active.getAttribute('href') !== '#demos') return
+      e.preventDefault()
+      go(reelIdx + (e.key === 'ArrowRight' ? 1 : -1))
     })
 
     layoutReel()
+    paint(reelIdx)
     window.addEventListener('resize', layoutReel)
   }
 
@@ -363,6 +482,24 @@
       touchY = null
       if (Math.abs(dy) >= 60) step(dy > 0 ? 1 : -1)
     }, { passive: true })
+  }
+
+  // Menú colapsable en móvil
+  const navToggle = document.getElementById('nav-toggle')
+  const siteMenu = document.getElementById('site-menu')
+  if (navToggle && siteMenu) {
+    navToggle.addEventListener('click', () => {
+      const open = siteMenu.classList.toggle('open')
+      navToggle.setAttribute('aria-expanded', String(open))
+      navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú')
+    })
+    siteMenu.addEventListener('click', (e) => {
+      if (e.target.closest('a')) {
+        siteMenu.classList.remove('open')
+        navToggle.setAttribute('aria-expanded', 'false')
+        navToggle.setAttribute('aria-label', 'Abrir menú')
+      }
+    })
   }
 
   if (reduced || !window.gsap) return

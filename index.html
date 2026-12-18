@@ -29,10 +29,16 @@
            width="28" height="28" />
       <span class="brand-name">54 ESTUDIO</span>
     </a>
-    <nav class="site-nav" aria-label="Principal">
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-menu" aria-label="Principal">
       <a href="#estudio">Estudio</a>
+      <a href="#tecnologias">Tecnologías</a>
       <a href="#proceso">Proceso</a>
       <a href="#demos">Trabajos</a>
+      <a href="#fundador">Fundador</a>
+      <a href="#faq">FAQ</a>
       <a href="#contacto" class="nav-cta">Contacto</a>
     </nav>
   </header>
@@ -181,115 +187,99 @@
       <div class="section-head">
         <span class="ornament" aria-hidden="true"></span>
         <h2 class="section-title" id="demos-title">Nuestros trabajos</h2>
-        <p class="section-note">Cada trabajo se explora en vivo dentro de la escena: piezas autocontenidas, acreditadas al estudio.</p>
+        <p class="section-note">Una presentación guiada: cada pieza se explora en vivo dentro del escenario, con su contexto al lado.</p>
       </div>
 
-      <div class="reel" id="reel" data-reveal>
-        <div class="reel-stage">
-          <div class="reel-track" id="reel-track">
-            <a class="reel-item" href="./portfolio/">
+      <div class="show" data-reveal>
+        <!-- Panel de la presentación: contexto del trabajo activo -->
+        <aside class="show-info" id="show-info" aria-live="polite">
+          <span class="show-kicker mono" id="show-kicker">01 / 04</span>
+          <h3 class="show-name" id="show-name">Nuestros trabajos</h3>
+          <p class="show-desc" id="show-desc">Cuatro sitios completos recreados desde capturas reales: e-commerce de tecnología, portafolio de artista, salón de belleza y dulcería venezolana. Cada uno se recorre en vivo dentro de mockups de dispositivo.</p>
+          <p class="show-meta mono" id="show-meta">4 SITIOS · MULTI-PÁGINA · MOCKUPS DESKTOP/TABLET/MÓVIL</p>
+          <a class="show-link" id="show-link" href="./portfolio/">Abrir la escena <span aria-hidden="true">→</span></a>
+          <!-- Intersticial: una línea de contexto mientras la presentación avanza -->
+          <p class="show-inter mono" id="show-inter" aria-hidden="true"></p>
+        </aside>
+
+        <!-- Escenario 3D -->
+        <div class="reel">
+          <div class="reel-stage">
+            <div class="reel-track" id="reel-track">
+            <a class="reel-item" href="./portfolio/" aria-label="nuestros trabajos — la escena completa del portfolio">
               <div class="demo-screen">
                 <div class="demo-poster">
                   <span class="poster-mark" aria-hidden="true">LiV</span>
                   <span class="mono poster-note">Cargando vista…</span>
                 </div>
-                <!-- Iframe perezoso: el src lo asigna el carrusel cuando la tarjeta
-                     se vuelve centro o vecina; el póster cubre hasta onload -->
-                <iframe title="Vista previa de nuestros trabajos" loading="lazy"
+                <!-- Iframe perezoso: el src lo asigna el carrusel cuando la sección
+                     es visible y la tarjeta es centro o vecina -->
+                <iframe title="Vista en vivo de nuestros trabajos — la escena completa del portfolio" loading="lazy"
                         tabindex="-1" scrolling="no" data-src="./portfolio/"
                         onload="this.closest('.reel-item').classList.add('live')"></iframe>
               </div>
               <span class="scene-vignette" aria-hidden="true"></span>
               <span class="scene-frame" aria-hidden="true"></span>
-              <div class="demo-panel">
-                <span class="studio-tag mono"><span class="dot" aria-hidden="true"></span>54 ESTUDIO</span>
-                <h3 class="demo-name">NUESTROS TRABAJOS</h3>
-                <p class="demo-desc">Recreaciones de proyectos reales: cuatro sitios completos en escena con mockups de dispositivo</p>
-                <span class="btn-gen demo-go">Explorar demo <span aria-hidden="true">→</span></span>
-              </div>
             </a>
 
-
-            <a class="reel-item" href="./demos/atelier-noir/">
+            <a class="reel-item" href="./demos/atelier-noir/" aria-label="ATELIER NOIR — moda editorial en 3D">
               <div class="demo-screen">
                 <div class="demo-poster">
                   <span class="poster-mark" aria-hidden="true">LiV</span>
                   <span class="mono poster-note">Cargando vista…</span>
                 </div>
-                <!-- Iframe perezoso: el src lo asigna el carrusel cuando la tarjeta
-                     se vuelve centro o vecina; el póster cubre hasta onload -->
-                <iframe title="Vista previa de la demo ATELIER NOIR" loading="lazy"
+                <!-- Iframe perezoso: el src lo asigna el carrusel cuando la sección
+                     es visible y la tarjeta es centro o vecina -->
+                <iframe title="Vista en vivo de ATELIER NOIR — moda editorial en 3D" loading="lazy"
                         tabindex="-1" scrolling="no" data-src="./demos/atelier-noir/"
                         onload="this.closest('.reel-item').classList.add('live')"></iframe>
               </div>
               <span class="scene-vignette" aria-hidden="true"></span>
               <span class="scene-frame" aria-hidden="true"></span>
-              <div class="demo-panel">
-                <span class="studio-tag mono"><span class="dot" aria-hidden="true"></span>54 ESTUDIO</span>
-                <h3 class="demo-name">ATELIER NOIR</h3>
-                <p class="demo-desc">Moda editorial en 3D: prenda escultórica, scroll narrativo y configurador en vivo</p>
-                <span class="btn-gen demo-go">Explorar demo <span aria-hidden="true">→</span></span>
-              </div>
             </a>
 
-
-            <a class="reel-item" href="./demos/mono/">
+            <a class="reel-item" href="./demos/mono/" aria-label="MONO — SaaS de productividad">
               <div class="demo-screen">
                 <div class="demo-poster">
                   <span class="poster-mark" aria-hidden="true">LiV</span>
                   <span class="mono poster-note">Cargando vista…</span>
                 </div>
-                <!-- Iframe perezoso: el src lo asigna el carrusel cuando la tarjeta
-                     se vuelve centro o vecina; el póster cubre hasta onload -->
-                <iframe title="Vista previa de la demo MONO" loading="lazy"
+                <!-- Iframe perezoso: el src lo asigna el carrusel cuando la sección
+                     es visible y la tarjeta es centro o vecina -->
+                <iframe title="Vista en vivo de MONO — SaaS de productividad" loading="lazy"
                         tabindex="-1" scrolling="no" data-src="./demos/mono/"
                         onload="this.closest('.reel-item').classList.add('live')"></iframe>
               </div>
               <span class="scene-vignette" aria-hidden="true"></span>
               <span class="scene-frame" aria-hidden="true"></span>
-              <div class="demo-panel">
-                <span class="studio-tag mono"><span class="dot" aria-hidden="true"></span>54 ESTUDIO</span>
-                <h3 class="demo-name">MONO</h3>
-                <p class="demo-desc">SaaS de productividad: dashboard oscuro, densidad de datos, foco</p>
-                <span class="btn-gen demo-go">Explorar demo <span aria-hidden="true">→</span></span>
-              </div>
             </a>
 
-
-            <a class="reel-item" href="./demos/casa-luz/">
+            <a class="reel-item" href="./demos/casa-luz/" aria-label="CASA LUZ — restaurante de autor">
               <div class="demo-screen">
                 <div class="demo-poster">
                   <span class="poster-mark" aria-hidden="true">LiV</span>
                   <span class="mono poster-note">Cargando vista…</span>
                 </div>
-                <!-- Iframe perezoso: el src lo asigna el carrusel cuando la tarjeta
-                     se vuelve centro o vecina; el póster cubre hasta onload -->
-                <iframe title="Vista previa de la demo CASA LUZ" loading="lazy"
+                <!-- Iframe perezoso: el src lo asigna el carrusel cuando la sección
+                     es visible y la tarjeta es centro o vecina -->
+                <iframe title="Vista en vivo de CASA LUZ — restaurante de autor" loading="lazy"
                         tabindex="-1" scrolling="no" data-src="./demos/casa-luz/"
                         onload="this.closest('.reel-item').classList.add('live')"></iframe>
               </div>
               <span class="scene-vignette" aria-hidden="true"></span>
               <span class="scene-frame" aria-hidden="true"></span>
-              <div class="demo-panel">
-                <span class="studio-tag mono"><span class="dot" aria-hidden="true"></span>54 ESTUDIO</span>
-                <h3 class="demo-name">CASA LUZ</h3>
-                <p class="demo-desc">Restaurante de autor: luz baja, carta medida y mesa con dueño</p>
-                <span class="btn-gen demo-go">Explorar demo <span aria-hidden="true">→</span></span>
-              </div>
             </a>
-
+            </div>
+          </div>
+          <div class="show-controls">
+            <button class="reel-arrow" id="reel-prev" aria-label="Trabajo anterior"><span aria-hidden="true">←</span></button>
+            <div class="show-progress" id="show-progress" role="tablist" aria-label="Ir a un trabajo"></div>
+            <button class="reel-arrow" id="reel-next" aria-label="Trabajo siguiente"><span aria-hidden="true">→</span></button>
           </div>
         </div>
-        <div class="reel-nav">
-          <button class="reel-arrow" id="reel-prev" aria-label="Demo anterior">←</button>
-          <span class="reel-count mono" id="reel-count" aria-live="polite">01 / 04</span>
-          <button class="reel-arrow" id="reel-next" aria-label="Demo siguiente">→</button>
-        </div>
       </div>
-
-      <a class="section-cta" href="#demos" data-reveal>Ver las demos <span aria-hidden="true">→</span></a>
+      <a class="section-cta" href="#contacto" data-reveal>Pedir una pieza así <span aria-hidden="true">→</span></a>
     </section>
-
     <!-- Tecnologías -->
     <section class="tech" id="tecnologias" aria-labelledby="tech-title">
       <div class="section-head">
