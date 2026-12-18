@@ -331,7 +331,13 @@ body {
   justify-content: center;
   min-width: 0;
   min-height: 0;
+  /* El layout box del stage es mayor que la columna (luego lo escala el
+     transform): sin este recorte, el desbordamiento empuja el mockup
+     visualmente fuera de pantalla */
+  overflow: hidden;
 }
+
+.view-stage-wrap .mock-stage { flex: 0 0 auto; }
 
 .mock-stage {
   position: relative;

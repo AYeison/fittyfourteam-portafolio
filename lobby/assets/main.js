@@ -282,19 +282,148 @@
     },
   })
 
-  // Parallax de las escenas de demo: la vista en vivo se desplaza apenas
-  // mientras la escena cruza el viewport (profundidad cinemática)
-  document.querySelectorAll('.demo-scene').forEach((scene) => {
-    const screen = scene.querySelector('.demo-screen')
-    if (!screen) return
-    gsap.fromTo(
-      screen,
-      { y: -14 },
-      {
-        y: 14,
-        ease: 'none',
-        scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: true },
+  // ------------------------------------------------------------------
+  // Carrusel 3D de demos: el centro de frente, los vecinos girados en
+  // profundidad. Los iframes cargan solo cuando la tarjeta es centro o
+  // vecina (data-src → src). Click en un vecino lo trae al centro; el
+  // centro navega a la demo.
+  // ------------------------------------------------------------------
+  const reelTrack = document.getElementById('reel-track')
+  if (reelTrack) {
+    const items = [...reelTrack.querySelectorAll('.reel-item')]
+    const countEl = document.getElementById('reel-count')
+    let reelIdx = 0
+    let dragX = null
+    let dragMoved = false
+    const pad = (n) => String(n).padStart(2, '0')
+
+    const loadAround = (i) => {
+      items.forEach((el, j) => {
+        if (Math.abs(j - i) <= 1) {
+          const f = el.querySelector('iframe')
+          if (f && !f.src && f.dataset.src) f.src = f.dataset.src
+        }
+      })
+    }
+
+    const layoutReel = () => {
+      items.forEach((el, j) => {
+        const o = j - reelIdx
+        el.classList.toggle('is-center', o === 0)
+        el.classList.toggle('is-neighbor', Math.abs(o) === 1)
+        el.classList.toggle('is-far', Math.abs(o) >= 2)
+        el.style.zIndex = 10 - Math.abs(o)
+        el.style.transform =
+          o === 0
+            ? 'translateX(-50%) translateZ(0) rotateY(0deg)'
+            : Math.abs(o) === 1
+              ? `translateX(calc(-50% + ${o * 60}%)) translateY(3%) translateZ(-240px) rotateY(${o * -26}deg)`
+              : `translateX(calc(-50% + ${o * 78}%)) translateY(6%) translateZ(-460px) rotateY(${o * -32}deg)`
+      })
+      if (countEl) countEl.textContent = `${pad(reelIdx + 1)} / ${pad(items.length)}`
+      loadAround(reelIdx)
+    }
+
+    const goReel = (i) => {
+      reelIdx = Math.max(0, Math.min(items.length - 1, i))
+      layoutReel()
+    }
+
+    document.getElementById('reel-prev')?.addEventListener('click', () => goReel(reelIdx - 1))
+    document.getElementById('reel-next')?.addEventListener('click', () => goReel(reelIdx + 1))
+
+    items.forEach((el, j) => {
+      el.addEventListener('click', (e) => {
+        if (dragMoved) { e.preventDefault(); e.stopPropagation(); return }
+        if (j !== reelIdx) { e.preventDefault(); goReel(j) }
+      })
+    })
+
+    // swipe horizontal (pointer events cubren táctil y ratón)
+    reelTrack.addEventListener('pointerdown', (e) => { dragX = e.clientX; dragMoved = false })
+    reelTrack.addEventListener('pointermove', (e) => {
+      if (dragX !== null && Math.abs(e.clientX - dragX) > 12) dragMoved = true
+    })
+    window.addEventListener('pointerup', (e) => {
+      if (dragX === null) return
+      const dx = e.clientX - dragX
+      dragX = null
+      if (Math.abs(dx) >= 48) goReel(reelIdx + (dx < 0 ? 1 : -1))
+    })
+
+    layoutReel()
+    window.addEventListener('resize', layoutReel)
+  }
+
+  // ------------------------------------------------------------------
+  // Scroll tipo reel: cada gesto lleva directo a la sección siguiente o
+  // anterior. Si la sección activa es más alta que el viewport, se deja
+  // scrollear dentro hasta su borde antes de saltar. Desactivado con
+  // reduced-motion.
+  // ------------------------------------------------------------------
+  if (!reduced) {
+    const sections = [...document.querySelectorAll('main > section')]
+    let reelLock = false
+    const vh = () => window.innerHeight
+
+    const activeIndex = () => {
+      const y = window.scrollY
+      let idx = 0
+      sections.forEach((s, i) => { if (y >= s.offsetTop - vh() * 0.4) idx = i })
+      return idx
+    }
+
+    const scrollToSection = (i) => {
+      const s = sections[i]
+      if (!s) return
+      reelLock = true
+      window.scrollTo({ top: s.offsetTop, behavior: 'smooth' })
+      setTimeout(() => { reelLock = false }, 900)
+    }
+
+    const step = (dir) => {
+      const i = activeIndex()
+      const sec = sections[i]
+      if (!sec) return
+      const y = window.scrollY
+      const atTop = y <= sec.offsetTop + 4
+      const atBottom = y + vh() >= sec.offsetTop + sec.offsetHeight - 4
+      const taller = sec.offsetHeight > vh() + 8
+      if (dir > 0) {
+        if (taller && !atBottom) return
+        if (i < sections.length - 1) scrollToSection(i + 1)
+      } else {
+        if (taller && !atTop) return
+        if (i > 0) scrollToSection(i - 1)
       }
-    )
-  })
+    }
+
+    window.addEventListener('wheel', (e) => {
+      if (reelLock) { e.preventDefault(); return }
+      if (Math.abs(e.deltaY) < 24) return
+      const i = activeIndex()
+      const sec = sections[i]
+      if (!sec) return
+      const y = window.scrollY
+      const atTop = y <= sec.offsetTop + 4
+      const atBottom = y + vh() >= sec.offsetTop + sec.offsetHeight - 4
+      const taller = sec.offsetHeight > vh() + 8
+      if (e.deltaY > 0) {
+        if (taller && !atBottom) return
+        if (i < sections.length - 1) { e.preventDefault(); scrollToSection(i + 1) }
+      } else {
+        if (taller && !atTop) return
+        if (i > 0) { e.preventDefault(); scrollToSection(i - 1) }
+      }
+    }, { passive: false })
+
+    let touchY = null
+    window.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY }, { passive: true })
+    window.addEventListener('touchend', (e) => {
+      if (touchY === null) return
+      const dy = touchY - e.changedTouches[0].clientY
+      touchY = null
+      if (Math.abs(dy) >= 60) step(dy > 0 ? 1 : -1)
+    }, { passive: true })
+  }
 })()

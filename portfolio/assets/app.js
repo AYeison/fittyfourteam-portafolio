@@ -174,15 +174,18 @@
     fitStage()
   }
 
-  // escala el stage para que quepa en su columna (sin cortar)
+  // Escala el stage para que quepa en su columna sin cortarse. El stage
+  // conserva su tamaño lógico (1280x800 etc.) y solo se reduce con transform:
+  // achicar también el layout box dejaba al .screen interior sobresaliendo
+  // hacia abajo y a la derecha (el mockup se "iba" fuera de pantalla)
   function fitStage() {
     const d = DEVICES[device]
     const availW = stageWrap.clientWidth - 24
     const availH = Math.max(stageWrap.clientHeight - 24, 320)
     const scale = Math.min(1, availW / d.w, availH / d.h)
+    stage.style.width = d.w + 'px'
+    stage.style.height = d.h + 'px'
     stage.style.transform = `scale(${scale})`
-    stage.style.width = d.w * scale + 'px'
-    stage.style.height = d.h * scale + 'px'
   }
 
   // ---------- cambio de proyecto ----------
