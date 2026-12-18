@@ -1297,3 +1297,50 @@ html.anim .cue-line { transform: scaleX(0); transform-origin: left center; }
   .seg .bar { width: 30px; }
   .reel-arrow { width: 50px; height: 50px; }
 }
+
+/* ------------------------------------------------------------------
+   Intro del logo (storyboard 6 beats · 3.5s). Overlay a pantalla
+   completa sobre #0D0D0D; main.js la muestra solo con GSAP disponible
+   y sin reduced-motion. Click = saltar al final.
+   ------------------------------------------------------------------ */
+
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0D0D0D;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.intro-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.intro-mark {
+  width: min(58vw, 380px);
+  overflow: visible;
+}
+
+.intro-mark path { fill: none; }
+
+.intro-word {
+  overflow: hidden;
+  padding-top: 10px;
+}
+
+.intro-word span {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(20px, 3.2vw, 34px);
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: var(--text);
+  transform: translateY(110%);
+}

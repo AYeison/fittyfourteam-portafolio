@@ -506,13 +506,99 @@
 
   gsap.registerPlugin(ScrollTrigger)
 
+  // ------------------------------------------------------------------
+  // Intro del logo — storyboard "54 ESTUDIO — Logo Animation" (3.5s):
+  // 01 chispa con anillos · 02 unveil del L por trazo · 03 V elástica
+  // con swoosh turquesa · 04 pulso de impacto · 05 reveal tipográfico
+  // con tracking · 06 settle y traspaso al hero. Click la salta.
+  // Devuelve los segundos de gracia antes de que entre el hero.
+  // ------------------------------------------------------------------
+  const playIntro = () => {
+    const overlay = document.getElementById('intro')
+    if (!overlay) return 0
+    const dot = overlay.querySelector('.intro-dot')
+    const dotglow = overlay.querySelector('.intro-dotglow')
+    const rings = overlay.querySelectorAll('.intro-ring')
+    const ticks = overlay.querySelectorAll('.intro-ticks line')
+    const pL = overlay.querySelector('.p-L')
+    const pDash = overlay.querySelector('.p-dash')
+    const pI = overlay.querySelector('.p-i')
+    const pV = overlay.querySelector('.p-V')
+    const swoosh = overlay.querySelector('.p-Vswoosh')
+    const sym = overlay.querySelector('.intro-sym')
+    const word = document.getElementById('intro-word')
+    const stage = document.getElementById('intro-stage')
+
+    // Preparar trim-stroke: cada path oculto por su propia longitud
+    const paths = [pL, pDash, pI, pV, swoosh].filter(Boolean)
+    paths.forEach((p) => {
+      const len = p.getTotalLength()
+      p.style.strokeDasharray = `${len}`
+      p.style.strokeDashoffset = `${len}`
+    })
+
+    overlay.style.display = 'flex'
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'power3.out' },
+      onComplete: () => overlay.remove(),
+    })
+
+    // 01 · THE SPARK (0.0–0.4): el punto brota y lanza anillos
+    tl.fromTo(dot, { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.32, ease: 'back.out(2.4)' }, 0)
+    rings.forEach((ring, i) => {
+      tl.fromTo(
+        ring,
+        { scale: 0.25, opacity: 0.7, transformOrigin: '50% 50%' },
+        { scale: 3.4 - i * 0.5, opacity: 0, duration: 1.0, ease: 'power2.out' },
+        0.08 + i * 0.14
+      )
+    })
+
+    // 02 · THE FRAMEWORK (0.4–1.0): trim-stroke revela el L y su barra
+    tl.to(pL, { strokeDashoffset: 0, duration: 0.42, ease: 'power2.inOut' }, 0.42)
+      .to(ticks, { opacity: 1, duration: 0.2, stagger: 0.04 }, 0.5)
+      .to(pDash, { strokeDashoffset: 0, duration: 0.2, ease: 'power2.out' }, 0.72)
+      .to(ticks, { opacity: 0, duration: 0.3, stagger: 0.03 }, 0.9)
+
+    // 03 · KINETIC ASSEMBLY (1.05–1.6): la V barre con swoosh turquesa
+    tl.to(pI, { strokeDashoffset: 0, duration: 0.16, ease: 'power2.out' }, 1.02)
+      .to(pV, { strokeDashoffset: 0, duration: 0.4, ease: 'power3.inOut' }, 1.1)
+      .to(swoosh, { strokeDashoffset: 0, duration: 0.28, ease: 'power2.in' }, 1.18)
+      .to(swoosh, { opacity: 0, duration: 0.3 }, 1.5)
+      .fromTo(sym, { scale: 1.04, transformOrigin: '50% 55%' }, { scale: 1, duration: 0.3, ease: 'elastic.out(1, 0.55)' }, 1.48)
+
+    // 04 · SYMBOL IMPACT (1.6–2.2): pulso ease-out y el punto ilumina
+    tl.to(sym, { scale: 1.045, duration: 0.22, ease: 'power2.out' }, 1.62)
+      .to(sym, { scale: 1, duration: 0.3, ease: 'power2.out' }, 1.84)
+      .to(dotglow, { opacity: 0.9, duration: 0.18 }, 1.66)
+      .to(dotglow, { opacity: 0, duration: 0.5 }, 1.9)
+      .fromTo(rings[2], { scale: 0.3, opacity: 0.8 }, { scale: 2.6, opacity: 0, duration: 0.7, ease: 'power2.out' }, 1.66)
+
+    // 05 · TYPOGRAPHY REVEAL (2.2–2.8): wordmark sube desde máscara
+    //      con tracking que se contrae
+    tl.to(word, { y: 0, duration: 0.5, ease: 'power3.out' }, 2.2)
+      .to(word, { letterSpacing: '0.1em', textIndent: '0.1em', duration: 0.55, ease: 'power2.out' }, 2.24)
+
+    // 06 · HERO SETTLE (2.8–3.5): el overlay se disuelve y cede al sitio
+    tl.to(stage, { scale: 0.94, opacity: 0.4, duration: 0.5, ease: 'power2.in' }, 3.0)
+      .to(overlay, { opacity: 0, duration: 0.45, ease: 'power2.inOut' }, 3.05)
+
+    // Click en cualquier parte: saltar al settle final
+    overlay.addEventListener('click', () => tl.seek(3.0))
+
+    return 3.1
+  }
+
+  const introDelay = playIntro()
+
   // Entrada del hero: el isotipo entra con escala, las palabras suben tras
   // su máscara, la línea de la señal se dibuja al final. El estado inicial
   // (oculto) lo pone el CSS bajo html.anim: así no hay destello entre el
   // primer paint y la animación. Los tweens terminan en el estado final y
   // limpian el transform; la opacidad inline (1) queda y pisa la del CSS.
   gsap
-    .timeline({ defaults: { ease: 'power3.out' } })
+    .timeline({ defaults: { ease: 'power3.out' }, delay: introDelay })
     .fromTo(
       '.hero-mark',
       { y: 24, scale: 0.94 },
