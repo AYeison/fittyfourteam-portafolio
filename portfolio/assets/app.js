@@ -1,15 +1,18 @@
-/* Portfolio de recreaciones — carrusel + mockups de dispositivo
-   Los slides se generan desde la configuración PROJECTS (abajo).
-   El iframe carga perezosamente: solo cuando su slide se vuelve activa. */
+/* Portfolio de recreaciones — escena de selección estilo "personaje".
+   Un solo escenario (mockup + info) que cambia de proyecto: el riel de la
+   izquierda lista los proyectos, las flechas y el teclado navegan, y la
+   URL admite ?proyecto=N para enlazar directamente a uno. */
 (() => {
   'use strict'
 
   const PROJECTS = [
     {
       name: 'BIOBIO Technology',
+      short: 'BIOBIO',
       desc: 'Tienda de tecnología con modo claro/oscuro, filtros de precio y categoría, catálogo en CLP y ficha de producto. Original en WordPress/WooCommerce.',
       tag: 'E-commerce · WordPress',
       dir: 'biobio',
+      accent: '#5AA9FF',
       pages: [
         ['Inicio', 'index.html'],
         ['Tienda', 'tienda.html'],
@@ -21,9 +24,11 @@
     },
     {
       name: 'Alexander Franco Art',
+      short: 'FRANCO',
       desc: 'Portafolio de artista pintor: hero de estudio, galería de obras, tienda de impresos y contacto para comisiones. Original en WordPress.',
       tag: 'Portafolio · Arte',
       dir: 'franco',
+      accent: '#E8853D',
       pages: [
         ['Inicio', 'index.html'],
         ['Gallery', 'gallery.html'],
@@ -35,9 +40,11 @@
     },
     {
       name: 'Gema Henao Hair Stylist',
+      short: 'GEMA',
       desc: 'Salón de belleza y estética: servicios, depilación láser con precios por zona, galería, consejos y contacto. Secciones diagonales en crema.',
       tag: 'Negocio local · Belleza',
       dir: 'gema',
+      accent: '#D9A441',
       pages: [
         ['Inicio', 'index.html'],
         ['Servicios', 'servicios.html'],
@@ -50,9 +57,11 @@
     },
     {
       name: 'Venezuelan Treats',
+      short: 'TREATS',
       desc: 'Tienda de dulces venezolanos: catálogo de productos, recetas, historia y pedidos por WhatsApp. Original en Shopify.',
       tag: 'E-commerce · Shopify',
       dir: 'treats',
+      accent: '#E4707E',
       pages: [
         ['Inicio', 'index.html'],
         ['Productos', 'productos.html'],
@@ -64,108 +73,93 @@
     },
   ]
 
-  // Tamaños lógicos por dispositivo (el iframe se dibuja a este tamaño y el
-  // contenedor se escala con transform para caber en la columna)
+  // Tamaños lógicos por dispositivo: el iframe se dibuja a este tamaño y el
+  // contenedor se escala con transform para caber en su columna
   const DEVICES = {
     desktop: { w: 1280, h: 800 },
     tablet: { w: 768, h: 1024 },
     phone: { w: 390, h: 844 },
   }
 
-  const track = document.getElementById('track')
-  const dotsBox = document.getElementById('dots')
+  const rail = document.getElementById('rail')
+  const view = document.getElementById('view')
+  const viewTag = document.getElementById('view-tag')
+  const viewName = document.getElementById('view-name')
+  const viewDesc = document.getElementById('view-desc')
+  const viewLink = document.getElementById('view-link')
+  const deviceGroup = document.getElementById('device-group')
+  const pageGroup = document.getElementById('page-group')
+  const stage = document.getElementById('mock-stage')
+  const stageWrap = document.getElementById('stage-wrap')
+  const frame = document.getElementById('mock-frame')
+  const arrowIndex = document.getElementById('arrow-index')
+  const wash = document.querySelector('.stage-wash')
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  let current = 0
-  let timer = null
 
-  // ---------- construcción de slides ----------
+  let current = -1
+  let device = 'desktop'
+  let switching = false
+  const loaded = new Set()
+
+  // ---------- riel de proyectos ----------
   PROJECTS.forEach((p, i) => {
-    const slide = document.createElement('article')
-    slide.className = 'c-slide'
-    slide.setAttribute('aria-label', `${i + 1} de ${PROJECTS.length}: ${p.name}`)
+    const btn = document.createElement('button')
+    btn.className = 'rail-item'
+    btn.style.setProperty('--accent', p.accent)
+    btn.setAttribute('role', 'tab')
+    btn.setAttribute('aria-label', `${p.name}`)
+    btn.innerHTML = `
+      <span class="rail-thumb mono" aria-hidden="true">${p.short.slice(0, 2)}</span>
+      <span class="rail-name mono">${p.short}</span>`
+    btn.addEventListener('click', () => goTo(i))
+    rail.appendChild(btn)
+  })
 
-    const pageChips = p.pages
+  const railItems = [...rail.children]
+
+  // ---------- controles del proyecto activo ----------
+  function buildControls(p) {
+    deviceGroup.innerHTML = ['desktop', 'tablet', 'phone']
+      .map(
+        (d) =>
+          `<button class="ctrl device-ctrl" data-device="${d}" aria-pressed="${d === device}">
+             ${d === 'desktop' ? 'Desktop' : d === 'tablet' ? 'Tablet' : 'Móvil'}
+           </button>`
+      )
+      .join('')
+
+    pageGroup.innerHTML = p.pages
       .map(
         ([label, file], j) =>
           `<button class="ctrl page-ctrl" data-page="${file}" aria-pressed="${j === 0}">${label}</button>`
       )
       .join('')
 
-    const deviceBtns = ['desktop', 'tablet', 'phone']
-      .map(
-        (d) =>
-          `<button class="ctrl device-ctrl" data-device="${d}" aria-pressed="${d === p.device}">
-             ${d === 'desktop' ? 'Desktop' : d === 'tablet' ? 'Tablet' : 'Móvil'}
-           </button>`
-      )
-      .join('')
-
-    slide.innerHTML = `
-      <div class="slide-info">
-        <span class="tag">54 ESTUDIO · ${p.tag}</span>
-        <h2>${p.name}</h2>
-        <p>${p.desc}</p>
-        <a class="slide-link" href="./${p.dir}/index.html" target="_blank" rel="noreferrer">Abrir sitio completo ↗</a>
-        <div class="mock-controls">
-          <div class="ctrl-group" role="group" aria-label="Dispositivo">${deviceBtns}</div>
-          <div class="ctrl-group" role="group" aria-label="Página del sitio">${pageChips}</div>
-        </div>
-      </div>
-      <div class="mock-stage-wrap">
-        <div class="mock-stage" data-device="${p.device}">
-          <iframe title="Vista previa de ${p.name}" loading="lazy" tabindex="0"
-                  referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-      </div>`
-
-    // estado mutable del slide
-    slide._device = p.device
-    slide._loaded = false
-    track.appendChild(slide)
-
-    // punto del carrusel
-    const dot = document.createElement('button')
-    dot.setAttribute('role', 'tab')
-    dot.setAttribute('aria-label', `Ir a ${p.name}`)
-    dot.addEventListener('click', () => goTo(i))
-    dotsBox.appendChild(dot)
-
-    // selector de dispositivo: cambia marco + tamaño lógico + reescala
-    slide.querySelectorAll('.device-ctrl').forEach((btn) => {
+    deviceGroup.querySelectorAll('.device-ctrl').forEach((btn) => {
       btn.addEventListener('click', () => {
-        slide._device = btn.dataset.device
-        slide.querySelectorAll('.device-ctrl').forEach((b) =>
+        device = btn.dataset.device
+        deviceGroup.querySelectorAll('.device-ctrl').forEach((b) =>
           b.setAttribute('aria-pressed', String(b === btn))
         )
-        applyDevice(slide)
+        applyDevice()
       })
     })
 
-    // selector de página: cambia el src del iframe
-    slide.querySelectorAll('.page-ctrl').forEach((btn) => {
+    pageGroup.querySelectorAll('.page-ctrl').forEach((btn) => {
       btn.addEventListener('click', () => {
-        slide.querySelectorAll('.page-ctrl').forEach((b) =>
+        pageGroup.querySelectorAll('.page-ctrl').forEach((b) =>
           b.setAttribute('aria-pressed', String(b === btn))
         )
-        const frame = slide.querySelector('iframe')
-        frame.src = `./${p.dir}/${btn.dataset.page}`
+        frame.src = `./${PROJECTS[current].dir}/${btn.dataset.page}`
       })
     })
-  })
-
-  const slides = [...track.children]
+  }
 
   // ---------- dispositivo y escalado ----------
-  function applyDevice(slide) {
-    const stage = slide.querySelector('.mock-stage')
-    const frame = stage.querySelector('iframe')
-    const d = DEVICES[slide._device]
-    stage.dataset.device = slide._device
+  function applyDevice() {
+    const d = DEVICES[device]
+    stage.className = 'mock-stage device-' + device
 
-    // reconstruir el marco según dispositivo
-    stage.className = 'mock-stage device-' + slide._device
-
-    // el iframe conserva su tamaño lógico; el monitor lleva su pantalla interior
     let screen = stage.querySelector('.screen')
     if (!screen) {
       screen = document.createElement('div')
@@ -177,43 +171,69 @@
     frame.style.height = d.h + 'px'
     screen.style.width = d.w + 'px'
     screen.style.height = d.h + 'px'
-    fitStage(slide)
+    fitStage()
   }
 
   // escala el stage para que quepa en su columna (sin cortar)
-  function fitStage(slide) {
-    const stage = slide.querySelector('.mock-stage')
-    const wrap = slide.querySelector('.mock-stage-wrap')
-    const d = DEVICES[slide._device]
-    const availW = wrap.clientWidth - 24
-    const availH = Math.max(window.innerHeight - 240, 380)
+  function fitStage() {
+    const d = DEVICES[device]
+    const availW = stageWrap.clientWidth - 24
+    const availH = Math.max(stageWrap.clientHeight - 24, 320)
     const scale = Math.min(1, availW / d.w, availH / d.h)
     stage.style.transform = `scale(${scale})`
     stage.style.width = d.w * scale + 'px'
     stage.style.height = d.h * scale + 'px'
   }
 
-  // ---------- navegación ----------
-  function goTo(i) {
-    current = (i + slides.length) % slides.length
-    track.style.transform = `translateX(-${current * 100}%)`
-    dotsBox.querySelectorAll('button').forEach((dot, j) =>
-      dot.setAttribute('aria-current', String(j === current))
-    )
-    slides.forEach((slide, j) => slide.setAttribute('aria-hidden', String(j !== current)))
-    loadFrame(slides[current])
-    slides.forEach((s, j) => {
-      if (j === current) fitStage(s)
+  // ---------- cambio de proyecto ----------
+  function paint(i) {
+    const p = PROJECTS[i]
+    view.style.setProperty('--accent', p.accent)
+    wash.style.setProperty('--accent', p.accent)
+    viewTag.textContent = `54 ESTUDIO · ${p.tag}`
+    viewName.textContent = p.name
+    viewDesc.textContent = p.desc
+    viewLink.href = `./${p.dir}/index.html`
+    device = p.device
+    buildControls(p)
+    applyDevice()
+    arrowIndex.textContent = `${String(i + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`
+    railItems.forEach((btn, j) => {
+      btn.setAttribute('aria-selected', String(j === i))
+      btn.classList.toggle('active', j === i)
     })
+
+    if (!loaded.has(i)) {
+      loaded.add(i)
+      frame.src = `./${p.dir}/${p.pages[0][1]}`
+    }
+
+    history.replaceState(null, '', `?proyecto=${i + 1}`)
   }
 
-  // el iframe solo carga cuando su slide se muestra (ahorra peticiones)
-  function loadFrame(slide) {
-    if (slide._loaded) return
-    slide._loaded = true
-    const idx = slides.indexOf(slide)
-    const [label, file] = PROJECTS[idx].pages[0]
-    slide.querySelector('iframe').src = `./${PROJECTS[idx].dir}/${file}`
+  // Transición: el escenario sale, se pinta el proyecto y vuelve a entrar.
+  // El nombre re-dispara su animación reiniciando la clase .in (reflow).
+  function goTo(i) {
+    const next = (i + PROJECTS.length) % PROJECTS.length
+    if (next === current || switching) return
+    switching = true
+
+    const show = () => {
+      current = next
+      paint(current)
+      viewName.classList.remove('in')
+      void viewName.offsetWidth
+      viewName.classList.add('in')
+      view.classList.remove('switching')
+      switching = false
+    }
+
+    if (reduced) {
+      show()
+      return
+    }
+    view.classList.add('switching')
+    setTimeout(show, 260)
   }
 
   document.getElementById('prev').addEventListener('click', () => goTo(current - 1))
@@ -223,23 +243,12 @@
     if (e.key === 'ArrowRight') goTo(current + 1)
   })
 
-  // autoplay opcional (desactivado por defecto)
-  const autoplay = document.getElementById('autoplay')
-  autoplay.addEventListener('change', () => {
-    if (autoplay.checked && !reduced) {
-      timer = setInterval(() => goTo(current + 1), 6000)
-    } else if (timer) {
-      clearInterval(timer)
-      timer = null
-    }
-  })
+  window.addEventListener('resize', fitStage)
 
-  window.addEventListener('resize', () => fitStage(slides[current]))
-
-  // arranque
-  slides.forEach((s, j) => {
-    applyDevice(s)
-    s.setAttribute('aria-hidden', String(j !== 0))
-  })
-  goTo(0)
+  // arranque: ?proyecto=N (1-based) o el primero
+  const fromUrl = parseInt(new URLSearchParams(location.search).get('proyecto'), 10)
+  const start = Number.isInteger(fromUrl) && fromUrl >= 1 && fromUrl <= PROJECTS.length ? fromUrl - 1 : 0
+  current = start
+  paint(current)
+  viewName.classList.add('in')
 })()

@@ -606,7 +606,7 @@ main { position: relative; z-index: 1; }
   transition: opacity 0.6s ease;
 }
 
-.demo-screen.live iframe { opacity: 1; }
+.demo-scene.live iframe { opacity: 1; }
 
 .demo-poster {
   position: absolute;
@@ -622,7 +622,7 @@ main { position: relative; z-index: 1; }
   transition: opacity 0.6s ease;
 }
 
-.demo-screen.live .demo-poster { opacity: 0; pointer-events: none; }
+.demo-scene.live .demo-poster { opacity: 0; pointer-events: none; }
 
 .poster-mark {
   font-family: var(--display);

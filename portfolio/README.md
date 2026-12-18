@@ -40,12 +40,16 @@ portfolio/
 
 Los `_build.py` son los generadores usados para crear las páginas (no se necesitan en runtime); quedan en el repo para regenerarlas tras editar textos.
 
-## El carrusel (`index.html`)
+## La escena de proyectos (`index.html`)
 
-- **Navegación**: flechas ← →, puntos inferiores, teclado (flechas) y autoplay opcional (checkbox del header, apagado por defecto; se desactiva solo con `prefers-reduced-motion`).
-- **Mockup de dispositivo**: cada slide muestra el sitio real dentro de un `iframe` con marco de **desktop (1280×800), tablet (768×1024) o móvil (390×844)**; el marco se escala para caber siempre sin cortarse.
-- **Cambio de página interna**: los chips de cada slide navegan el iframe por las páginas del proyecto.
-- Los iframes cargan perezosamente: solo se carga el de la slide visible.
+Inspirada en las páginas de selección de personaje de Genshin Impact:
+
+- **Riel vertical** (horizontal en móvil) con los 4 proyectos; el activo se marca con su color de acento.
+- **Escenario único**: información (nombre con entrada enmascarada, tag, descripción, CTA) + mockup de dispositivo con el sitio real en vivo.
+- **Cada proyecto tiene acento propio** (azul BIOBIO, naranja Franco, dorado Gema, rosa Treats) que tiñe bordes, controles y un lavado sutil del fondo.
+- **Navegación**: flechas ‹ › (abajo a la derecha), riel, teclado (← →) y enlace directo `?proyecto=N`.
+- **Dentro del mockup**: cambio entre **desktop / tablet / móvil** y entre las **páginas internas** del proyecto.
+- El iframe se recicla: solo carga el proyecto que se visita (los ya visitados quedan en caché del navegador).
 
 ## Supuestos documentados
 
