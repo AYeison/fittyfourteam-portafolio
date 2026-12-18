@@ -340,7 +340,7 @@
               ? 'translateX(-50%)'
               : `translateX(calc(-50% + ${o * 46}%)) scale(0.82) perspective(1100px) rotateY(${o * -14}deg)`
         } else if (a === 1) {
-          el.style.transform = `translateX(calc(-50% + ${o * 32}%)) scale(0.84) perspective(1200px) rotateY(${o * -18}deg)`
+          el.style.transform = `translateX(calc(-50% + ${o * 25}%)) scale(0.84) perspective(1200px) rotateY(${o * -20}deg)`
         } else if (a === 2) {
           el.style.transform = `translateX(calc(-50% + ${o * 56}%)) scale(0.64) perspective(1200px) rotateY(${o * -14}deg)`
         } else {
@@ -399,10 +399,6 @@
 
     document.getElementById('reel-prev')?.addEventListener('click', () => go(reelIdx - 1))
     document.getElementById('reel-next')?.addEventListener('click', () => go(reelIdx + 1))
-
-    document.querySelectorAll('.chrome-pager button').forEach((b) => {
-      b.addEventListener('click', () => go(reelIdx + Number(b.dataset.pager)))
-    })
 
     items.forEach((el, j) => {
       el.addEventListener('click', (e) => {
