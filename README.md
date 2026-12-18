@@ -9,7 +9,10 @@ autocontenida y acreditada al estudio.
 
 ## Sitio en vivo
 
-**<https://ayeison.github.io/fittyfourteam-portafolio/>**
+**<https://ayeison.github.io/fittyfourteam-portafolio/>** — la raíz es el
+**lobby**: recepción con la identidad del estudio y grid de demos.
+La demo 3D vive en
+[`/demos/atelier-noir/`](https://ayeison.github.io/fittyfourteam-portafolio/demos/atelier-noir/).
 
 ## Demos
 
