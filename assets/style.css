@@ -991,3 +991,22 @@ main { position: relative; z-index: 1; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ------------------------------------------------------------------
+   Estado inicial de las animaciones (hero + reveals de scroll).
+   Solo aplica bajo html.anim, que main.js añade cuando hay GSAP y no
+   hay reduced-motion: sin JS o con animación reducida, todo el
+   contenido es visible desde el primer paint. Esto elimina el
+   destello de "visible → oculto → animado" que producía gsap.from().
+   Los tweens terminan en el estado final; la opacidad inline que
+   GSAP deja (1) pisa esta regla al terminar.
+   ------------------------------------------------------------------ */
+html.anim [data-reveal],
+html.anim .section-head,
+html.anim .hero-mark,
+html.anim [data-hero],
+html.anim .hero-cue { opacity: 0; }
+
+html.anim .word-line { transform: translateY(110%); }
+html.anim .hero-rule { transform: scaleX(0); }
+html.anim .cue-line { transform: scaleX(0); transform-origin: left center; }
