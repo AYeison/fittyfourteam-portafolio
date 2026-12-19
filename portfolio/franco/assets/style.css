@@ -20,8 +20,6 @@
 }
 body { min-width: 320px; }
 .site-header { background: var(--header-bg); }
-.logo-mark.franko-mark { position: relative; border: 2px solid var(--accent); border-radius: 50%; background: transparent; }
-.logo-mark.franko-mark::after { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
 .franco-hero { background: var(--bg); }
 .franco-hero h1 { max-width: 10ch; color: var(--accent); font-family: var(--font-display); font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 600; }
 .franco-hero .hero-image { border: 1px solid var(--accent); filter: saturate(.82) sepia(.08); }

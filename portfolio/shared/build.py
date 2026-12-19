@@ -70,13 +70,14 @@ def image(site: str, filename: str, alt: str, class_name: str = "", eager: bool 
 
 
 def logo(site: str) -> str:
+    mark = f'<img class="logo-svg" src="../shared/assets/logos/{site}.svg" alt="" width="42" height="42" aria-hidden="true" decoding="async" />'
     if site == "biobio":
-        return '<span class="logo-mark">B</span><span class="logo-text">Biobio<small>Technology Service</small></span>'
+        return mark + '<span class="logo-text">Biobio<small>Technology Service</small></span>'
     if site == "franco":
-        return '<span class="logo-mark franko-mark" aria-hidden="true"></span><span class="logo-text">Alexander Franco<small>Art LLC</small></span>'
+        return mark + '<span class="logo-text">Alexander Franco<small>Art LLC</small></span>'
     if site == "gema":
-        return '<span class="logo-mark serif">GH</span><span class="logo-text">Gema Henao<small>Hair Stylist</small></span>'
-    return '<span class="logo-mark treats-mark">VT</span><span class="logo-text">Venezuelan<small>TREATS</small></span>'
+        return mark + '<span class="logo-text">Gema Henao<small>Hair Stylist</small></span>'
+    return mark + '<span class="logo-text">Venezuelan<small>TREATS</small></span>'
 
 
 def top_strip(site: str) -> str:

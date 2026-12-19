@@ -37,7 +37,6 @@ html[data-theme='light'] {
 }
 body { min-width: 320px; }
 .site-header { box-shadow: none; }
-.logo .logo-mark { border-radius: 8px; }
 .logo-text { letter-spacing: .02em; }
 .hero { background: var(--bg); }
 .hero-copy h1 { max-width: 12ch; font-weight: 700; letter-spacing: -.02em; }

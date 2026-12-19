@@ -20,7 +20,6 @@
 }
 body { min-width: 320px; }
 .site-header { border-bottom: 2px solid var(--text); }
-.logo-mark.serif { border: 2px solid var(--text); border-radius: 50%; background: var(--bg); color: var(--text); font-family: var(--font-display); }
 .gema-hero { background: #f6dfc0; border-bottom: 2px solid var(--text); }
 .gema-hero h1, .page h1, .section h2, .quote p { font-family: var(--font-display); }
 .gema-hero h1 { max-width: 15ch; color: var(--text); font-size: clamp(2rem, 4vw, 3.5rem); }
