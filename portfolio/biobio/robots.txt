@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://biobiotech.com/sitemap.xml
+Sitemap: https://ayeison.github.io/fittyfourteam-portafolio/portfolio/biobio/sitemap.xml

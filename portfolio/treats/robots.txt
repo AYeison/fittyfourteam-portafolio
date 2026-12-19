@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://venezuelantreats.com/sitemap.xml
+Sitemap: https://ayeison.github.io/fittyfourteam-portafolio/portfolio/treats/sitemap.xml

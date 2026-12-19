@@ -1,88 +1,61 @@
-/* BIOBIO Technology — Estilos específicos */
 :root {
-  --primary: #5f8a96;
-  --primary-dark: #3d5a63;
-  --secondary: #8fb7c2;
-  --accent: #E8F0F2;
-  --dark: #22303a;
+  --bg: #0e1113;
+  --surface: #151a1d;
+  --card: #10151a;
+  --text: #eef2f4;
+  --muted: #aab6bc;
+  --line: #303b42;
+  --accent: #2fd08a;
+  --accent-hover: #21b06e;
+  --accent-text: #6ce5ae;
+  --accent-contrast: #07130d;
+  --header-bg: #151a1d;
+  --footer-bg: #151a1d;
+  --input-bg: #0e1113;
+  --top-bg: #090c0e;
+  --top-text: #eef2f4;
+  --focus: #6ce5ae;
+  --font-body: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
-
-/* Hero con gradient azul tech */
-.hero {
-  background: linear-gradient(135deg, #E8F0F2 0%, #D4E4E8 100%);
+html[data-theme='light'] {
+  --bg: #f4f6f7;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --text: #1c2428;
+  --muted: #5b686e;
+  --line: #dfe5e8;
+  --accent: #1a9e5f;
+  --accent-hover: #147a49;
+  --accent-text: #147a49;
+  --accent-contrast: #07130d;
+  --header-bg: #ffffff;
+  --footer-bg: #ffffff;
+  --input-bg: #ffffff;
+  --top-bg: #e8edef;
+  --top-text: #1c2428;
+  --focus: #147a49;
 }
-
-/* Botones primary azul tech */
-.btn-primary {
-  background: var(--primary);
-  color: white;
+body { min-width: 320px; }
+.site-header { box-shadow: none; }
+.logo-text { letter-spacing: .02em; }
+.hero { background: var(--bg); }
+.hero-copy h1 { max-width: 12ch; font-weight: 700; letter-spacing: -.02em; }
+.hero-image { border: 1px solid var(--line); }
+.section-head .text-link { flex-shrink: 0; }
+.product-card { box-shadow: none; }
+.product-body .btn { width: 100%; }
+.filters { position: sticky; top: 100px; }
+.catalog .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cart-panel .btn { margin-top: 20px; }
+.product-page-copy h1 { font-size: clamp(2rem, 4vw, 3.5rem); }
+.info-card { background: var(--surface); }
+@media (max-width: 1000px) {
+  .catalog .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-.btn-primary:hover {
-  background: var(--primary-dark);
+@media (max-width: 760px) {
+  .filters { position: static; }
+  .hero-copy h1 { max-width: none; }
 }
-
-.btn-secondary {
-  background: var(--dark);
-  color: white;
-}
-
-.btn-secondary:hover {
-  background: #1a252d;
-}
-
-/* Cards con borde azul */
-.card {
-  border: 1px solid #D4E4E8;
-}
-
-.card:hover {
-  border-color: var(--primary);
-}
-
-/* Price en color primary */
-.card-price {
-  color: var(--primary);
-}
-
-/* Newsletter gradient azul */
-.newsletter {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-}
-
-/* Logo */
-.logo span:first-child {
-  background: var(--dark);
-  color: white;
-  border-radius: var(--radius-md);
-  width: 45px;
-  height: 45px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-}
-
-/* Header dark */
-.site-header {
-  background: rgba(34, 48, 58, 0.95);
-  border-bottom: 1px solid var(--primary);
-}
-
-.site-header .logo,
-.site-header .main-nav a {
-  color: white;
-}
-
-.site-header .main-nav a:hover,
-.site-header .main-nav a.active {
-  color: var(--secondary);
-}
-
-.site-header .main-nav a::after {
-  background: var(--secondary);
-}
-
-.mobile-menu-btn span {
-  background: white;
+@media (max-width: 480px) {
+  .catalog .product-grid { grid-template-columns: 1fr; }
 }

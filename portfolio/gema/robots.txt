@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://gemahenao.com/sitemap.xml
+Sitemap: https://ayeison.github.io/fittyfourteam-portafolio/portfolio/gema/sitemap.xml

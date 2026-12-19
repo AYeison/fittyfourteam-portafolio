@@ -1,46 +1,41 @@
-/* Gema Henao Hair Stylist — Estilos específicos */
 :root {
-  --primary: #B87333;
-  --primary-dark: #8B5A2B;
-  --secondary: #D4A574;
-  --accent: #F4E4D4;
+  --bg: #fffdf9;
+  --surface: #faecd8;
+  --card: #fffdf9;
+  --text: #3a3733;
+  --muted: #6f6861;
+  --line: rgba(28, 27, 26, .18);
+  --accent: #f3cba5;
+  --accent-hover: #e9b98c;
+  --accent-text: #8a4f2d;
+  --accent-contrast: #1c1b1a;
+  --header-bg: #f6dfc0;
+  --footer-bg: #faecd8;
+  --input-bg: #fffdf9;
+  --top-bg: #1c1b1a;
+  --top-text: #fffdf9;
+  --focus: #8a4f2d;
+  --font-body: 'Open Sans', 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
 }
-
-/* Hero con gradient cálido */
-.hero {
-  background: linear-gradient(135deg, #F4E4D4 0%, #E8D5C4 100%);
-}
-
-/* Botones.primary con color cobre */
-.btn-primary {
-  background: var(--primary);
-}
-
-.btn-primary:hover {
-  background: var(--primary-dark);
-}
-
-/* Cards con borde sutil */
-.card {
-  border: 1px solid #E8D5C4;
-}
-
-.card:hover {
-  border-color: var(--primary);
-}
-
-/* Price en color primary */
-.card-price {
-  color: var(--primary);
-}
-
-/* Newsletter con gradient cobre */
-.newsletter {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-}
-
-/* Logo style */
-.logo span:first-child {
-  background: var(--primary);
-  color: white;
+body { min-width: 320px; }
+.site-header { border-bottom: 2px solid var(--text); }
+.gema-hero { background: #f6dfc0; border-bottom: 2px solid var(--text); }
+.gema-hero h1, .page h1, .section h2, .quote p { font-family: var(--font-display); }
+.gema-hero h1 { max-width: 15ch; color: var(--text); font-size: clamp(2rem, 4vw, 3.5rem); }
+.quote { margin-bottom: 24px; }
+.quote p { margin-bottom: 8px; color: var(--text); font-size: clamp(1.5rem, 3vw, 2.4rem); }
+.quote cite { color: var(--muted); font-style: normal; }
+.gema-hero .hero-image { border: 6px solid var(--accent); }
+.photo-frame { padding: 6px; border: 1px solid var(--text); background: var(--accent); }
+.photo-frame img { border-radius: 0; }
+.section-muted { background: #faecd8; }
+.service-card, .tip, .recipe, .info-card { background: var(--card); }
+.service-card h2, .tip summary, .recipe summary span { font-family: var(--font-display); }
+.laser-steps article { background: var(--surface); }
+.laser-steps span { color: var(--accent-text); font-family: var(--font-display); }
+.gallery-item { border: 1px solid var(--line); }
+.art-dialog { border-color: var(--text); }
+@media (max-width: 760px) {
+  .gema-hero h1 { max-width: none; }
 }
