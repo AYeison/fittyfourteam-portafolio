@@ -443,7 +443,11 @@ body {
 /* ---------- responsive ---------- */
 
 @media (max-width: 980px) {
-  body { overflow: auto; }
+  /* La pagina fluye de verdad: height 100% comprimia el flex-column del
+     body dentro del viewport y el contenido de main se derramaba sobre
+     flechas y footer */
+  html, body { height: auto; }
+  body { min-height: 100svh; overflow: visible; }
 
   .site-header { flex-wrap: wrap; gap: 14px; padding: 14px 20px; }
   .header-title p { display: none; }
