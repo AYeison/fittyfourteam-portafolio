@@ -62,6 +62,81 @@ SITES = {
     },
 }
 
+ENGAGEMENT = {
+    "biobio": {
+        "eyebrow": "Compra con información",
+        "title": "Elige tecnología con claridad",
+        "text": "Compara periféricos, iluminación y accesorios para tu setup. Precios de referencia en CLP y asesoría antes de comprar.",
+        "primary": ("tienda.html", "Explorar el catálogo"),
+        "secondary": ("contacto.html", "Resolver una duda"),
+        "points": [
+            ("Precios claros", "Valores de referencia en CLP, sin promesas de descuento."),
+            ("Asesoría directa", "Consulta compatibilidad, stock y despacho antes de comprar."),
+            ("Demo sin pago", "El checkout de este portafolio no procesa cobros ni pedidos reales."),
+        ],
+        "faqs": [
+            ("¿Los precios están actualizados?", "Son valores de referencia. Confirma precio y disponibilidad antes de una compra real."),
+            ("¿Puedo resolver dudas por contacto?", "Sí. Usa el formulario de contacto para consultar un producto o su compatibilidad."),
+        ],
+        "faq_label": "Preguntas frecuentes",
+        "cta_title": "Encuentra tu próximo accesorio",
+    },
+    "franco": {
+        "eyebrow": "From studio to space",
+        "title": "Original work, clearly presented",
+        "text": "Explore paintings, prints and commissions. Availability and shipping are confirmed directly with the studio.",
+        "primary": ("gallery.html", "Explore the gallery"),
+        "secondary": ("contact.html", "Start a conversation"),
+        "points": [
+            ("Original process", "Each commission begins with a conversation and a sketch."),
+            ("Clear inquiries", "Include the artwork name when asking about availability."),
+            ("Portfolio checkout", "Shop inquiries do not create a paid order or reservation."),
+        ],
+        "faqs": [
+            ("Are artworks available to buy?", "Availability is confirmed directly with the studio before purchase."),
+            ("Can I request a commission?", "Yes. Use the contact form to describe the piece you have in mind."),
+        ],
+        "faq_label": "Frequently asked questions",
+        "cta_title": "Find your next piece",
+    },
+    "gema": {
+        "eyebrow": "Cuidado personalizado",
+        "title": "Un plan para tu próximo cuidado",
+        "text": "Conoce servicios, preparación y seguimiento. La valoración inicial permite definir el tratamiento adecuado.",
+        "primary": ("servicios.html", "Ver servicios"),
+        "secondary": ("contactanos.html", "Agenda una cita"),
+        "points": [
+            ("Valoración inicial", "El plan se define según tus necesidades y tipo de cabello o piel."),
+            ("Indicaciones claras", "Recibe recomendaciones antes y después de cada servicio."),
+            ("Cita por contacto", "El formulario de este portafolio no confirma horarios ni reservas."),
+        ],
+        "faqs": [
+            ("¿Necesito una valoración previa?", "Sí, especialmente para color, treatments y depilación láser."),
+            ("¿Cómo agenda una cita?", "Completa el formulario o llama al salón para confirmar disponibilidad."),
+        ],
+        "faq_label": "Preguntas frecuentes",
+        "cta_title": "Agenda tu próximo cuidado",
+    },
+    "treats": {
+        "eyebrow": "Hecho para compartir",
+        "title": "Dulces venezolanos para tu mesa",
+        "text": "Descubre productos, recetas e historia. Confirma disponibilidad y entrega antes de realizar un pedido.",
+        "primary": ("productos.html", "Ver dulces"),
+        "secondary": ("contactanos.html", "Hacer un pedido"),
+        "points": [
+            ("Pequeños lotes", "Preparación artesanal para compartir en casa."),
+            ("Recetas incluidas", "Ideas para preparar en casa algunos de los favoritos."),
+            ("Pedidos con anticipación", "La entrega local se confirma antes de cada pedido."),
+        ],
+        "faqs": [
+            ("¿Hacen entregas a domicilio?", "Consulta cobertura y condiciones de entrega en Dallas antes de pedir."),
+            ("¿Puedo pedir con anticipación?", "Sí. Indica productos, cantidades y fecha deseada en el formulario."),
+        ],
+        "faq_label": "Preguntas frecuentes",
+        "cta_title": "Comparte un trocito de Venezuela",
+    },
+}
+
 
 def image(site: str, filename: str, alt: str, class_name: str = "", eager: bool = False) -> str:
     loading = ' loading="eager" fetchpriority="high"' if eager else ' loading="lazy"'
@@ -109,6 +184,7 @@ def header(site: str, active: str) -> str:
   <button type="submit" aria-label="Buscar">Buscar</button>
 </form>
 <button class="theme-toggle" type="button" aria-label="Cambiar entre tema claro y oscuro" aria-pressed="false"><span aria-hidden="true"></span></button>
+<a class="wishlist-link" href="tienda.html#wishlist" aria-label="Ver lista de deseos">Favoritos <span data-wishlist-count>0</span></a>
 <a class="cart-link" href="tienda.html#carrito" aria-label="Ver carrito">Carrito <span data-cart-count>0</span></a>'''
     elif site == "franco":
         actions = '<a class="header-cta" href="contact.html">Commission</a>'
@@ -251,12 +327,31 @@ def head(site: str, title: str, description: str, page: str) -> str:
 </head>'''
 
 
+def engagement_section(site: str, filename: str) -> str:
+    data = ENGAGEMENT[site]
+    primary_href, primary_label = data["primary"]
+    secondary_href, secondary_label = data["secondary"]
+    if filename in {"privacidad.html", "terminos.html", "checkout.html"}:
+        return f'''<section class="section engagement-compact" aria-labelledby="engagement-title"><div class="container cta-band"><div><p class="eyebrow">{escape(data['eyebrow'])}</p><h2 id="engagement-title">{escape(data['title'])}</h2><p>{escape(data['text'])}</p></div><div class="actions"><a class="btn btn-primary" href="{primary_href}">{escape(primary_label)}</a><a class="btn btn-secondary" href="{secondary_href}">{escape(secondary_label)}</a></div></div></section>'''
+    points = "".join(f'<article><h3>{escape(title)}</h3><p>{escape(text)}</p></article>' for title, text in data["points"])
+    faqs = "".join(f'<details class="tip"><summary>{escape(question)}</summary><p>{escape(answer)}</p></details>' for question, answer in data["faqs"])
+    return f'''<section class="section engagement-section" aria-labelledby="engagement-title">
+<div class="container">
+  <div class="section-head"><div><p class="eyebrow">{escape(data['eyebrow'])}</p><h2 id="engagement-title">{escape(data['title'])}</h2><p>{escape(data['text'])}</p></div><a class="text-link" href="{primary_href}">{escape(primary_label)}</a></div>
+  <div class="features">{points}</div>
+  <details class="engagement-faq"><summary>{escape(data['faq_label'])}</summary><div class="tips-grid">{faqs}</div></details>
+  <div class="cta-band"><div><h2>{escape(data['cta_title'])}</h2><p>{escape(data['text'])}</p></div><div class="actions"><a class="btn btn-primary" href="{primary_href}">{escape(primary_label)}</a><a class="btn btn-secondary" href="{secondary_href}">{escape(secondary_label)}</a></div></div>
+</div>
+</section>'''
+
+
 def page(site: str, filename: str, title: str, description: str, content: str, active: str = "") -> str:
     return f'''{head(site, title, description, filename)}
 <body>
 {header(site, active)}
 <main id="contenido">
 {content}
+{engagement_section(site, filename)}
 </main>
 {footer(site)}
 </body>
@@ -304,12 +399,42 @@ def write_common(site: str, pages: dict[str, tuple[str, str, str, str]]) -> None
 
 
 BIOBIO_PRODUCTS = [
-    {"id": "mouse-gaming", "name": "Mouse inalámbrico gaming", "category": "Accesorios", "price": 15900, "image": "mouse.jpg", "description": "Mouse inalámbrico con sensor de alta precisión para sesiones de juego y trabajo."},
-    {"id": "audifonos-monster", "name": "Audífonos Monster RGB", "category": "Audífonos", "price": 17900, "image": "headphones.jpg", "description": "Audífonos con conexión inalámbrica y control de audio para escritorio."},
-    {"id": "foco-24-fria", "name": "Foco LED 24 W luz fría", "category": "Iluminación", "price": 5900, "image": "bulb.jpg", "description": "Foco LED de luz fría para iluminación de escritorio y espacios de trabajo."},
-    {"id": "mousepad-ultra", "name": "Mouse pad Ultra", "category": "Accesorios", "price": 6900, "image": "keyboard.jpg", "description": "Base de escritorio para acompañar tu setup de computación."},
-    {"id": "combo-slim", "name": "Combo teclado y mouse Slim", "category": "Gamer", "price": 17900, "image": "gaming.jpg", "description": "Combo inalámbrico compacto para escritorio."},
-    {"id": "teclado-k100u", "name": "Teclado de escritorio K100U", "category": "Accesorios", "price": 8900, "image": "keyboard.jpg", "description": "Teclado de escritorio compacto y resistente."},
+    {
+        "id": "mouse-gaming", "name": "Mouse inalámbrico gaming", "category": "Accesorios", "price": 15900,
+        "image": "mouse.jpg", "images": ["mouse.jpg", "gaming.jpg", "keyboard.jpg"],
+        "description": "Mouse inalámbrico con sensor de alta precisión para sesiones de juego y trabajo.",
+        "specs": ["Conexión inalámbrica", "Sensor de alta precisión", "Uso de escritorio"],
+    },
+    {
+        "id": "audifonos-monster", "name": "Audífonos Monster RGB", "category": "Audífonos", "price": 17900,
+        "image": "headphones.jpg", "images": ["headphones.jpg", "gaming.jpg", "hero-tech.jpg"],
+        "description": "Audífonos con conexión inalámbrica y control de audio para escritorio.",
+        "specs": ["Conexión inalámbrica", "Control de audio", "Uso de escritorio"],
+    },
+    {
+        "id": "foco-24-fria", "name": "Foco LED 24 W luz fría", "category": "Iluminación", "price": 5900,
+        "image": "bulb.jpg", "images": ["bulb.jpg", "hero-tech.jpg", "keyboard.jpg"],
+        "description": "Foco LED de luz fría para iluminación de escritorio y espacios de trabajo.",
+        "specs": ["LED de 24 W", "Luz fría", "Iluminación de escritorio"],
+    },
+    {
+        "id": "mousepad-ultra", "name": "Mouse pad Ultra", "category": "Accesorios", "price": 6900,
+        "image": "keyboard.jpg", "images": ["keyboard.jpg", "mouse.jpg", "gaming.jpg"],
+        "description": "Base de escritorio para acompañar tu setup de computación.",
+        "specs": ["Base de escritorio", "Para setup de computación"],
+    },
+    {
+        "id": "combo-slim", "name": "Combo teclado y mouse Slim", "category": "Gamer", "price": 17900,
+        "image": "gaming.jpg", "images": ["gaming.jpg", "keyboard.jpg", "mouse.jpg"],
+        "description": "Combo inalámbrico compacto para escritorio.",
+        "specs": ["Teclado y mouse", "Conexión inalámbrica", "Formato compacto"],
+    },
+    {
+        "id": "teclado-k100u", "name": "Teclado de escritorio K100U", "category": "Accesorios", "price": 8900,
+        "image": "keyboard.jpg", "images": ["keyboard.jpg", "mouse.jpg", "hero-tech.jpg"],
+        "description": "Teclado de escritorio compacto y resistente.",
+        "specs": ["Formato compacto", "Uso de escritorio", "Accesorio de computación"],
+    },
 ]
 
 
@@ -318,25 +443,43 @@ def clp(value: int) -> str:
 
 
 def biobio_product_card(product: dict) -> str:
-    return f'''<article class="product-card" data-product-card data-id="{product['id']}" data-category="{escape(product['category'])}" data-price="{product['price']}" data-search="{escape((product['name'] + ' ' + product['category']).lower())}">
+    search = " ".join([product["name"], product["category"], product["description"], *product.get("specs", [])]).lower()
+    return f'''<article class="product-card" data-product-card data-id="{product['id']}" data-category="{escape(product['category'])}" data-price="{product['price']}" data-search="{escape(search)}">
   <a href="producto.html?id={product['id']}" class="product-image">{image('biobio', product['image'], product['name'])}</a>
-  <div class="product-body"><p class="eyebrow">{escape(product['category'])}</p><h2><a href="producto.html?id={product['id']}">{escape(product['name'])}</a></h2><p class="price">{clp(product['price'])}</p><button class="btn btn-primary" type="button" data-add-product="{product['id']}">Añadir al carrito</button></div>
+  <div class="product-body"><p class="eyebrow">{escape(product['category'])}</p><h2><a href="producto.html?id={product['id']}">{escape(product['name'])}</a></h2><p class="price">{clp(product['price'])}</p><div class="product-actions"><button class="btn btn-primary" type="button" data-add-product="{product['id']}">Añadir al carrito</button><button class="btn btn-secondary wishlist-toggle" type="button" data-wishlist-toggle="{product['id']}" aria-pressed="false" aria-label="Guardar {escape(product['name'])} en favoritos">Favorito</button></div><a class="text-link" href="producto.html?id={product['id']}">Ver detalle y galería</a></div>
 </article>'''
+
+
+def biobio_gallery(product: dict) -> str:
+    images = product.get("images") or [product["image"]]
+    thumbnails = "".join(
+        f'<button class="product-thumbnail" type="button" data-gallery-image="assets/images/{escape(filename)}" data-gallery-alt="{escape(product["name"])}" aria-label="Ver imagen {index} de {escape(product["name"])}" aria-pressed="{str(index == 1).lower()}"><img src="assets/images/{escape(filename)}" alt="" width="1000" height="750" loading="lazy" decoding="async" /></button>'
+        for index, filename in enumerate(images, 1)
+    )
+    return f'''<div class="product-gallery"><div class="product-page-image" data-product-image>{image('biobio', product['image'], product['name'], '', True)}</div><div class="product-thumbnails" data-product-thumbnails role="group" aria-label="Galería del producto">{thumbnails}</div></div>'''
 
 
 def biobio_pages() -> dict[str, tuple[str, str, str, str]]:
     cards = "\n".join(biobio_product_card(product) for product in BIOBIO_PRODUCTS)
-    home = f'''<section class="hero biobio-hero"><div class="container hero-grid"><div class="hero-copy"><p class="eyebrow">Tecnología para tu día a día</p><h1>Consigue los mejores precios en accesorios</h1><p class="lead">Periféricos, iluminación y accesorios para tu setup, con atención directa y precios en CLP.</p><div class="actions"><a class="btn btn-primary" href="tienda.html">Explorar la tienda</a><a class="btn btn-secondary" href="nosotros.html">Conócenos</a></div></div><div class="hero-media">{image('biobio', 'hero-tech.jpg', 'Notebook sobre un escritorio de madera', 'hero-image', True)}</div></div></section>
-<section class="section"><div class="container"><div class="section-head"><p class="eyebrow">Selección de la tienda</p><h2>Productos para completar tu setup</h2><a class="text-link" href="tienda.html">Ver todos los productos</a></div><div class="product-grid">{cards}</div></div></section>
-<section class="section section-muted"><div class="container split-panel"><div><p class="eyebrow">Asesoría antes de comprar</p><h2>¿No sabes qué periférico necesitas?</h2><p>Cuéntanos cómo lo vas a usar y te orientamos sobre opciones, compatibilidad y disponibilidad.</p></div><a class="btn btn-primary" href="contacto.html">Solicitar asesoría</a></div></section>'''
-    store = f'''<div class="container page"><div class="page-head"><p class="eyebrow">Catálogo</p><h1>Tienda</h1><p class="lead">Filtra por categoría, precio o nombre. Los precios se muestran en CLP.</p></div><div class="shop-layout"><aside class="filters" aria-label="Filtros de productos"><form data-price-filter><div class="field"><label for="filter-min">Precio mínimo</label><input id="filter-min" name="min" type="number" min="0" inputmode="numeric" /></div><div class="field"><label for="filter-max">Precio máximo</label><input id="filter-max" name="max" type="number" min="0" inputmode="numeric" /></div><button class="btn btn-secondary" type="submit">Aplicar precio</button></form><h2>Categorías</h2><div class="category-list"><button type="button" data-category="" class="active" aria-pressed="true">Todos</button>{''.join(f'<button type="button" data-category="{escape(category)}" aria-pressed="false">{escape(category)}</button>' for category in sorted({p['category'] for p in BIOBIO_PRODUCTS}))}</div></aside><div class="catalog"><div class="catalog-toolbar"><p data-result-count aria-live="polite" aria-atomic="true">{len(BIOBIO_PRODUCTS)} productos</p><a href="#carrito" class="text-link">Ver carrito</a></div><div class="product-grid">{cards}</div><p class="empty-state" data-empty-state aria-live="polite" hidden>No hay productos que coincidan con los filtros.</p></div></div><section class="cart-panel" id="carrito" aria-labelledby="cart-title"><div class="section-head"><div><p class="eyebrow">Tu selección</p><h2 id="cart-title">Carrito</h2></div><p data-cart-total>Total: $0</p></div><div data-cart-items></div><p class="empty-state" data-cart-empty>Todavía no agregaste productos.</p><a class="btn btn-primary" href="contacto.html">Solicitar pedido por contacto</a></section></div>'''
-    product = f'''<div class="container page"><a class="back-link" href="tienda.html">← Volver a la tienda</a><div class="product-page"><div class="product-page-image" data-product-image>{image('biobio', 'hero-tech.jpg', 'Accesorios de tecnología BIOBIO', '', True)}</div><div class="product-page-copy"><p class="eyebrow" data-product-category>Catálogo</p><h1 data-product-name>Selecciona un producto</h1><p class="price" data-product-price>Precios en CLP</p><p data-product-description>Elige un producto desde la tienda para ver su ficha, precio y disponibilidad.</p><div class="actions"><button class="btn btn-primary" type="button" data-add-product="mouse-gaming" data-product-add hidden>Añadir al carrito</button><a class="btn btn-secondary" href="contacto.html">Consultar disponibilidad</a></div><p class="form-note">Stock y despacho se confirman por contacto antes de concretar el pedido.</p></div></div></div>'''
-    about = f'''<div class="container page"><div class="page-head"><p class="eyebrow">BIOBIO Technology</p><h1>Nosotros</h1><p class="lead">Una tienda de tecnología dedicada a accesorios, iluminación y periféricos.</p></div><div class="split-panel"><div>{image('biobio', 'gaming.jpg', 'Setup de tecnología sobre un escritorio')}</div><div><h2>Consejo directo, compra informada</h2><p>Atendemos compradores particulares y pequeños negocios con periféricos gaming, iluminación y accesorios de computación.</p><p>Nuestro objetivo es que encuentres el producto que realmente necesitas, con precios claros y consulta antes de comprar.</p><a class="btn btn-primary" href="tienda.html">Ver la tienda</a></div></div></div>'''
-    contact = f'''<div class="container page"><div class="page-head"><p class="eyebrow">Contacto</p><h1>Hablemos de tu próximo setup</h1><p class="lead">Consulta por stock, precios, compatibilidad o disponibilidad de despacho.</p></div><div class="contact-grid"><div>{contact_form('biobio')}</div><aside class="info-card"><h2>Datos de contacto</h2><p>Mercado: Chile</p><p>Precios en CLP</p><p>Horario de atención: consulta por el formulario.</p><a class="text-link" href="tienda.html">Volver al catálogo</a></aside></div></div>'''
+    categories = sorted({product["category"] for product in BIOBIO_PRODUCTS})
+    category_buttons = '<button type="button" data-category="" class="active" aria-pressed="true">Todos</button>' + "".join(
+        f'<button type="button" data-category="{escape(category)}" aria-pressed="false">{escape(category)}</button>'
+        for category in categories
+    )
+    home = f'''<section class="hero biobio-hero"><div class="container hero-grid"><div class="hero-copy"><p class="eyebrow">Tecnología para tu día a día</p><h1>Completa tu setup con productos elegidos con intención</h1><p class="lead">Periféricos, iluminación y accesorios con precios de referencia en CLP, galería de productos y asesoría directa.</p><div class="actions"><a class="btn btn-primary" href="tienda.html">Explorar la tienda</a><a class="btn btn-secondary" href="contacto.html">Solicitar asesoría</a></div></div><div class="hero-media">{image('biobio', 'hero-tech.jpg', 'Notebook sobre un escritorio de madera', 'hero-image', True)}</div></div></section>
+<section class="section"><div class="container"><div class="section-head"><div><p class="eyebrow">Compra informada</p><h2>Más que una ficha de producto</h2></div></div><div class="features"><article><h3>Compara con calma</h3><p>Busca por nombre, categoría y rango de precio para encontrar una opción relevante.</p></article><article><h3>Revisa antes de comprar</h3><p>Cada ficha incluye galería, especificaciones de referencia y condiciones de demostración.</p></article><article><h3>Guarda tus favoritas</h3><p>Usa la lista de deseos y el carrito local para organizar tu selección.</p></article></div></div></section>
+<section class="section section-muted"><div class="container"><div class="section-head"><div><p class="eyebrow">Selección de la tienda</p><h2>Productos para completar tu setup</h2></div><a class="text-link" href="tienda.html">Ver todos los productos</a></div><div class="product-grid">{cards}</div></div></section>
+<section class="section"><div class="container split-panel"><div>{image('biobio', 'gaming.jpg', 'Setup de tecnología sobre un escritorio')}</div><div><p class="eyebrow">Asesoría antes de comprar</p><h2>¿No sabes qué periférico necesitas?</h2><p>Cuéntanos cómo lo vas a usar y te orientamos sobre opciones, compatibilidad y disponibilidad.</p><a class="btn btn-primary" href="contacto.html">Solicitar asesoría</a></div></div></section>'''
+    store = f'''<div class="container page"><div class="page-head"><p class="eyebrow">Catálogo</p><h1>Encuentra tu próximo accesorio</h1><p class="lead">Busca, filtra y ordena el catálogo. Los precios son de referencia en CLP y el checkout es una demostración sin pago real.</p></div><div class="shop-layout"><aside class="filters" aria-label="Filtros de productos"><form data-price-filter><div class="field"><label for="filter-min">Precio mínimo</label><input id="filter-min" name="min" type="number" min="0" inputmode="numeric" /></div><div class="field"><label for="filter-max">Precio máximo</label><input id="filter-max" name="max" type="number" min="0" inputmode="numeric" /></div><button class="btn btn-secondary" type="submit">Aplicar precio</button></form><h2>Categorías</h2><div class="category-list" role="group" aria-label="Filtrar por categoría">{category_buttons}</div><button class="text-link clear-filters" type="button" data-clear-filters>Limpiar filtros</button></aside><div class="catalog" data-catalog><div class="catalog-toolbar"><p data-result-count aria-live="polite" aria-atomic="true">{len(BIOBIO_PRODUCTS)} productos</p><div class="catalog-tools"><div class="field"><label for="catalog-search">Buscar en catálogo</label><input id="catalog-search" type="search" data-catalog-search placeholder="Nombre o categoría" /></div><div class="field"><label for="sort-products">Ordenar por</label><select id="sort-products" data-sort><option value="relevance">Relevancia</option><option value="price-asc">Precio: menor a mayor</option><option value="price-desc">Precio: mayor a menor</option><option value="name">Nombre</option></select></div></div><a href="#carrito" class="text-link">Ver carrito</a></div><div class="product-grid">{cards}</div><p class="empty-state" data-empty-state aria-live="polite" hidden>No hay productos que coincidan con los filtros.</p></div></div><section class="cart-panel" id="carrito" aria-labelledby="cart-title"><div class="section-head"><div><p class="eyebrow">Tu selección</p><h2 id="cart-title">Carrito</h2></div><p data-cart-total>Total: $0</p></div><div data-cart-items></div><p class="empty-state" data-cart-empty>Todavía no agregaste productos.</p><p class="form-status" data-cart-status aria-live="polite"></p><div class="actions"><a class="btn btn-primary" data-checkout-link href="checkout.html">Ir al checkout de demostración</a><a class="btn btn-secondary" href="#wishlist">Ver favoritos</a></div><p class="form-note">La demostración no procesa pagos, no reserva stock y no envía pedidos.</p></section><section class="cart-panel" id="wishlist" aria-labelledby="wishlist-title"><div class="section-head"><div><p class="eyebrow">Guardados en este navegador</p><h2 id="wishlist-title">Lista de deseos</h2></div><p data-wishlist-count-label>0 productos</p></div><div data-wishlist-items></div><p class="empty-state" data-wishlist-empty>Aún no guardaste productos en favoritos.</p></section></div>'''
+    product = f'''<div class="container page"><a class="back-link" href="tienda.html">← Volver a la tienda</a><div class="product-page"><div class="product-gallery"><div class="product-page-image" data-product-image>{image('biobio', 'hero-tech.jpg', 'Accesorios de tecnología BIOBIO', '', True)}</div><div class="product-thumbnails" data-product-thumbnails role="group" aria-label="Galería del producto" hidden></div></div><div class="product-page-copy"><p class="eyebrow" data-product-category>Catálogo</p><h1 data-product-name>Selecciona un producto</h1><p class="price" data-product-price>Precios en CLP</p><p data-product-description>Elige un producto desde la tienda para ver su ficha, precio y disponibilidad.</p><ul class="product-specs" data-product-specs hidden></ul><div class="product-buy-row"><div class="field quantity-field" data-product-quantity-field hidden><label for="product-quantity">Cantidad</label><input id="product-quantity" type="number" min="1" max="99" value="1" inputmode="numeric" data-product-quantity /></div><button class="btn btn-primary" type="button" data-add-product="mouse-gaming" data-product-add hidden>Añadir al carrito</button><button class="btn btn-secondary" type="button" data-product-wishlist data-wishlist-toggle="mouse-gaming" aria-pressed="false" hidden>Guardar en favoritos</button></div><p class="form-status" data-cart-status aria-live="polite"></p><p class="form-note">Imágenes representativas y especificaciones de referencia. Stock, despacho y precio final se confirmarán antes de una compra real.</p></div></div></div>'''
+    about = f'''<div class="container page"><div class="page-head"><p class="eyebrow">BIOBIO Technology</p><h1>Asesoría para comprar mejor</h1><p class="lead">Una tienda de tecnología dedicada a accesorios, iluminación y periféricos, con información clara y atención directa.</p></div><div class="split-panel"><div>{image('biobio', 'gaming.jpg', 'Setup de tecnología sobre un escritorio')}</div><div><h2>Consejo directo, compra informada</h2><p>Atendemos compradores particulares y pequeños negocios con periféricos gaming, iluminación y accesorios de computación.</p><p>Nuestro objetivo es que encuentres el producto que realmente necesitas, con precios de referencia y consulta antes de comprar.</p><a class="btn btn-primary" href="tienda.html">Ver la tienda</a></div></div><div class="features"><article><h3>Catálogo organizado</h3><p>Categorías, búsqueda y filtros para comparar sin ruido.</p></article><article><h3>Decisión informada</h3><p>Especificaciones de referencia y galería para revisar cada opción.</p></article><article><h3>Compra transparente</h3><p>La demo deja claro cuándo un precio, stock o pedido debe confirmarse.</p></article></div></div>'''
+    contact = f'''<div class="container page"><div class="page-head"><p class="eyebrow">Contacto</p><h1>Hablemos de tu próximo setup</h1><p class="lead">Consulta por stock, precios, compatibilidad o disponibilidad de despacho.</p></div><div class="contact-grid"><div>{contact_form('biobio')}</div><aside class="info-card"><h2>Datos de contacto</h2><p>Mercado: Chile</p><p>Precios de referencia en CLP</p><p>Horario de atención: consulta por el formulario.</p><a class="text-link" href="tienda.html">Volver al catálogo</a></aside></div></div>'''
+    checkout = '''<div class="container page checkout-page"><a class="back-link" href="tienda.html#carrito">← Volver al carrito</a><div class="page-head"><p class="eyebrow">Demostración</p><h1>Checkout de demostración</h1><p class="lead">Completa el formulario para ver el flujo. No se procesará un pago, no se reservará stock y no se enviará un pedido real.</p></div><div class="checkout-layout"><form class="contact-form" data-checkout-form novalidate><div class="field"><label for="checkout-name">Nombre</label><input id="checkout-name" name="name" autocomplete="name" required /></div><div class="field"><label for="checkout-email">Correo</label><input id="checkout-email" name="email" type="email" autocomplete="email" required /></div><div class="field"><label for="checkout-phone">Teléfono</label><input id="checkout-phone" name="phone" type="tel" autocomplete="tel" required /></div><div class="field"><label for="checkout-address">Dirección</label><input id="checkout-address" name="address" autocomplete="street-address" required /></div><div class="field"><label for="checkout-city">Ciudad</label><input id="checkout-city" name="city" autocomplete="address-level2" required /></div><div class="field"><label for="checkout-notes">Notas del pedido</label><textarea id="checkout-notes" name="notes" rows="4"></textarea></div><button class="btn btn-primary" type="submit" data-checkout-submit>Confirmar pedido de demostración</button><p class="form-note">Al confirmar verás una confirmación local de demostración. No habrá cargo ni envío.</p><p class="form-status" data-checkout-status aria-live="polite"></p></form><aside class="info-card checkout-summary"><h2>Resumen del carrito</h2><div data-checkout-items></div><p class="empty-state" data-checkout-empty>Agrega productos antes de continuar.</p><p data-checkout-total>Total: $0</p></aside></div><div class="cta-band checkout-confirmation" data-checkout-confirmation tabindex="-1" hidden></div></div>'''
     return {
-        "index.html": ("Consigue los mejores precios en accesorios", "Tienda de tecnología BIOBIO: periféricos, iluminación y accesorios en CLP", home, "index.html"),
-        "tienda.html": ("Tienda", "Catálogo de productos BIOBIO Technology con filtros y carrito", store, "tienda.html"),
-        "producto.html": ("Producto", "Ficha de producto BIOBIO Technology", product, "producto.html"),
+        "index.html": ("Tecnología para completar tu setup", "Tienda de tecnología BIOBIO: periféricos, iluminación y accesorios en CLP", home, "index.html"),
+        "tienda.html": ("Tienda", "Catálogo BIOBIO con búsqueda, filtros, favoritos, carrito y checkout de demostración", store, "tienda.html"),
+        "producto.html": ("Producto", "Ficha de producto BIOBIO con galería, especificaciones y carrito", product, "producto.html"),
+        "checkout.html": ("Checkout de demostración", "Flujo de checkout de demostración de BIOBIO, sin pagos ni pedidos reales", checkout, "checkout.html"),
         "nosotros.html": ("Nosotros", "Conoce BIOBIO Technology Service Computacional", about, "nosotros.html"),
         "contacto.html": ("Contacto", "Contacto y consulta de productos BIOBIO Technology", contact, "contacto.html"),
     }

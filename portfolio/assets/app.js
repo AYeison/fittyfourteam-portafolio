@@ -9,14 +9,15 @@
     {
       name: 'BIOBIO Technology',
       short: 'BIOBIO',
-      desc: 'Tienda de tecnología con modo claro/oscuro, filtros de precio y categoría, catálogo en CLP y ficha de producto. Original en WordPress/WooCommerce.',
-      tag: 'E-commerce, WordPress',
+      desc: 'Tienda de tecnología con modo claro/oscuro, búsqueda, filtros, favoritos, carrito local, galería de producto y checkout de demostración.',
+      tag: 'E-commerce, Demostración',
       dir: 'biobio',
       accent: '#5AA9FF',
       pages: [
         ['Inicio', 'index.html'],
         ['Tienda', 'tienda.html'],
         ['Producto', 'producto.html'],
+        ['Checkout', 'checkout.html'],
         ['Nosotros', 'nosotros.html'],
         ['Contacto', 'contacto.html'],
       ],
@@ -25,7 +26,7 @@
     {
       name: 'Alexander Franco Art',
       short: 'FRANCO',
-      desc: 'Portafolio de artista pintor: hero de estudio, galería de obras, tienda de impresos y contacto para comisiones. Original en WordPress.',
+      desc: 'Portafolio de artista pintor: galería de obras, tienda de impresos y contacto para comisiones, con contenido y CTAs ampliados.',
       tag: 'Portafolio, Arte',
       dir: 'franco',
       accent: '#E8853D',
@@ -58,8 +59,8 @@
     {
       name: 'Venezuelan Treats',
       short: 'TREATS',
-      desc: 'Tienda de dulces venezolanos: catálogo de productos, recetas, historia y pedidos por WhatsApp. Original en Shopify.',
-      tag: 'E-commerce, Shopify',
+      desc: 'Tienda de dulces venezolanos: catálogo de productos, recetas, historia y solicitudes de pedido por contacto.',
+      tag: 'Pedidos, Contacto',
       dir: 'treats',
       accent: '#E4707E',
       pages: [
@@ -93,7 +94,6 @@
   const stageWrap = document.getElementById('stage-wrap')
   const frame = document.getElementById('mock-frame')
   const arrowIndex = document.getElementById('arrow-index')
-  const wash = document.querySelector('.stage-wash')
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   let current = -1
@@ -207,7 +207,6 @@
     const p = PROJECTS[i]
     currentPage = p.pages[0][1]
     view.style.setProperty('--accent', p.accent)
-    wash.style.setProperty('--accent', p.accent)
     frame.title = `Vista en vivo de ${p.name}`
     viewTag.textContent = `54 ESTUDIO, ${p.tag}`
     viewName.textContent = p.name
