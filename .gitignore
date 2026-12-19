@@ -1,0 +1,14 @@
+# unslop-anything working files
+.unslop-anything/
+.unslopovich/
+
+# Dependencies
+node_modules/
+
+# Build output
+ dist/
+atelier-noir/dist/
+
+# OS files
+.DS_Store
+Thumbs.db

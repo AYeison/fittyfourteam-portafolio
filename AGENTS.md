@@ -14,6 +14,7 @@ Carga la skill correspondiente cuando el entorno la expose:
 - GSAP: `gsap-core`, `gsap-timeline` y `gsap-scrolltrigger`.
 - 3D con Three.js: `threejs-dev-setup`, `threejs-scenes`, `threejs-animation` y `threejs-renderers`.
 - Canvas: usa `threejs-renderers` para WebGL, tamaño, pixel ratio y bucle de renderizado; combina `gsap-core` y `motion-design` para animación y `accessibility` para movimiento reducido.
+- Auditoría visual anti-slop: `unslop-anything` (incluida en `.github/skills/unslop-anything/`).
 
 El detalle y los criterios de uso están en [docs/SKILLS.md](docs/SKILLS.md). No hace falta instalar dependencias nuevas: el repo ya incluye GSAP, Three.js y React Three Fiber en `atelier-noir/`.
 

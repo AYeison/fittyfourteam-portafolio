@@ -31,3 +31,9 @@ Ejecutar las comprobaciones de setup y una auditoría de accesibilidad sobre el 
 - Añadida la guía `AGENTS.md` para agentes.
 - Creados `docs/CONTEXT.md`, `docs/SETUP.md`, `docs/SKILLS.md` y `docs/PROJECT.md`.
 - Enlazada la documentación desde el `README.md`.
+
+### 2026-12-19 — Skill unslop-anything incorporada
+
+- Añadida la skill `unslop-anything` en `.github/skills/unslop-anything/` para auditoría visual anti-slop de los sitios web.
+- Actualizados `AGENTS.md` y `docs/SKILLS.md` para registrarla.
+- Ejecutada auditoría inicial sobre `portfolio/`: score 23/24, 3 tells menores detectados (status-dot, template-punctuation, em-dash en aria-labels).
