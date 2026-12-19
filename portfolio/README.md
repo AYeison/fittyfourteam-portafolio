@@ -4,7 +4,7 @@ Cuatro sitios estáticos completos para BIOBIO Technology, Alexander Franco Art 
 
 ## Sitios incluidos
 
-- **BIOBIO Technology**: portada, catálogo con filtros, ficha de producto, carrito local, nosotros, contacto, privacidad, términos, `robots.txt` y `sitemap.xml`.
+- **BIOBIO Technology**: portada, catálogo con búsqueda, filtros y orden, wishlist, carrito editable, ficha con galería, checkout de demostración, nosotros, contacto, privacidad, términos, `robots.txt` y `sitemap.xml`.
 - **Alexander Franco Art LLC**: portada, biografía, galería ampliable, shop con solicitudes de compra, contacto, privacidad, términos, `robots.txt` y `sitemap.xml`.
 - **Gema Henao Hair Stylist**: portada, servicios, depilación láser, quiénes somos, galería, consejos, solicitud de cita, privacidad, términos, `robots.txt` y `sitemap.xml`.
 - **Venezuelan Treats**: portada, productos, historia, recetas, pedidos, privacidad, términos, `robots.txt` y `sitemap.xml`.
@@ -44,6 +44,10 @@ Los cuatro wrappers llaman a `portfolio/shared/build.py`, que centraliza headers
 - La identidad visual se aplica con `portfolio/shared/assets/base.css` y las hojas de estilo de cada sitio.
 - Los formularios y la newsletter son frontend: validan en el navegador, pero no envían datos a un servidor. Antes de una publicación comercial hay que conectar un servicio de correo, reservas o pedidos y actualizar las políticas si corresponde.
 - Los datos comerciales son contenido de portafolio. Verifica teléfonos, ubicación, precios, disponibilidad y textos antes de usarlos como sitio de un negocio real.
+
+## Auditoría y alcance del ecommerce
+
+Consulta [AUDIT.md](AUDIT.md) para los hallazgos de responsive, accesibilidad, diseño y unslop. El checkout de BIOBIO es una demostración local: no procesa pagos, no reserva stock y no envía pedidos reales.
 
 ## Accesibilidad y motion
 
