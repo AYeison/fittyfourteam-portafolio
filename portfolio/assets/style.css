@@ -16,13 +16,15 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body { height: 100%; }
+html, body { min-height: 100%; height: auto; }
 
 body {
+  min-height: 100svh;
   background: var(--bg);
   color: var(--text);
   font-family: var(--body);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
 }
@@ -129,6 +131,7 @@ body {
   z-index: 1;
   flex: 1;
   display: flex;
+  flex-wrap: wrap;
   min-height: 0;
   padding: 24px 32px;
   gap: 28px;
@@ -336,36 +339,40 @@ body {
 /* ---------- mockup de dispositivo ---------- */
 
 .view-stage-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  height: clamp(320px, 62vh, 680px);
   min-width: 0;
   min-height: 0;
-  /* El layout box del stage es mayor que la columna (luego lo escala el
-     transform): sin este recorte, el desbordamiento empuja el mockup
-     visualmente fuera de pantalla */
   overflow: hidden;
 }
 
-.view-stage-wrap .mock-stage { flex: 0 0 auto; }
+.view-stage-wrap.tall { height: clamp(380px, 72vh, 760px); }
+
+.view-stage-wrap .mock-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+}
 
 .mock-stage {
   position: relative;
   background: #000;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: 10px;
-  padding: 10px;
+  padding: 0;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
   transform-origin: center center;
 }
 
-.mock-stage.device-tablet { border-radius: 18px; padding: 16px; }
-.mock-stage.device-phone { border-radius: 26px; padding: 12px; }
+.mock-stage.device-tablet { border-radius: 18px; }
+.mock-stage.device-phone { border-radius: 26px; }
 
 .mock-stage .screen {
   position: relative;
   overflow: hidden;
   background: #0D0D0D;
+  border: 1px solid var(--border);
   border-radius: 4px;
 }
 
@@ -402,13 +409,13 @@ body {
 /* ---------- flechas de navegación ---------- */
 
 .view-arrows {
-  position: fixed;
-  right: 32px;
-  bottom: 64px;
-  z-index: 6;
+  position: static;
+  flex: 0 0 100%;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 12px;
+  padding: 0 32px 20px;
 }
 
 .arrow {
@@ -474,17 +481,17 @@ body {
 
   .view-info { padding-right: 0; }
   .view-desc { max-width: none; }
-  .view-stage-wrap { min-height: 60vh; }
-  .view-stage-wrap.tall { min-height: 78vh; }
+  .view-stage-wrap { height: min(62vh, 560px); min-height: 320px; }
+  .view-stage-wrap.tall { height: min(72vh, 680px); min-height: 360px; }
 
-  .view-arrows { position: static; justify-content: center; padding-bottom: 18px; }
+  .view-arrows { position: static; justify-content: center; padding: 0 20px 18px; }
   .site-footer { flex-direction: column; gap: 6px; text-align: center; }
 }
 
 @media (max-width: 520px) {
   .view-name { font-size: 30px; }
-  .view-stage-wrap { min-height: 52vh; }
-  .view-stage-wrap.tall { min-height: 74vh; }
+  .view-stage-wrap { height: min(64vh, 560px); min-height: 320px; }
+  .view-stage-wrap.tall { height: min(74vh, 680px); min-height: 360px; }
   .arrow { width: 42px; height: 42px; }
   .ctrl { font-size: 11px; padding: 7px 10px; }
 }
@@ -502,5 +509,5 @@ body {
   .view-name { font-size: clamp(24px, 3vw, 40px); margin: 10px 0 12px; }
   .view-desc { margin-bottom: 14px; }
   .view-controls { margin-top: 16px; }
-  .view-arrows { bottom: 20px; }
+  .view-arrows { padding-bottom: 12px; }
 }
