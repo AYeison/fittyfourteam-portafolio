@@ -17,6 +17,7 @@ Estado: registradas en el repositorio el 2026-12-19 y cargadas para la sesión a
 | Escenas 3D | `threejs-scenes` | `Scene`, fondo, `Fog` y `FogExp2`. |
 | Animación 3D | `threejs-animation` | `AnimationMixer`, clips, actions y keyframe tracks. |
 | Renderers y canvas | `threejs-renderers` | `WebGLRenderer`, canvas, pixel ratio, color space, tone mapping y bucle de renderizado. |
+| Auditoría visual anti-slop | `unslop-anything` | Detecta y corrige UI con aspecto de generada por AI en sitios web. Incluye en `.github/skills/unslop-anything/`. Comandos: `review`, `treat`, `style`, `scan`, `chart`, `follow-up`. |
 
 ## Canvas
 
@@ -32,4 +33,5 @@ No hay una skill de catálogo específica para Canvas 2D. La cobertura del proye
 2. Accesibilidad: carga `accessibility` y aplica sus comprobaciones manuales.
 3. Animación: carga `motion-design` y la skill de GSAP correspondiente.
 4. Three.js o canvas WebGL: carga `threejs-dev-setup` y `threejs-renderers`; usa las otras skills 3D según el problema.
-5. Después de implementar, ejecuta las comprobaciones del proyecto y documenta las que no pudiste ejecutar.
+5. Auditoría visual de sitios: carga `unslop-anything` y ejecuta `scan` o `review` sobre las páginas modificadas.
+6. Después de implementar, ejecuta las comprobaciones del proyecto y documenta las que no pudiste ejecutar.
