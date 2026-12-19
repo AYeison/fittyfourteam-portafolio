@@ -230,6 +230,7 @@
   const reelTrack = document.getElementById('reel-track')
   if (reelTrack) {
     const items = [...reelTrack.querySelectorAll('.reel-item')]
+    let frameVersion = 0
     const info = document.getElementById('show-info')
     const kickerEl = document.getElementById('show-kicker')
     const nameEl = document.getElementById('show-name')
@@ -280,6 +281,25 @@
     let dragMoved = false
     let reelSeen = false
     const pad = (n) => String(n).padStart(2, '0')
+    const circularOffset = (index, current, length) => {
+      let offset = index - current
+      if (offset > length / 2) offset -= length
+      if (offset < -length / 2) offset += length
+      return offset
+    }
+    const versionedSrc = (src) => `${src}${src.includes('?') ? '&' : '?'}v=${++frameVersion}`
+
+    items.forEach((el) => {
+      const frame = el.querySelector('iframe')
+      if (!frame) return
+      frame.removeAttribute('onload')
+      el.classList.remove('live')
+      frame.addEventListener('load', () => {
+        const src = frame.getAttribute('src')
+        if (src && src !== 'about:blank') el.classList.add('live')
+        else el.classList.remove('live')
+      })
+    })
 
     // Progreso segmentado (cada segmento salta a su slide)
     if (progressBox) {
@@ -301,18 +321,21 @@
     // consume más cuanto más tiempo llevas en él.
     const loadAround = (i) => {
       if (!reelSeen) return
-      // En telefonos, un solo demo vivo (el centro): cada iframe cuesta
-      // x12 en composicion con CPU limitada
       const range = window.innerWidth < 760 ? 0 : 1
       items.forEach((el, j) => {
         const f = el.querySelector('iframe')
         if (!f) return
-        if (Math.abs(j - i) <= range) {
-          const src = f.getAttribute('src')
-          if ((!src || src === 'about:blank') && f.dataset.src) f.src = f.dataset.src
-        } else if (f.getAttribute('src') && f.getAttribute('src') !== 'about:blank') {
-          f.src = 'about:blank'
+        const src = f.getAttribute('src')
+        if (Math.abs(circularOffset(j, i, items.length)) <= range) {
+          if ((!src || src === 'about:blank') && f.dataset.src) {
+            el.classList.remove('live')
+            f.src = versionedSrc(f.dataset.src)
+          } else if (src && src !== 'about:blank') {
+            el.classList.add('live')
+          }
+        } else if (src && src !== 'about:blank') {
           el.classList.remove('live')
+          f.src = 'about:blank'
         }
       })
     }
@@ -347,7 +370,7 @@
     const layoutReel = () => {
       const narrow = window.innerWidth < 760
       items.forEach((el, j) => {
-        const o = j - reelIdx
+        const o = circularOffset(j, reelIdx, items.length)
         const a = Math.abs(o)
         el.classList.toggle('is-center', o === 0)
         el.classList.toggle('is-near', a === 1)
@@ -453,6 +476,7 @@
 
     layoutReel()
     paint(reelIdx)
+    if (!('IntersectionObserver' in window)) loadAround(reelIdx)
     window.addEventListener('resize', layoutReel)
   }
 

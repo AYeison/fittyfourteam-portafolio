@@ -700,6 +700,7 @@ main { position: relative; z-index: 1; }
 
 .show-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 22px;
@@ -707,7 +708,7 @@ main { position: relative; z-index: 1; }
 }
 
 /* Progreso segmentado: un tramo por trabajo */
-.show-progress { display: flex; align-items: center; gap: 10px; }
+.show-progress { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 
 .seg {
   padding: 10px 2px;
@@ -1386,8 +1387,19 @@ html.anim .cue-line { transform: scaleX(0); transform-origin: left center; }
 }
 
 @media (max-width: 520px) {
-  .show-controls { gap: 14px; }
-  .seg .bar { width: 30px; }
+  .show-controls {
+    display: grid;
+    grid-template-columns: 50px minmax(0, 1fr) 50px;
+    gap: 12px;
+  }
+  .show-progress {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+  .seg { min-width: 0; padding: 10px 0; }
+  .seg .bar { width: 100%; }
   .reel-arrow { width: 50px; height: 50px; }
 }
 

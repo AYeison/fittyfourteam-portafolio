@@ -99,13 +99,16 @@
   let current = -1
   let device = 'desktop'
   let switching = false
-  const loaded = new Set()
+  let currentPage = 'index.html'
+  let frameVersion = 0
+  let narrowLayout = window.innerWidth < 700
 
   // Estado de carga: la vista activa se atenua con un aviso mientras el
   // iframe trae la pagina nueva (cambio de proyecto o de pagina interna)
   const setFrame = (src) => {
+    const separator = src.includes('?') ? '&' : '?'
     stage.classList.add('is-loading')
-    frame.src = src
+    frame.src = `${src}${separator}v=${++frameVersion}`
   }
   frame.addEventListener('load', () => stage.classList.remove('is-loading'))
 
@@ -137,8 +140,8 @@
 
     pageGroup.innerHTML = p.pages
       .map(
-        ([label, file], j) =>
-          `<button class="ctrl page-ctrl" data-page="${file}" aria-pressed="${j === 0}">${label}</button>`
+        ([label, file]) =>
+          `<button class="ctrl page-ctrl" data-page="${file}" aria-pressed="${file === currentPage}">${label}</button>`
       )
       .join('')
 
@@ -154,12 +157,13 @@
 
     pageGroup.querySelectorAll('.page-ctrl').forEach((btn) => {
       btn.addEventListener('click', () => {
+        const file = btn.dataset.page
+        if (currentPage === file) return
+        currentPage = file
         pageGroup.querySelectorAll('.page-ctrl').forEach((b) =>
           b.setAttribute('aria-pressed', String(b === btn))
         )
-        const file = btn.dataset.page
-        const src = frame.getAttribute('src') || ''
-        if (!src.endsWith('/' + file)) setFrame(`./${PROJECTS[current].dir}/${file}`)
+        setFrame(`./${PROJECTS[current].dir}/${file}`)
       })
     })
   }
@@ -177,30 +181,30 @@
       stage.insertBefore(screen, frame)
       screen.appendChild(frame)
     }
-    frame.style.width = d.w + 'px'
-    frame.style.height = d.h + 'px'
+    frame.style.width = '100%'
+    frame.style.height = '100%'
     screen.style.width = d.w + 'px'
     screen.style.height = d.h + 'px'
     fitStage()
   }
 
-  // Escala el stage para que quepa en su columna sin cortarse. El stage
-  // conserva su tamaño lógico (1280x800 etc.) y solo se reduce con transform:
-  // achicar también el layout box dejaba al .screen interior sobresaliendo
-  // hacia abajo y a la derecha (el mockup se "iba" fuera de pantalla)
   function fitStage() {
     const d = DEVICES[device]
-    const availW = stageWrap.clientWidth - 24
-    const availH = Math.max(stageWrap.clientHeight - 24, 320)
+    const gap = 16
+    const availW = Math.max(stageWrap.clientWidth - gap * 2, 1)
+    const availH = Math.max(stageWrap.clientHeight - gap * 2, 1)
     const scale = Math.min(1, availW / d.w, availH / d.h)
+    const x = gap + (availW - d.w * scale) / 2
+    const y = gap + (availH - d.h * scale) / 2
     stage.style.width = d.w + 'px'
     stage.style.height = d.h + 'px'
-    stage.style.transform = `scale(${scale})`
+    stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`
   }
 
   // ---------- cambio de proyecto ----------
   function paint(i) {
     const p = PROJECTS[i]
+    currentPage = p.pages[0][1]
     view.style.setProperty('--accent', p.accent)
     wash.style.setProperty('--accent', p.accent)
     frame.title = `Vista en vivo de ${p.name}`
@@ -219,10 +223,7 @@
       else btn.removeAttribute('aria-current')
     })
 
-    if (!loaded.has(i)) {
-      loaded.add(i)
-      setFrame(`./${p.dir}/${p.pages[0][1]}`)
-    }
+    setFrame(`./${p.dir}/${currentPage}`)
 
     history.replaceState(null, '', `?proyecto=${i + 1}`)
   }
@@ -261,7 +262,24 @@
     goTo(e.key === 'ArrowRight' ? current + 1 : current - 1)
   })
 
-  window.addEventListener('resize', fitStage)
+  const syncDevice = () => {
+    if (current < 0) return
+    const nextNarrow = window.innerWidth < 700
+    if (nextNarrow === narrowLayout) {
+      fitStage()
+      return
+    }
+    narrowLayout = nextNarrow
+    const nextDevice = nextNarrow ? 'phone' : PROJECTS[current].device
+    if (nextDevice !== device) {
+      device = nextDevice
+      buildControls(PROJECTS[current])
+      applyDevice()
+    } else {
+      fitStage()
+    }
+  }
+  window.addEventListener('resize', syncDevice)
 
   // arranque: ?proyecto=N (1-based) o el primero
   const fromUrl = parseInt(new URLSearchParams(location.search).get('proyecto'), 10)
