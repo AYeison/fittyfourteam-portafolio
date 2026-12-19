@@ -155,7 +155,10 @@
     document.querySelector('[data-product-price]').textContent = money(product.price);
     document.querySelector('[data-product-description]').textContent = product.description;
     const specs = document.querySelector('[data-product-specs]');
-    if (specs) specs.innerHTML = (product.specs || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
+    if (specs) {
+      specs.innerHTML = (product.specs || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
+      specs.hidden = false;
+    }
     const images = Array.isArray(product.images) && product.images.length ? product.images : [product.image];
     const mainImage = document.querySelector('[data-product-image] img');
     if (mainImage) {
@@ -165,15 +168,24 @@
     const thumbnails = document.querySelector('[data-product-thumbnails]');
     if (thumbnails) {
       thumbnails.innerHTML = images.map((filename, index) => {
-        const alt = `${product.name} — vista ${index + 1}`;
+        const alt = `${product.name}, vista ${index + 1}`;
         return `<button class="product-thumbnail" type="button" data-gallery-image="assets/images/${escapeHtml(filename)}" data-gallery-alt="${escapeHtml(alt)}" aria-label="Ver imagen ${index + 1} de ${escapeHtml(product.name)}" aria-pressed="${index === 0}"><img src="assets/images/${escapeHtml(filename)}" alt="" width="1000" height="750" loading="lazy" decoding="async" /></button>`;
       }).join('');
+      thumbnails.hidden = false;
     }
+    const quantityField = document.querySelector('[data-product-quantity-field]');
+    if (quantityField) quantityField.hidden = false;
     const addButton = document.querySelector('[data-product-add]');
-    if (addButton) addButton.dataset.addProduct = product.id;
+    if (addButton) {
+      addButton.dataset.addProduct = product.id;
+      addButton.hidden = false;
+    }
     const wishlistButton = document.querySelector('[data-product-wishlist]');
-    if (wishlistButton) wishlistButton.dataset.wishlistToggle = product.id;
-    document.title = `${product.name} — BIOBIO Technology`;
+    if (wishlistButton) {
+      wishlistButton.dataset.wishlistToggle = product.id;
+      wishlistButton.hidden = false;
+    }
+    document.title = `${product.name}: BIOBIO Technology`;
     updateWishlistButtons();
   };
 

@@ -10,7 +10,7 @@
       name: 'BIOBIO Technology',
       short: 'BIOBIO',
       desc: 'Tienda de tecnología con modo claro/oscuro, búsqueda, filtros, favoritos, carrito local, galería de producto y checkout de demostración.',
-      tag: 'E-commerce · Demostración',
+      tag: 'E-commerce, Demostración',
       dir: 'biobio',
       accent: '#5AA9FF',
       pages: [
@@ -27,7 +27,7 @@
       name: 'Alexander Franco Art',
       short: 'FRANCO',
       desc: 'Portafolio de artista pintor: galería de obras, tienda de impresos y contacto para comisiones, con contenido y CTAs ampliados.',
-      tag: 'Portafolio · Arte',
+      tag: 'Portafolio, Arte',
       dir: 'franco',
       accent: '#E8853D',
       pages: [
@@ -60,7 +60,7 @@
       name: 'Venezuelan Treats',
       short: 'TREATS',
       desc: 'Tienda de dulces venezolanos: catálogo de productos, recetas, historia y solicitudes de pedido por contacto.',
-      tag: 'Pedidos · Contacto',
+      tag: 'Pedidos, Contacto',
       dir: 'treats',
       accent: '#E4707E',
       pages: [

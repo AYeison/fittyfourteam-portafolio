@@ -25,7 +25,7 @@ Actualizado: 2026-12-19
 
 ## Próxima acción recomendada
 
-Completar la auditoría visual responsive y WCAG de `portfolio/` con navegador, y conectar los formularios antes de uso comercial.
+Completar la auditoría visual responsive y WCAG de `portfolio/`, y las comprobaciones de setup y accesibilidad de `lobby` y ATELIER NOIR antes de nuevos cambios visuales. Conectar los formularios antes de uso comercial.
 
 ## Registro de cambios
 
@@ -35,9 +35,28 @@ Completar la auditoría visual responsive y WCAG de `portfolio/` con navegador, 
 - Creados `docs/CONTEXT.md`, `docs/SETUP.md`, `docs/SKILLS.md` y `docs/PROJECT.md`.
 - Enlazada la documentación desde el `README.md`.
 
+### 2026-12-19 — Skill unslop-anything incorporada
+
+- Añadida la skill `unslop-anything` en `.github/skills/unslop-anything/` para auditoría visual anti-slop de los sitios web.
+- Actualizados `AGENTS.md` y `docs/SKILLS.md` para registrarla.
+- Ejecutada auditoría inicial sobre `portfolio/`: score 23/24, 3 tells menores detectados (status-dot, template-punctuation, em-dash en aria-labels).
+
+### 2026-12-19 — Correcciones de auditoría de portfolio
+
+- Añadido fallback estático al índice y una ficha genérica de BIOBIO para evitar contenido incorrecto sin JavaScript.
+- Añadidos `aria-pressed` y regiones `aria-live` a los filtros del catálogo.
+- Retirados los tells visuales y de copy detectados, y corregidos idioma de navegación e dimensiones de imágenes de diálogos.
+- Verificado que el detector no reporta hallazgos en `portfolio/`.
+
 ### 2026-12-19 — Auditoría de portfolio y ecommerce
 
 - Documentados los hallazgos de responsive, accesibilidad, diseño y unslop en `portfolio/AUDIT.md`.
 - Ampliados contenido, FAQs y CTAs en las páginas generadas.
 - Añadidos wishlist, galería, cantidades, filtros y checkout de demostración a BIOBIO.
 - Retirados efectos decorativos del índice de portfolio.
+
+### 2026-12-19 — Correcciones de despliegue y accesibilidad del PR #6
+
+- Corregidas las rutas del índice para la estructura de `gh-pages`.
+- Añadido fallback estático al índice y controles de producto ocultos hasta inicializar JavaScript.
+- Completados los estados accesibles de filtros y la limpieza de tells detectados por `unslop-anything`.
