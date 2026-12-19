@@ -82,6 +82,14 @@ cd atelier-noir && npm install && npm run dev
 # mono/ y casa-luz/: abrir su index.html directamente en el navegador
 ```
 
+## Documentación de proyecto
+
+- [Contexto y arquitectura](docs/CONTEXT.md)
+- [Setup y comandos](docs/SETUP.md)
+- [Skills registradas](docs/SKILLS.md)
+- [Seguimiento del proyecto](docs/PROJECT.md)
+- [Guía para agentes](AGENTS.md)
+
 ## Créditos
 
 Demos y sitio construidos por **54 ESTUDIO** · 2026
