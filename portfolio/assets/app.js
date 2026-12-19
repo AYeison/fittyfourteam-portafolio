@@ -208,7 +208,8 @@
     viewName.textContent = p.name
     viewDesc.textContent = p.desc
     viewLink.href = `./${p.dir}/index.html`
-    device = p.device
+    // En pantallas estrechas el mockup desktop seria ilegible: arranca en movil
+    device = window.innerWidth < 700 ? 'phone' : p.device
     buildControls(p)
     applyDevice()
     arrowIndex.textContent = `${String(i + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`
