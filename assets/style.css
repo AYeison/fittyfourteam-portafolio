@@ -861,6 +861,18 @@ main { position: relative; z-index: 1; }
 
 @media (max-width: 760px) {
   .chrome-meta { display: none; }
+
+  /* backdrop-filter sobre un canvas animado obliga a re-muestrear el blur
+     cada frame: en telefono, fondo solido */
+  .site-header {
+    background: rgba(13, 13, 13, 0.94);
+    backdrop-filter: none;
+  }
+
+  .hero-marquee {
+    background: rgba(13, 13, 13, 0.9);
+    backdrop-filter: none;
+  }
 }
 
 /* Viñeta: en el carrusel es solo un borde muy sutil (el panel de texto ya
