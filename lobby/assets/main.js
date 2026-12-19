@@ -69,13 +69,21 @@
       }
     })
 
+    let stepX = 14
+    let minDt = 33
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      const narrow = window.innerWidth < 760
+      const dpr = Math.min(window.devicePixelRatio || 1, narrow ? 1.25 : 1.5)
       W = window.innerWidth
       H = window.innerHeight
       canvas.width = W * dpr
       canvas.height = H * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      // En telefonos: mitad de curvas, 20fps y muestreo mas ancho. La
+      // ambiencia del fondo no justifica el mismo coste que en escritorio
+      stepX = narrow ? 22 : 14
+      minDt = narrow ? 50 : 33
+      LINES.forEach((l, i) => { l.skip = narrow && i % 2 === 1 })
     }
     resize()
 
@@ -108,10 +116,11 @@
       drawMotes(t)
       ctx.lineWidth = 1
       for (const line of LINES) {
+        if (line.skip) continue
         const baseY = line.y * H
         ctx.strokeStyle = line.stroke
         ctx.beginPath()
-        for (let x = -40; x <= W + 40; x += 14) {
+        for (let x = -40; x <= W + 40; x += stepX) {
           const yy =
             baseY +
             Math.sin(x / line.wl + t * line.speed * 2 + line.phase) * line.amp +
@@ -134,7 +143,7 @@
     let last = 0
     const tick = (now) => {
       requestAnimationFrame(tick)
-      if (hidden || now - last < 33) return
+      if (hidden || now - last < minDt) return
       last = now
       mouse.x += (mouse.tx - mouse.x) * 0.06
       mouse.y += (mouse.ty - mouse.y) * 0.06
@@ -292,11 +301,15 @@
     // consume más cuanto más tiempo llevas en él.
     const loadAround = (i) => {
       if (!reelSeen) return
+      // En telefonos, un solo demo vivo (el centro): cada iframe cuesta
+      // x12 en composicion con CPU limitada
+      const range = window.innerWidth < 760 ? 0 : 1
       items.forEach((el, j) => {
         const f = el.querySelector('iframe')
         if (!f) return
-        if (Math.abs(j - i) <= 1) {
-          if (!f.getAttribute('src') && f.dataset.src) f.src = f.dataset.src
+        if (Math.abs(j - i) <= range) {
+          const src = f.getAttribute('src')
+          if ((!src || src === 'about:blank') && f.dataset.src) f.src = f.dataset.src
         } else if (f.getAttribute('src') && f.getAttribute('src') !== 'about:blank') {
           f.src = 'about:blank'
           el.classList.remove('live')
@@ -305,12 +318,22 @@
     }
 
     if ('IntersectionObserver' in window) {
+      // Vive toda la sesion: al re-entrar recarga y al SALIR descarga.
+      // Sin esto, los demos seguian animandose fuera de pantalla y el
+      // consumo crecia con el tiempo de visita
       const reelIO = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
           if (en.isIntersecting) {
             reelSeen = true
             loadAround(reelIdx)
-            reelIO.disconnect()
+          } else if (reelSeen) {
+            items.forEach((el) => {
+              const f = el.querySelector('iframe')
+              if (f && f.getAttribute('src') && f.getAttribute('src') !== 'about:blank') {
+                f.src = 'about:blank'
+                el.classList.remove('live')
+              }
+            })
           }
         })
       }, { rootMargin: '600px 0px' })
