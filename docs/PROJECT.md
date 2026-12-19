@@ -60,3 +60,9 @@ Completar la auditoría visual responsive y WCAG de `portfolio/`, y las comproba
 - Corregidas las rutas del índice para la estructura de `gh-pages`.
 - Añadido fallback estático al índice y controles de producto ocultos hasta inicializar JavaScript.
 - Completados los estados accesibles de filtros y la limpieza de tells detectados por `unslop-anything`.
+
+### 2026-12-19 — Compactación de productos de la tienda BIOBIO
+
+- Limitadas las imágenes de productos a un formato panorámico `16/9` y una altura máxima de 180 px; en el catálogo se usan filas compactas de 160 px.
+- Simplificado el encabezado de `tienda.html` y retirado su bloque editorial para que la página se perciba como una tienda.
+- Verificados los generadores, HTML, JavaScript, enlaces locales y el detector `unslop-anything` sin hallazgos.
