@@ -1,209 +1,97 @@
-/* ============================================
-   SHARED JAVASCRIPT — Common functionality
-   ============================================ */
+(() => {
+  const spanish = document.documentElement.lang !== 'en';
+  const header = document.querySelector('.site-header');
+  const navToggle = document.querySelector('.nav-toggle');
+  if (header && navToggle) {
+    const closeNav = () => {
+      header.classList.remove('nav-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', spanish ? 'Abrir menú' : 'Open menu');
+    };
+    navToggle.addEventListener('click', () => {
+      const open = header.classList.toggle('nav-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? (spanish ? 'Cerrar menú' : 'Close menu') : (spanish ? 'Abrir menú' : 'Open menu'));
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeNav();
+    });
+    document.querySelectorAll('.main-nav a').forEach(link => link.addEventListener('click', closeNav));
+  }
 
-(function() {
-  'use strict';
-  
-  // ============================================
-  // MOBILE MENU
-  // ============================================
-  const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-  const mainNav = document.querySelector('.main-nav');
-  
-  if (mobileMenuBtn && mainNav) {
-    mobileMenuBtn.addEventListener('click', function() {
-      mainNav.classList.toggle('open');
-      const isOpen = mainNav.classList.contains('open');
-      mobileMenuBtn.setAttribute('aria-expanded', isOpen);
-    });
-  }
-  
-  // ============================================
-  // FORM VALIDATION & SUBMISSION
-  // ============================================
-  const forms = document.querySelectorAll('form[data-validate]');
-  
-  forms.forEach(form => {
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      let isValid = true;
-      const formData = new FormData(form);
-      const errors = [];
-      
-      // Clear previous errors
-      form.querySelectorAll('.form-error').forEach(el => el.remove());
-      form.querySelectorAll('.form-input, .form-textarea, .form-select').forEach(el => {
-        el.style.borderColor = '';
-      });
-      
-      // Validate required fields
-      form.querySelectorAll('[required]').forEach(field => {
-        const value = field.value.trim();
-        if (!value) {
-          isValid = false;
-          showFieldError(field, 'Este campo es requerido');
-          errors.push(field.name || field.id);
-        }
-        
-        // Email validation
-        if (field.type === 'email' && value) {
-          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          if (!emailRegex.test(value)) {
-            isValid = false;
-            showFieldError(field, 'Ingresa un email válido');
-            errors.push(field.name || field.id);
-          }
-        }
-        
-        // Phone validation
-        if (field.type === 'tel' && value) {
-          const phoneRegex = /^[\d\s\-+()]{10,}$/;
-          if (!phoneRegex.test(value)) {
-            isValid = false;
-            showFieldError(field, 'Ingresa un teléfono válido');
-            errors.push(field.name || field.id);
-          }
-        }
-      });
-      
-      if (isValid) {
-        // Simulate form submission
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Enviando...';
-        submitBtn.disabled = true;
-        
-        setTimeout(() => {
-          showFormSuccess(form, form.dataset.successMessage || '¡Gracias! Hemos recibido tu mensaje.');
-          form.reset();
-          submitBtn.textContent = originalText;
-          submitBtn.disabled = false;
-        }, 1000);
-      }
-    });
+  document.querySelectorAll('[data-year]').forEach(node => {
+    node.textContent = String(new Date().getFullYear());
   });
-  
-  function showFieldError(field, message) {
-    field.style.borderColor = '#dc2626';
-    const errorDiv = document.createElement('div');
-    errorDiv.className = 'form-error';
-    errorDiv.textContent = message;
-    field.parentNode.appendChild(errorDiv);
-  }
-  
-  function showFormSuccess(form, message) {
-    const successDiv = document.createElement('div');
-    successDiv.className = 'form-success';
-    successDiv.textContent = message;
-    form.insertBefore(successDiv, form.firstChild);
-    
-    setTimeout(() => {
-      successDiv.remove();
-    }, 5000);
-  }
-  
-  // ============================================
-  // NEWSLETTER FORM
-  // ============================================
-  const newsletterForms = document.querySelectorAll('.newsletter-form');
-  
-  newsletterForms.forEach(form => {
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      const emailInput = form.querySelector('input[type="email"]');
-      const email = emailInput.value.trim();
-      
-      if (!email) {
-        emailInput.style.borderColor = '#dc2626';
+
+  const formMessage = (form, message) => {
+    const status = form.querySelector('[data-form-status]');
+    if (status) status.textContent = message;
+  };
+  document.querySelectorAll('[data-newsletter]').forEach(form => {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        formMessage(form, spanish ? 'Revisa el correo electrónico.' : 'Check your email address.');
         return;
       }
-      
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        emailInput.style.borderColor = '#dc2626';
+      formMessage(form, spanish
+        ? 'Gracias por tu interés. Conecta la newsletter a tu proveedor antes de publicar.'
+        : 'Thank you for your interest. Connect the newsletter to your provider before publishing.');
+      form.reset();
+    });
+  });
+  document.querySelectorAll('[data-contact-form]').forEach(form => {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        formMessage(form, spanish ? 'Revisa los campos obligatorios.' : 'Check the required fields.');
         return;
       }
-      
-      emailInput.style.borderColor = '';
-      const btn = form.querySelector('button');
-      const originalText = btn.textContent;
-      btn.textContent = 'Suscribiendo...';
-      btn.disabled = true;
-      
-      setTimeout(() => {
-        const successMsg = document.createElement('div');
-        successMsg.className = 'form-success';
-        successMsg.textContent = '¡Te has suscrito exitosamente!';
-        successMsg.style.marginTop = '1rem';
-        form.parentNode.insertBefore(successMsg, form.nextSibling);
-        
-        form.reset();
-        btn.textContent = originalText;
-        btn.disabled = false;
-        
-        setTimeout(() => successMsg.remove(), 5000);
-      }, 1000);
+      formMessage(form, spanish
+        ? 'Formulario validado. El envío requiere conectar un servicio de correo.'
+        : 'Form validated. Sending requires an email service connection.');
     });
   });
-  
-  // ============================================
-  // SMOOTH SCROLL FOR ANCHOR LINKS
-  // ============================================
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const href = this.getAttribute('href');
-      if (href === '#') return;
-      
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const params = new URLSearchParams(window.location.search);
+  const contactForm = document.querySelector('[data-contact-form]');
+  if (contactForm) {
+    const message = contactForm.querySelector('textarea[name="message"]');
+    const service = params.get('servicio');
+    const artwork = params.get('obra');
+    const order = params.get('pedido');
+    if (service && message) message.value = `Quiero agendar: ${service}`;
+    if (artwork && message) message.value = `Me interesa: ${artwork}`;
+    if (order && message) message.value = `Quiero pedir: ${order}`;
+    if (service) {
+      const select = contactForm.querySelector('select[name="service"]');
+      if (select) {
+        const option = Array.from(select.options).find(item => item.textContent === service || item.value === service);
+        if (option) select.value = option.value;
       }
-    });
-  });
-  
-  // ============================================
-  // LAZY LOAD IMAGES
-  // ============================================
-  if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const img = entry.target;
-          img.src = img.dataset.src;
-          img.classList.add('loaded');
-          observer.unobserve(img);
-        }
+    }
+  }
+
+  const dialog = document.querySelector('[data-art-dialog]');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const dialogImage = dialog.querySelector('[data-dialog-image]');
+    const dialogTitle = dialog.querySelector('[data-dialog-title]');
+    const dialogCaption = dialog.querySelector('[data-dialog-caption]');
+    document.querySelectorAll('[data-lightbox]').forEach(button => {
+      button.addEventListener('click', () => {
+        const alt = button.dataset.alt || '';
+        dialogImage.src = button.dataset.image;
+        dialogImage.alt = alt;
+        dialogTitle.textContent = alt;
+        dialogCaption.textContent = spanish ? 'Imagen ampliada desde la galería.' : 'Expanded gallery image.';
+        dialog.showModal();
       });
     });
-    
-    document.querySelectorAll('img[data-src]').forEach(img => {
-      imageObserver.observe(img);
+    dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
     });
   }
-  
-  // ============================================
-  // SCROLL ANIMATIONS
-  // ============================================
-  if ('IntersectionObserver' in window) {
-    const scrollObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-        }
-      });
-    }, { threshold: 0.1 });
-    
-    document.querySelectorAll('.card, .service, .product, .tip').forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-      scrollObserver.observe(el);
-    });
-  }
-  
 })();

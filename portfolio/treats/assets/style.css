@@ -1,58 +1,41 @@
-/* Venezuelan Treats — Estilos específicos */
 :root {
-  --primary: #e8637e;
-  --primary-dark: #c74e66;
-  --secondary: #f4a7b8;
-  --accent: #FFF0F3;
+  --bg: #ffffff;
+  --surface: #fff5f7;
+  --card: #ffffff;
+  --text: #46323a;
+  --muted: #805e68;
+  --line: #f0c4ce;
+  --accent: #c84b60;
+  --accent-hover: #b84b60;
+  --accent-text: #b84b60;
+  --accent-contrast: #ffffff;
+  --header-bg: #f4a7b8;
+  --footer-bg: #fff5f7;
+  --input-bg: #fffafb;
+  --top-bg: #b84b60;
+  --top-text: #ffffff;
+  --focus: #9e3549;
+  --font-body: 'Baloo 2', 'Segoe UI', sans-serif;
+  --font-display: 'Pacifico', cursive;
 }
-
-/* Hero con gradient rosa */
-.hero {
-  background: linear-gradient(135deg, #FFF0F3 0%, #FFE4E9 100%);
-}
-
-/* Botones primary rosa */
-.btn-primary {
-  background: var(--primary);
-  color: white;
-}
-
-.btn-primary:hover {
-  background: var(--primary-dark);
-}
-
-.btn-secondary {
-  background: var(--secondary);
-  color: var(--primary-dark);
-}
-
-/* Cards con borde rosa */
-.card {
-  border: 1px solid #FFE4E9;
-}
-
-.card:hover {
-  border-color: var(--primary);
-}
-
-/* Price en color primary */
-.card-price {
-  color: var(--primary);
-}
-
-/* Newsletter gradient rosa */
-.newsletter {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-}
-
-/* Logo */
-.logo span:first-child {
-  background: var(--primary);
-  color: white;
-  border-radius: 50%;
-  width: 45px;
-  height: 45px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+body { min-width: 320px; }
+.site-header { border-bottom: 2px solid var(--accent-text); }
+.site-header .main-nav a, .site-header .logo-text { color: var(--text); }
+.site-header .main-nav a.active { color: var(--text); text-decoration-thickness: 2px; }
+.logo-mark.treats-mark { border-radius: 50%; background: #c84b60; color: #fff; font-family: var(--font-display); font-size: .9rem; }
+.logo-text { font-family: var(--font-display); font-weight: 400; }
+.logo-text small { font-family: var(--font-body); font-weight: 700; letter-spacing: .16em; }
+.treats-hero { background: #fbd3dc; }
+.treats-hero h1 { max-width: 15ch; color: var(--text); font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 400; }
+.treats-hero .hero-image { border: 6px solid #fff; }
+.treats-hero .eyebrow { color: var(--accent-text); }
+.product-card, .service-card, .recipe, .tip { border: 2px solid var(--line); }
+.product-body h2, .features h2 { font-family: var(--font-display); font-weight: 400; }
+.product-body .price { color: var(--accent-text); }
+.features article { background: var(--surface); }
+.recipe summary span { color: var(--accent-text); font-family: var(--font-display); }
+.info-card { background: var(--surface); }
+.art-dialog { border-color: var(--accent-text); }
+@media (max-width: 760px) {
+  .treats-hero h1 { max-width: none; }
 }
