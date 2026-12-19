@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sitios completos de proyectos — 54 ESTUDIO</title>
+  <title>Sitios completos de proyectos: 54 ESTUDIO</title>
   <meta name="description" content="Cuatro sitios completos de negocios: catálogo, contacto, newsletter, SEO y páginas legales explorables en vivo." />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0D0D0D" />
@@ -25,23 +25,40 @@
     <a class="back-link" href="../index.html">← 54 ESTUDIO</a>
     <div class="header-title">
       <h1>Sitios de proyectos</h1>
-      <p>Sitios completos con contenido, contacto y SEO · explóralos en vivo</p>
+      <p>Sitios completos con contenido, contacto y SEO. Explóralos en vivo</p>
     </div>
     <a class="header-link" href="https://github.com/AYeison/fittyfourteam-portafolio" target="_blank" rel="noreferrer">GitHub</a>
   </header>
 
   <main class="stage" id="escenario" aria-label="Proyectos completos" tabindex="-1">
     <!-- Riel de proyectos: la lista vertical de "personajes" -->
-    <nav class="rail" id="rail" aria-label="Elegir proyecto"></nav>
+    <nav class="rail" id="rail" aria-label="Elegir proyecto">
+      <a class="rail-item active" href="./biobio/index.html" aria-label="BIOBIO Technology" aria-current="true" style="--accent: #5AA9FF">
+        <span class="rail-thumb mono" aria-hidden="true">BI</span>
+        <span class="rail-name mono">BIOBIO</span>
+      </a>
+      <a class="rail-item" href="./franco/index.html" aria-label="Alexander Franco Art" style="--accent: #E8853D">
+        <span class="rail-thumb mono" aria-hidden="true">FR</span>
+        <span class="rail-name mono">FRANCO</span>
+      </a>
+      <a class="rail-item" href="./gema/index.html" aria-label="Gema Henao Hair Stylist" style="--accent: #D9A441">
+        <span class="rail-thumb mono" aria-hidden="true">GE</span>
+        <span class="rail-name mono">GEMA</span>
+      </a>
+      <a class="rail-item" href="./treats/index.html" aria-label="Venezuelan Treats" style="--accent: #E4707E">
+        <span class="rail-thumb mono" aria-hidden="true">TR</span>
+        <span class="rail-name mono">TREATS</span>
+      </a>
+    </nav>
 
     <!-- Escenario del proyecto activo -->
     <section class="view" id="view">
       <div class="view-info">
-        <span class="view-tag mono" id="view-tag"></span>
-        <h2 class="view-name" aria-live="polite"><span class="name-line" id="view-name"></span></h2>
+        <span class="view-tag mono" id="view-tag">54 ESTUDIO, E-commerce, WordPress</span>
+        <h2 class="view-name" aria-live="polite"><span class="name-line" id="view-name">BIOBIO Technology</span></h2>
         <span class="view-rule" aria-hidden="true"></span>
-        <p class="view-desc" id="view-desc"></p>
-        <a class="view-link" id="view-link" href="#" target="_blank" rel="noreferrer">Abrir sitio completo <span aria-hidden="true">↗</span></a>
+        <p class="view-desc" id="view-desc">Tienda de tecnología con modo claro/oscuro, filtros de precio y categoría, catálogo en CLP y ficha de producto.</p>
+        <a class="view-link" id="view-link" href="./biobio/index.html" target="_blank" rel="noreferrer">Abrir sitio completo</a>
         <div class="view-controls">
           <div class="ctrl-group" id="device-group" role="group" aria-label="Dispositivo"></div>
           <div class="ctrl-group" id="page-group" role="group" aria-label="Página del sitio"></div>
@@ -50,13 +67,13 @@
 
       <div class="view-stage-wrap" id="stage-wrap">
         <div class="mock-stage" id="mock-stage">
-          <iframe id="mock-frame" title="Vista en vivo del proyecto" tabindex="0"></iframe>
+          <iframe id="mock-frame" title="Vista en vivo del proyecto BIOBIO Technology" tabindex="0" src="./biobio/index.html"></iframe>
         </div>
       </div>
     </section>
 
     <!-- Flechas al estilo de selección de personaje -->
-    <div class="view-arrows">
+    <div class="view-arrows" hidden>
       <button class="arrow" id="prev" aria-label="Proyecto anterior">‹</button>
       <span class="arrow-index mono" id="arrow-index">01 / 04</span>
       <button class="arrow" id="next" aria-label="Proyecto siguiente">›</button>
@@ -64,7 +81,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 54 ESTUDIO · Sitios completos</span>
+    <span>© 2026 54 ESTUDIO. Sitios completos</span>
     <a href="https://github.com/AYeison/fittyfourteam-portafolio" target="_blank" rel="noreferrer">GitHub</a>
   </footer>
 

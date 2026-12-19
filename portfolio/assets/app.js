@@ -10,7 +10,7 @@
       name: 'BIOBIO Technology',
       short: 'BIOBIO',
       desc: 'Tienda de tecnología con modo claro/oscuro, filtros de precio y categoría, catálogo en CLP y ficha de producto. Original en WordPress/WooCommerce.',
-      tag: 'E-commerce · WordPress',
+      tag: 'E-commerce, WordPress',
       dir: 'biobio',
       accent: '#5AA9FF',
       pages: [
@@ -26,7 +26,7 @@
       name: 'Alexander Franco Art',
       short: 'FRANCO',
       desc: 'Portafolio de artista pintor: hero de estudio, galería de obras, tienda de impresos y contacto para comisiones. Original en WordPress.',
-      tag: 'Portafolio · Arte',
+      tag: 'Portafolio, Arte',
       dir: 'franco',
       accent: '#E8853D',
       pages: [
@@ -42,7 +42,7 @@
       name: 'Gema Henao Hair Stylist',
       short: 'GEMA',
       desc: 'Salón de belleza y estética: servicios, depilación láser con precios por zona, galería, consejos y contacto. Secciones diagonales en crema.',
-      tag: 'Negocio local · Belleza',
+      tag: 'Negocio local, Belleza',
       dir: 'gema',
       accent: '#D9A441',
       pages: [
@@ -59,7 +59,7 @@
       name: 'Venezuelan Treats',
       short: 'TREATS',
       desc: 'Tienda de dulces venezolanos: catálogo de productos, recetas, historia y pedidos por WhatsApp. Original en Shopify.',
-      tag: 'E-commerce · Shopify',
+      tag: 'E-commerce, Shopify',
       dir: 'treats',
       accent: '#E4707E',
       pages: [
@@ -113,6 +113,7 @@
   frame.addEventListener('load', () => stage.classList.remove('is-loading'))
 
   // ---------- riel de proyectos ----------
+  rail.replaceChildren()
   PROJECTS.forEach((p, i) => {
     const btn = document.createElement('button')
     btn.className = 'rail-item'
@@ -208,7 +209,7 @@
     view.style.setProperty('--accent', p.accent)
     wash.style.setProperty('--accent', p.accent)
     frame.title = `Vista en vivo de ${p.name}`
-    viewTag.textContent = `54 ESTUDIO · ${p.tag}`
+    viewTag.textContent = `54 ESTUDIO, ${p.tag}`
     viewName.textContent = p.name
     viewDesc.textContent = p.desc
     viewLink.href = `./${p.dir}/index.html`
@@ -285,6 +286,7 @@
   const fromUrl = parseInt(new URLSearchParams(location.search).get('proyecto'), 10)
   const start = Number.isInteger(fromUrl) && fromUrl >= 1 && fromUrl <= PROJECTS.length ? fromUrl - 1 : 0
   current = start
+  document.querySelector('.view-arrows').hidden = false
   paint(current)
   viewName.classList.add('in')
 })()

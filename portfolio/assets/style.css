@@ -15,6 +15,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 
 html, body { min-height: 100%; height: auto; }
 
@@ -156,6 +157,7 @@ body {
   border-radius: 6px;
   padding: 6px;
   cursor: pointer;
+  text-decoration: none;
   opacity: 0.55;
   transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
@@ -227,14 +229,6 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-
-.view-tag::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
 }
 
 .view-name {

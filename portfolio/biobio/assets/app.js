@@ -93,7 +93,8 @@
     productImage.alt = product.name;
     const addButton = document.querySelector('[data-product-add]');
     addButton.dataset.addProduct = product.id;
-    document.title = `${product.name} — BIOBIO Technology`;
+    addButton.hidden = false;
+    document.title = `${product.name}: BIOBIO Technology`;
   }
 
   const cards = Array.from(document.querySelectorAll('[data-product-card]'));
@@ -122,7 +123,11 @@
     document.querySelectorAll('.category-list [data-category]').forEach(button => {
       button.addEventListener('click', () => {
         category = button.dataset.category;
-        document.querySelectorAll('.category-list [data-category]').forEach(item => item.classList.toggle('active', item === button));
+        document.querySelectorAll('.category-list [data-category]').forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
         applyFilters();
       });
     });

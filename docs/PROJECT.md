@@ -37,3 +37,10 @@ Ejecutar las comprobaciones de setup y una auditoría de accesibilidad sobre el 
 - Añadida la skill `unslop-anything` en `.github/skills/unslop-anything/` para auditoría visual anti-slop de los sitios web.
 - Actualizados `AGENTS.md` y `docs/SKILLS.md` para registrarla.
 - Ejecutada auditoría inicial sobre `portfolio/`: score 23/24, 3 tells menores detectados (status-dot, template-punctuation, em-dash en aria-labels).
+
+### 2026-12-19 — Correcciones de auditoría de portfolio
+
+- Añadido fallback estático al índice y una ficha genérica de BIOBIO para evitar contenido incorrecto sin JavaScript.
+- Añadidos `aria-pressed` y regiones `aria-live` a los filtros del catálogo.
+- Retirados los tells visuales y de copy detectados, y corregidos idioma de navegación e dimensiones de imágenes de diálogos.
+- Verificado que el detector no reporta hallazgos en `portfolio/`.
