@@ -72,6 +72,22 @@
       ],
       device: 'desktop',
     },
+    {
+      name: 'AriPerez Beauty Studio',
+      short: 'ARI',
+      desc: 'Estudio de belleza con servicios de faciales, depilaciones y tratamientos corporales. Galería de resultados y agenda de citas por WhatsApp.',
+      tag: 'Negocio local, Belleza',
+      dir: 'ari-perez',
+      accent: '#C9A24B',
+      pages: [
+        ['Inicio', 'index.html'],
+        ['Servicios', 'services.html'],
+        ['Galería', 'gallery.html'],
+        ['Quiénes somos', 'about.html'],
+        ['Contacto', 'contact.html'],
+      ],
+      device: 'desktop',
+    },
   ]
 
   // Tamaños lógicos por dispositivo: el iframe se dibuja a este tamaño y el
