@@ -7,6 +7,22 @@
 
   const PROJECTS = [
     {
+      name: 'AriPerez Beauty Studio',
+      short: 'ARI',
+      desc: 'Estudio de belleza con servicios de faciales, depilaciones y treatments corporales. Galería de resultados y agenda de citas por WhatsApp.',
+      tag: 'Negocio local, Belleza',
+      dir: 'ari-perez',
+      accent: '#a46ccf',
+      pages: [
+        ['Inicio', 'index.html'],
+        ['Servicios', 'services.html'],
+        ['Galería', 'gallery.html'],
+        ['Quiénes somos', 'about.html'],
+        ['Contacto', 'contact.html'],
+      ],
+      device: 'desktop',
+    },
+    {
       name: 'BIOBIO Technology',
       short: 'BIOBIO',
       desc: 'Tienda de tecnología con modo claro/oscuro, búsqueda, filtros, favoritos, carrito local, galería de producto y checkout de demostración.',
@@ -69,22 +85,6 @@
         ['Recetas', 'recetas.html'],
         ['Quiénes somos', 'quienes-somos.html'],
         ['Contacto', 'contactanos.html'],
-      ],
-      device: 'desktop',
-    },
-    {
-      name: 'AriPerez Beauty Studio',
-      short: 'ARI',
-      desc: 'Estudio de belleza con servicios de faciales, depilaciones y tratamientos corporales. Galería de resultados y agenda de citas por WhatsApp.',
-      tag: 'Negocio local, Belleza',
-      dir: 'ari-perez',
-      accent: '#a46ccf',
-      pages: [
-        ['Inicio', 'index.html'],
-        ['Servicios', 'services.html'],
-        ['Galería', 'gallery.html'],
-        ['Quiénes somos', 'about.html'],
-        ['Contacto', 'contact.html'],
       ],
       device: 'desktop',
     },
