@@ -78,7 +78,7 @@
       desc: 'Estudio de belleza con servicios de faciales, depilaciones y tratamientos corporales. Galería de resultados y agenda de citas por WhatsApp.',
       tag: 'Negocio local, Belleza',
       dir: 'ari-perez',
-      accent: '#C9A24B',
+      accent: '#a46ccf',
       pages: [
         ['Inicio', 'index.html'],
         ['Servicios', 'services.html'],
