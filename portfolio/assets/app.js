@@ -7,16 +7,33 @@
 
   const PROJECTS = [
     {
+      name: 'AriPerez Beauty Studio',
+      short: 'ARI',
+      desc: 'Estudio de belleza con servicios de faciales, depilaciones y treatments corporales. Galería de resultados y agenda de citas por WhatsApp.',
+      tag: 'Negocio local, Belleza',
+      dir: 'ari-perez',
+      accent: '#a46ccf',
+      pages: [
+        ['Inicio', 'index.html'],
+        ['Servicios', 'services.html'],
+        ['Galería', 'gallery.html'],
+        ['Quiénes somos', 'about.html'],
+        ['Contacto', 'contact.html'],
+      ],
+      device: 'desktop',
+    },
+    {
       name: 'BIOBIO Technology',
       short: 'BIOBIO',
-      desc: 'Tienda de tecnología con modo claro/oscuro, filtros de precio y categoría, catálogo en CLP y ficha de producto. Original en WordPress/WooCommerce.',
-      tag: 'E-commerce · WordPress',
+      desc: 'Tienda de tecnología con modo claro/oscuro, búsqueda, filtros, favoritos, carrito local, galería de producto y checkout de demostración.',
+      tag: 'E-commerce, Demostración',
       dir: 'biobio',
       accent: '#5AA9FF',
       pages: [
         ['Inicio', 'index.html'],
         ['Tienda', 'tienda.html'],
         ['Producto', 'producto.html'],
+        ['Checkout', 'checkout.html'],
         ['Nosotros', 'nosotros.html'],
         ['Contacto', 'contacto.html'],
       ],
@@ -25,8 +42,8 @@
     {
       name: 'Alexander Franco Art',
       short: 'FRANCO',
-      desc: 'Portafolio de artista pintor: hero de estudio, galería de obras, tienda de impresos y contacto para comisiones. Original en WordPress.',
-      tag: 'Portafolio · Arte',
+      desc: 'Portafolio de artista pintor: galería de obras, tienda de impresos y contacto para comisiones, con contenido y CTAs ampliados.',
+      tag: 'Portafolio, Arte',
       dir: 'franco',
       accent: '#E8853D',
       pages: [
@@ -42,7 +59,7 @@
       name: 'Gema Henao Hair Stylist',
       short: 'GEMA',
       desc: 'Salón de belleza y estética: servicios, depilación láser con precios por zona, galería, consejos y contacto. Secciones diagonales en crema.',
-      tag: 'Negocio local · Belleza',
+      tag: 'Negocio local, Belleza',
       dir: 'gema',
       accent: '#D9A441',
       pages: [
@@ -58,8 +75,8 @@
     {
       name: 'Venezuelan Treats',
       short: 'TREATS',
-      desc: 'Tienda de dulces venezolanos: catálogo de productos, recetas, historia y pedidos por WhatsApp. Original en Shopify.',
-      tag: 'E-commerce · Shopify',
+      desc: 'Tienda de dulces venezolanos: catálogo de productos, recetas, historia y solicitudes de pedido por contacto.',
+      tag: 'Pedidos, Contacto',
       dir: 'treats',
       accent: '#E4707E',
       pages: [
@@ -68,22 +85,6 @@
         ['Recetas', 'recetas.html'],
         ['Quiénes somos', 'quienes-somos.html'],
         ['Contacto', 'contactanos.html'],
-      ],
-      device: 'desktop',
-    },
-    {
-      name: 'AriPerez Beauty Studio',
-      short: 'ARI',
-      desc: 'Estudio de belleza con servicios de faciales, depilaciones y tratamientos corporales. Galería de resultados y agenda de citas por WhatsApp.',
-      tag: 'Negocio local · Belleza',
-      dir: 'ari-perez',
-      accent: '#a46ccf',
-      pages: [
-        ['Inicio', 'index.html'],
-        ['Servicios', 'services.html'],
-        ['Galería', 'gallery.html'],
-        ['Quiénes somos', 'about.html'],
-        ['Contacto', 'contact.html'],
       ],
       device: 'desktop',
     },
@@ -109,7 +110,6 @@
   const stageWrap = document.getElementById('stage-wrap')
   const frame = document.getElementById('mock-frame')
   const arrowIndex = document.getElementById('arrow-index')
-  const wash = document.querySelector('.stage-wash')
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   let current = -1
@@ -129,6 +129,7 @@
   frame.addEventListener('load', () => stage.classList.remove('is-loading'))
 
   // ---------- riel de proyectos ----------
+  rail.replaceChildren()
   PROJECTS.forEach((p, i) => {
     const btn = document.createElement('button')
     btn.className = 'rail-item'
@@ -222,9 +223,8 @@
     const p = PROJECTS[i]
     currentPage = p.pages[0][1]
     view.style.setProperty('--accent', p.accent)
-    wash.style.setProperty('--accent', p.accent)
     frame.title = `Vista en vivo de ${p.name}`
-    viewTag.textContent = `54 ESTUDIO · ${p.tag}`
+    viewTag.textContent = `54 ESTUDIO, ${p.tag}`
     viewName.textContent = p.name
     viewDesc.textContent = p.desc
     viewLink.href = `./${p.dir}/index.html`
@@ -301,6 +301,7 @@
   const fromUrl = parseInt(new URLSearchParams(location.search).get('proyecto'), 10)
   const start = Number.isInteger(fromUrl) && fromUrl >= 1 && fromUrl <= PROJECTS.length ? fromUrl - 1 : 0
   current = start
+  document.querySelector('.view-arrows').hidden = false
   paint(current)
   viewName.classList.add('in')
 })()
