@@ -1,0 +1,809 @@
+/* ============================================
+   AriPerez Beauty Studio - Estilos principales
+   Retouches de diseño moderno + accesibilidad WCAG 2.2
+   ============================================ */
+
+/* ---------- Reset y base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #2d2d2d;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Accesibilidad: skip link ---------- */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #000;
+  color: #fff;
+  padding: 8px 16px;
+  z-index: 100;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ---------- Accesibilidad: sr-only ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Accesibilidad: focus visible ---------- */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid #c9a24b;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Accesibilidad: reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Tipografía moderna ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: #1a1a1a;
+}
+
+.display-4 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 768px) {
+  .display-4 {
+    font-size: 1.75rem;
+  }
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+a {
+  color: #c9a24b;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #a88435;
+}
+
+/* ---------- Header / Navbar ---------- */
+.site-header {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 1000;
+}
+
+.site-header.fixed-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.navbar {
+  padding: 0.75rem 1rem;
+}
+
+.navbar-brand .thumb img {
+  max-height: 50px;
+  width: auto;
+}
+
+.navbar-nav .nav-link {
+  color: #2d2d2d;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  transition: color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+  color: #c9a24b;
+}
+
+.navbar-nav .nav-item.active .nav-link {
+  color: #c9a24b;
+  font-weight: 600;
+}
+
+.navbar-toggler {
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.navbar-toggler:focus-visible {
+  outline: 2px solid #c9a24b;
+  outline-offset: 2px;
+}
+
+/* ---------- Hero section ---------- */
+.hero-section {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.hero-section .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.hero-section video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.content-hero {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #ffffff;
+  padding: 2rem;
+  max-width: 800px;
+}
+
+.content-hero .long-dash {
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  opacity: 0.9;
+}
+
+.content-hero h2 {
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  .content-hero h2 {
+    font-size: 1.5rem;
+  }
+  .hero-section {
+    min-height: 50vh;
+  }
+}
+
+/* ---------- Botones ---------- */
+.btn-ari-button {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  background: #c9a24b;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-ari-button:hover,
+.btn-ari-button:focus {
+  background: #a88435;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(201, 162, 75, 0.3);
+}
+
+.btn-ari-button:active {
+  transform: translateY(0);
+}
+
+.btn-ari-white {
+  background: #ffffff;
+  color: #1a1a1a;
+}
+
+.btn-ari-white:hover,
+.btn-ari-white:focus {
+  background: #f0f0f0;
+  color: #1a1a1a;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+/* ---------- Secciones ---------- */
+.section,
+.aboutme,
+.services,
+.testimonials,
+.followme {
+  padding: 3rem 0;
+}
+
+@media (max-width: 768px) {
+  .section,
+  .aboutme,
+  .services,
+  .testimonials,
+  .followme {
+    padding: 2rem 0;
+  }
+}
+
+.fluid-section {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 4rem 0;
+  position: relative;
+}
+
+.fluid-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.fluid-section .row {
+  position: relative;
+  z-index: 1;
+}
+
+.long-color-white {
+  color: #ffffff !important;
+}
+
+/* ---------- Cards de servicios ---------- */
+.ft-arist {
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 1.5rem;
+}
+
+.ft-arist:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.ft-arist__thumb img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.ft-arist__content {
+  padding: 1.5rem;
+}
+
+.arist-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #1a1a1a;
+}
+
+.description {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.content__footer a {
+  color: #c9a24b;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.content__footer a:hover {
+  color: #a88435;
+}
+
+/* ---------- Testimonios ---------- */
+.testimonial {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 2rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.testimonial > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tm-header h4 {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.tm-content p {
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ---------- Galería / Carrusel ---------- */
+.carrousel {
+  padding: 2rem 0;
+}
+
+.ari-layer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.ari-layer .thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.ari-layer:hover .thumb img {
+  transform: scale(1.02);
+}
+
+/* ---------- Galería grid ---------- */
+.my-gallery-item {
+  margin-bottom: 1rem;
+}
+
+.my-gallery-item .ari-layer {
+  cursor: pointer;
+}
+
+.my-gallery-item figcaption {
+  padding: 0.5rem;
+  font-size: 0.85rem;
+  color: #666;
+  text-align: center;
+}
+
+/* ---------- Accordión (servicios) ---------- */
+.accordion .card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.accordion .card-header {
+  background: #f8f8f8;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.accordion .card-header h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.accordion .btn-link {
+  color: #c9a24b;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+}
+
+.accordion .btn-link:hover {
+  color: #a88435;
+}
+
+.accordion .card-body {
+  padding: 1.5rem;
+}
+
+.detail-service {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f0f0f0;
+  list-style: none;
+}
+
+.detail-service:last-child {
+  border-bottom: none;
+}
+
+.detail-service span:first-child {
+  font-weight: 500;
+  color: #2d2d2d;
+}
+
+.detail-service .btn-ari-button {
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+}
+
+ul {
+  padding-left: 0;
+  margin: 0;
+}
+
+/* ---------- Formularios ---------- */
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #2d2d2d;
+  background-color: #ffffff;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: #c9a24b;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(201, 162, 75, 0.15);
+}
+
+.form-control::placeholder {
+  color: #999;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -0.5rem;
+  margin-left: -0.5rem;
+}
+
+.form-row > * {
+  padding-right: 0.5rem;
+  padding-left: 0.5rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #1a1a1a;
+  color: #e0e0e0;
+  padding: 3rem 0 1rem;
+}
+
+.site-footer a {
+  color: #c9a24b;
+}
+
+.site-footer a:hover {
+  color: #d4b86a;
+}
+
+.top-foot {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #333;
+  margin-bottom: 2rem;
+}
+
+.form-mail p {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 1rem;
+}
+
+.form-mail .form-control {
+  background: #2a2a2a;
+  border-color: #333;
+  color: #e0e0e0;
+}
+
+.form-mail .form-control::placeholder {
+  color: #666;
+}
+
+.form-mail input[type="submit"] {
+  background: #c9a24b;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.form-mail input[type="submit"]:hover {
+  background: #a88435;
+}
+
+.brand-foot .thumb img {
+  max-height: 60px;
+  width: auto;
+}
+
+.follow-foot .stext {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #2a2a2a;
+  transition: background 0.2s ease;
+}
+
+.btn-icon:hover {
+  background: #c9a24b;
+}
+
+.middle-foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+}
+
+.middle-foot .nav-link {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.middle-foot .nav-link:hover {
+  color: #c9a24b;
+}
+
+.bottom-foot {
+  padding-top: 1.5rem;
+  border-top: 1px solid #333;
+  text-align: center;
+}
+
+.copy-ari p {
+  color: #666;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.develop span {
+  color: #666;
+  font-size: 0.8rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.develop .thumb img {
+  max-height: 30px;
+  width: auto;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.develop a:hover .thumb img {
+  opacity: 1;
+}
+
+/* ---------- Floating WhatsApp ---------- */
+.float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 30px;
+  right: 30px;
+  background-color: #25d366;
+  color: #FFF;
+  border-radius: 50px;
+  text-align: center;
+  font-size: 30px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.float:hover {
+  transform: scale(1.1);
+}
+
+.my-float {
+  margin-top: 16px;
+}
+
+/* ---------- Utilidades ---------- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.container-fluid {
+  width: 100%;
+  padding: 0 1rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -0.5rem;
+  margin-left: -0.5rem;
+}
+
+.row > * {
+  padding-right: 0.5rem;
+  padding-left: 0.5rem;
+}
+
+.col-12 { flex: 0 0 100%; max-width: 100%; }
+.col-lg-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+.col-lg-6 { flex: 0 0 50%; max-width: 50%; }
+.col-lg-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+.col-lg-9 { flex: 0 0 75%; max-width: 75%; }
+.col-xl-3 { flex: 0 0 25%; max-width: 25%; }
+.col-xl-9 { flex: 0 0 75%; max-width: 75%; }
+
+@media (max-width: 991.98px) {
+  .col-lg-4, .col-lg-6, .col-lg-8, .col-lg-9,
+  .col-xl-3, .col-xl-9 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.d-block { display: block; }
+.d-none { display: none; }
+.mt-5 { margin-top: 3rem; }
+.mt-4 { margin-top: 1.5rem; }
+.mt-3 { margin-top: 1rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+.py-5 { padding-top: 3rem; padding-bottom: 3rem; }
+.py-4 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.pb-4 { padding-bottom: 1.5rem; }
+.pt-5 { padding-top: 3rem; }
+.pb-2 { padding-bottom: 0.5rem; }
+.border { border: 1px solid #e0e0e0; }
+.bg-dark { background-color: #1a1a1a; }
+.bg-secondary-ari { background-color: #2a2a2a; }
+.no-padding-x { padding-left: 0; padding-right: 0; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .navbar-nav {
+    flex-direction: column;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.75rem 1rem;
+  }
+
+  .fluid-section {
+    background-attachment: scroll;
+    padding: 2rem 0;
+  }
+
+  .testimonial {
+    background-attachment: scroll;
+  }
+
+  .float {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 20px;
+    font-size: 24px;
+  }
+
+  .my-float {
+    margin-top: 13px;
+  }
+
+  .detail-service {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .detail-service .btn-ari-button {
+    width: 100%;
+  }
+}
