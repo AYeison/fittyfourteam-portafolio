@@ -170,3 +170,10 @@ a, button, .btn-ari-button, .nav-link, .form-control {
     animation: none;
   }
 }
+
+/* ---------- Logo 54 Estudio en footer: tamaño controlado ---------- */
+.develop .thumb img[src*="54estudio"] {
+  max-height: 30px;
+  width: auto;
+  max-width: 120px;
+}
