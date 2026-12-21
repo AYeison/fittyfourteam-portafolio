@@ -168,3 +168,28 @@ a, button, .btn-ari-button, .nav-link, .form-control {
     -webkit-transform: translate(-50%, -50%);
   }
 }
+
+/* ---------- Footer: [LOGO] 54 ESTUDIO ---------- */
+.dev-54 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.dev-54 .dev-mark {
+  max-height: 24px;
+  width: auto;
+}
+
+.dev-54 .dev-name {
+  color: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.dev-54:hover .dev-name {
+  opacity: 0.8;
+}
