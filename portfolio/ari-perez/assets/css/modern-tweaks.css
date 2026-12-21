@@ -136,41 +136,6 @@ a, button, .btn-ari-button, .nav-link, .form-control {
   color: inherit;
 }
 
-/* ---------- Rotación 360° de iconos sociales ---------- */
-.social-inst:hover span,
-.social-fb:hover span,
-.btn-icon:hover span {
-  transform-origin: center center;
-  animation: icon-spin 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@keyframes icon-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .social-inst:hover span,
-  .social-fb:hover span,
-  .btn-icon:hover span {
-    animation: none;
-  }
-}
-
-/* ---------- Rotación 360° de iconos en sección "Síguenos" ---------- */
-.social-pic:hover .ari-layer img,
-.pic-instagram:hover .thumb img {
-  transform-origin: center center;
-  animation: icon-spin 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .social-pic:hover .ari-layer img,
-  .pic-instagram:hover .thumb img {
-    animation: none;
-  }
-}
-
 /* ---------- Logo 54 Estudio en footer: tamaño controlado ---------- */
 .develop .thumb img[src*="54estudio"] {
   max-height: 30px;
