@@ -142,3 +142,29 @@ a, button, .btn-ari-button, .nav-link, .form-control {
   width: auto;
   max-width: 120px;
 }
+
+/* ---------- Fix: rotación de logos sociales desde su centro ---------- */
+/* Anular rotación del contenedor rectangular */
+.social-pic:hover {
+  transform: none;
+  -webkit-transform: none;
+}
+
+/* Rotar la imagen en su propio centro, manteniendo el translate original */
+.followme .pic-instagram img {
+  transform-origin: center center;
+}
+
+.followme .pic-instagram:hover img,
+.social-pic:hover .pic-instagram img {
+  transform: translate(-50%, -50%) rotate(360deg);
+  -webkit-transform: translate(-50%, -50%) rotate(360deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .followme .pic-instagram:hover img,
+  .social-pic:hover .pic-instagram img {
+    transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+  }
+}
