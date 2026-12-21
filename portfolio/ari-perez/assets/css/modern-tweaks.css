@@ -1,0 +1,137 @@
+/* ============================================
+   AriPerez Beauty Studio — Retoques sutiles
+   Glow up de actualidad sin cambiar la interfaz
+   Cargado después de css/style.css
+   ============================================ */
+
+/* ---------- Transiciones globales suaves ---------- */
+a, button, .btn-ari-button, .nav-link, .form-control {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Botones: elevación sutil al hover ---------- */
+.btn-ari-button {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.btn-ari-button:hover,
+.btn-ari-button:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.btn-ari-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Cards: hover más elegante ---------- */
+.ft-arist,
+.service-card,
+.testimonial {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ft-arist:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Nav links: indicador sutil ---------- */
+.navbar-nav .nav-link {
+  position: relative;
+}
+
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-item.active .nav-link::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* ---------- Imágenes: zoom sutil al hover ---------- */
+.ari-layer .thumb img,
+.ft-arist__thumb img,
+.my-gallery-item .thumb img {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ari-layer:hover .thumb img,
+.ft-arist:hover .ft-arist__thumb img,
+.my-gallery-item figure:hover .thumb img {
+  transform: scale(1.03);
+}
+
+/* ---------- Formularios: focus más elegante ---------- */
+.form-control:focus {
+  border-color: var(--primary, #C9A24B);
+  box-shadow: 0 0 0 3px rgba(201, 162, 75, 0.12);
+  outline: none;
+}
+
+/* ---------- Footer: links más suaves ---------- */
+.site-footer a {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.site-footer a:hover {
+  opacity: 0.8;
+}
+
+/* ---------- Floating WhatsApp: pulso sutil ---------- */
+@keyframes float-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.float:hover {
+  animation: float-pulse 0.6s ease-in-out;
+}
+
+/* ---------- Skip link: animación de entrada ---------- */
+.skip-link:focus {
+  animation: skip-in 0.2s ease-out;
+}
+
+@keyframes skip-in {
+  from { top: -40px; }
+  to { top: 0; }
+}
+
+/* ---------- Respeta prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .ft-arist:hover,
+  .btn-ari-button:hover,
+  .ari-layer:hover .thumb img {
+    transform: none;
+  }
+}
+
+/* ---------- Focus visible para accesibilidad ---------- */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Selection color ---------- */
+::selection {
+  background: rgba(201, 162, 75, 0.3);
+  color: inherit;
+}
