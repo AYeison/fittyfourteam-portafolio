@@ -137,16 +137,10 @@ a, button, .btn-ari-button, .nav-link, .form-control {
 }
 
 /* ---------- Rotación 360° de iconos sociales ---------- */
-.social-inst,
-.social-fb,
-.btn-icon {
-  display: inline-block;
-}
-
 .social-inst:hover span,
 .social-fb:hover span,
 .btn-icon:hover span {
-  display: inline-block;
+  transform-origin: center center;
   animation: icon-spin 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -164,13 +158,9 @@ a, button, .btn-ari-button, .nav-link, .form-control {
 }
 
 /* ---------- Rotación 360° de iconos en sección "Síguenos" ---------- */
-.social-pic .ari-layer img,
-.pic-instagram .thumb img {
-  display: inline-block;
-}
-
 .social-pic:hover .ari-layer img,
 .pic-instagram:hover .thumb img {
+  transform-origin: center center;
   animation: icon-spin 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
