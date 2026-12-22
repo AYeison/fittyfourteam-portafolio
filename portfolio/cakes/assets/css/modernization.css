@@ -224,14 +224,9 @@ select:focus {
   transition: opacity 0.3s ease;
 }
 
-/* Cuando el nav tiene sticky (scroll > 0), el bottom es más visible */
-.page-header:has(nav.sticky)::after {
+/* Cuando el header tiene scrolled (scroll > 0), el bottom es más visible */
+.page-header.scrolled::after {
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent);
 }
 
-/* Fallback para navegadores sin :has() */
-@supports not selector(:has(*)) {
-  .page-header::after {
-    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.25));
-  }
-}
+
