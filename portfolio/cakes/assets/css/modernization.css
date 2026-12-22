@@ -16,8 +16,13 @@ h1, h2, h3, h4, h5, h6,
 .page-header {
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
-  background: rgba(0, 0, 0, 0.15) !important;
+  background: transparent !important;
   box-shadow: none !important;
+  transition: background 0.3s ease;
+}
+
+.page-header.scrolled {
+  background: rgba(0, 0, 0, 0.15) !important;
 }
 
 .page-header .navbar-nav .nav-link {
@@ -207,26 +212,4 @@ select:focus {
   align-items: center !important;
   justify-content: center !important;
 }
-
-/* ---------- Bottom del header se desvanece en el top ---------- */
-/* Cuando el nav NO tiene clase sticky (scroll = 0, header en el top),
-   el bottom del header se desvanece con un gradiente suave. */
-
-.page-header::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 24px;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), transparent);
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-/* Cuando el header tiene scrolled (scroll > 0), el bottom es más visible */
-.page-header.scrolled::after {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent);
-}
-
 
