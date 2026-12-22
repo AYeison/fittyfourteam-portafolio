@@ -1,0 +1,63 @@
+
+
+/* Global Classes */ 
+
+/* Buttons */ 
+a.button.primary-button{background-image: linear-gradient(to left, #fd8adc 0%, #D83EAD  51%,#fd8adc 100%)}
+a.button.primary-button{
+    margin: 10px;
+    padding: 15px 45px;
+    text-align: center;
+    transition: 0.5s;
+    background-size: 200% auto;      
+    box-shadow: 0 0 20px #eee;
+    position: relative;
+    display: inline-block;
+    color: #ffffff;
+    font-family: 'Pattaya', sans-serif !important;
+    font-size: 1.125rem;
+    letter-spacing: 2px;
+    border-radius: 40px;
+    cursor: pointer;
+    text-transform: capitalize;
+}
+
+
+a.button.primary-button:hover{
+    background-position: right center; /* change the direction of the change here */
+            color: #fff;
+            text-decoration: none;
+          }
+
+
+         button.button.primary-button{background-image: linear-gradient(to left, #fd8adc 0%, #D83EAD  51%,#fd8adc 100%)}
+button.button.primary-button{
+    margin: 10px;
+    padding: 15px 45px;
+    text-align: center;
+    transition: 0.5s;
+    background-size: 200% auto;      
+    box-shadow: 0 0 20px #eee;
+    position: relative;
+    display: inline-block;
+    color: #ffffff;
+    font-family: 'Pattaya', sans-serif !important;
+    font-size: 1.125rem;
+    letter-spacing: 2px;
+    border-radius: 40px;
+    cursor: pointer;
+    outline: none;
+    text-transform: capitalize;
+}
+
+button.button.primary-button:hover{
+    background-position: right center; /* change the direction of the change here */
+    text-decoration: none;
+}
+
+@media (max-width:576px){
+    button.button.primary-button{
+        padding: 15px 25px;
+    }
+}
+
