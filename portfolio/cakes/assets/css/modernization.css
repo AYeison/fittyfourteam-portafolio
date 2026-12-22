@@ -184,3 +184,9 @@ select:focus {
 .page-footer .border-top {
   border-color: rgba(255, 255, 255, 0.1) !important;
 }
+
+/* ---------- Restaurar tipografía original del hero ---------- */
+#hero h1,
+#hero h2 {
+  font-family: 'Noto Sans', sans-serif !important;
+}
