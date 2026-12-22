@@ -1,12 +1,12 @@
 # Sitios de proyectos — 54 ESTUDIO
 
-Cuatro sitios estáticos completos para BIOBIO Technology, Alexander Franco Art LLC, Gema Henao Hair Stylist y Venezuelan Treats. La interfaz parte de las versiones anteriores de `portfolio/` y conserva su identidad visual: paleta, tipografía, navegación y orden de secciones.
+Cuatro sitios estáticos completos para BIOBIO Technology, Alexander Franco Art LLC, Luma Studio y Venezuelan Treats. La interfaz parte de las versiones anteriores de `portfolio/` y conserva su identidad visual: paleta, tipografía, navegación y orden de secciones.
 
 ## Sitios incluidos
 
 - **BIOBIO Technology**: portada, catálogo con filtros, ficha de producto, carrito local, nosotros, contacto, privacidad, términos, `robots.txt` y `sitemap.xml`.
 - **Alexander Franco Art LLC**: portada, biografía, galería ampliable, shop con solicitudes de compra, contacto, privacidad, términos, `robots.txt` y `sitemap.xml`.
-- **Gema Henao Hair Stylist**: portada, servicios, depilación láser, quiénes somos, galería, consejos, solicitud de cita, privacidad, términos, `robots.txt` y `sitemap.xml`.
+- **Luma Studio**: portada, servicios, depilación láser, quiénes somos, galería, consejos, solicitud de cita, privacidad, términos, `robots.txt` y `sitemap.xml`.
 - **Venezuelan Treats**: portada, productos, historia, recetas, pedidos, privacidad, términos, `robots.txt` y `sitemap.xml`.
 
 Todos los sitios incluyen metadatos SEO, Open Graph, Twitter Cards, JSON-LD, canonical, imágenes locales, diseño responsive, navegación por teclado, estados de foco, formularios con etiquetas y newsletter.
