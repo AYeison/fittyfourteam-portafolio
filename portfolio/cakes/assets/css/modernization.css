@@ -190,3 +190,17 @@ select:focus {
 #hero h2 {
   font-family: 'Noto Sans', sans-serif !important;
 }
+
+/* ---------- Centrar [LOGO] 54 ESTUDIO en el footer ---------- */
+.page-footer .img_by {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+.page-footer .img_by .dev-54 {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
