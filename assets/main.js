@@ -658,13 +658,21 @@
     return 3.1
   }
 
-  const introDelay = playIntro()
+  let introDelay = 0
+  try {
+    introDelay = playIntro()
+  } catch (e) {
+    // Si el intro falla, remover anim para que el contenido sea visible
+    document.documentElement.classList.remove('anim')
+    console.warn('Intro falló, removiendo anim:', e)
+  }
 
   // Entrada del hero: el isotipo entra con escala, las palabras suben tras
   // su máscara, la línea de la señal se dibuja al final. El estado inicial
   // (oculto) lo pone el CSS bajo html.anim: así no hay destello entre el
   // primer paint y la animación. Los tweens terminan en el estado final y
   // limpian el transform; la opacidad inline (1) queda y pisa la del CSS.
+  try {
   gsap
     .timeline({ defaults: { ease: 'power3.out' }, delay: introDelay })
     .fromTo('.hero-kicker', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.55 }, 0.05)
@@ -685,6 +693,11 @@
       { scaleX: 1, duration: 0.7, ease: 'power2.inOut' },
       '<'
     )
+  } catch (e) {
+    // Si la timeline del hero falla, remover anim para que el contenido sea visible
+    document.documentElement.classList.remove('anim')
+    console.warn('Timeline del hero falló, removiendo anim:', e)
+  }
 
   // Reveals de cards/filas: el CSS los tiene en opacity 0 (html.anim) hasta
   // que entran en viewport; aquí solo se anima hacia el estado visible. Con
