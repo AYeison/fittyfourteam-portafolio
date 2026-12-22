@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>54 ESTUDIO — Estudio de experiencias web</title>
+  <meta name="description" content="54 ESTUDIO construye experiencias web medidas al píxel: demos 3D, sitios estáticos de alto impacto y producto. Portfolio 2026." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0D0D0D" />
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/liv-favicon.svg" />
+  <link rel="icon" type="image/png" href="./assets/brand/liv-isotipo-white.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Fondo vivo: canvas con curvas de nivel + partículas en deriva.
+       Sin JS queda fondo liso; con reduced-motion, un fotograma fijo. -->
+  <div class="topo" aria-hidden="true">
+    <canvas class="topo-canvas"></canvas>
+  </div>
+
+  <!-- Intro del logo (storyboard 3.5s): la activa main.js solo si hay GSAP
+       y no hay reduced-motion; sin JS nunca aparece -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-stage" id="intro-stage">
+      <svg class="intro-mark" viewBox="118 150 708 488" fill="none" aria-hidden="true">
+        <!-- Anillos de expansión de la chispa (desde el punto del separado) -->
+        <circle class="intro-ring" cx="432" cy="256" r="40" stroke="#00D2C4" stroke-width="4" opacity="0"/>
+        <circle class="intro-ring" cx="432" cy="256" r="40" stroke="#6E7582" stroke-width="2.5" opacity="0"/>
+        <circle class="intro-ring" cx="432" cy="256" r="40" stroke="#00D2C4" stroke-width="2.5" opacity="0"/>
+        <!-- Marcas de registro del unveil -->
+        <g class="intro-ticks" stroke="#6E7582" stroke-width="6" stroke-linecap="round">
+          <line x1="130" y1="417" x2="164" y2="417"/>
+          <line x1="472" y1="168" x2="472" y2="204"/>
+          <line x1="770" y1="250" x2="796" y2="224"/>
+          <line x1="812" y1="586" x2="776" y2="586"/>
+        </g>
+        <!-- Símbolo LiV fiel al brand kit: monolinea con esquinas en arco,
+             barra interior del L, punto del separado y V con base curva -->
+        <g class="intro-sym" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+          <path class="p-L" d="M 184,272 L 184,520 A 52,52 0 0,0 236,572 L 380,572 A 52,52 0 0,0 432,520" stroke-width="72" pathLength="100"/>
+          <path class="p-dash" d="M 246,456 L 370,456" stroke-width="36" pathLength="100"/>
+          <path class="p-i" d="M 432,520 L 432,352" stroke-width="72" pathLength="100"/>
+          <path class="p-V" d="M 526,272 L 548,530 A 42,42 0 0,0 588,572 C 610,572 630,554 642,534 L 760,272" stroke-width="72" pathLength="100"/>
+          <path class="p-Vswoosh" d="M 526,272 L 548,530 A 42,42 0 0,0 588,572 C 610,572 630,554 642,534 L 760,272" stroke="#00D2C4" stroke-width="14" pathLength="100"/>
+        </g>
+        <circle class="intro-dot" cx="432" cy="256" r="30" fill="#FFFFFF"/>
+        <circle class="intro-dotglow" cx="432" cy="256" r="34" fill="#00D2C4" opacity="0"/>
+      </svg>
+      <div class="intro-word"><span id="intro-word">54 ESTUDIO</span></div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand-lockup" href="#contenido" aria-label="54 ESTUDIO — inicio">
+      <!-- Isotipo LiV real (PNG del brand kit; proporción 1:1) -->
+      <img class="liv-mark" src="./assets/brand/liv-isotipo-white.svg" alt=""
+           width="34" height="22" />
+      <span class="brand-name">54 ESTUDIO</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-menu" aria-label="Principal">
+      <a href="#estudio">Estudio</a>
+      <a href="#tecnologias">Tecnologías</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#demos">Trabajos</a>
+      <a href="#fundador">Fundador</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contacto" class="nav-cta">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- Navegación lateral de puntos: wayfinding cinemático (escritorio) -->
+  <nav class="dot-nav" aria-label="Secciones de la página">
+    <a href="#hero"><span class="dot-nav-tip mono" aria-hidden="true">Recepción</span></a>
+    <a href="#estudio"><span class="dot-nav-tip mono" aria-hidden="true">Estudio</span></a>
+    <a href="#proceso"><span class="dot-nav-tip mono" aria-hidden="true">Proceso</span></a>
+    <a href="#demos"><span class="dot-nav-tip mono" aria-hidden="true">Trabajos</span></a>
+    <a href="#fundador"><span class="dot-nav-tip mono" aria-hidden="true">Fundador</span></a>
+    <a href="#contacto"><span class="dot-nav-tip mono" aria-hidden="true">Contacto</span></a>
+  </nav>
+
+  <main id="contenido">
+    <!-- Hero: escena de recepción con marco de esquinas -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <span class="hero-glow" aria-hidden="true"></span>
+      <span class="corner c-tl" aria-hidden="true"></span>
+      <span class="corner c-tr" aria-hidden="true"></span>
+      <span class="corner c-bl" aria-hidden="true"></span>
+      <span class="corner c-br" aria-hidden="true"></span>
+      <div class="hero-inner">
+        <p class="hero-kicker mono" data-hero>
+          <span class="kicker-dot" aria-hidden="true"></span>
+          ESTUDIO DE DISEÑO &amp; DESARROLLO WEB — 2026
+        </p>
+        <h1 class="hero-word" id="hero-title">
+          <span class="word-mask"><span class="word-line">Experiencias web</span></span>
+          <span class="word-mask"><span class="word-line">que <em class="word-accent">se recuerdan</em>.</span></span>
+        </h1>
+        <p class="hero-sub" data-hero>Diseñamos y construimos webs que se sienten hechas a mano:
+        3D, scroll narrativo y producto, medidas al píxel. Cada pieza de abajo está viva — entra y recórrela.</p>
+        <div class="hero-cta" data-hero>
+          <a class="btn-gen" href="#demos">Ver trabajos <span aria-hidden="true">→</span></a>
+          <a class="hero-ghost" href="#proceso">Cómo trabajamos</a>
+        </div>
+        <dl class="hero-stats" data-hero>
+          <div class="stat"><dt>04</dt><dd>piezas en vivo</dd></div>
+          <div class="stat"><dt>22</dt><dd>páginas recreadas</dd></div>
+          <div class="stat"><dt>100%</dt><dd>estático, sin build</dd></div>
+        </dl>
+      </div>
+
+      <!-- Marquee de capacidades: banda técnica en movimiento continuo -->
+      <div class="hero-marquee" data-hero aria-hidden="true">
+        <div class="mq-track">
+          <span class="mq-item">SITIOS ESTÁTICOS</span><span class="mq-item">3D WEB</span><span class="mq-item">SCROLL NARRATIVO</span><span class="mq-item">DISEÑO UI</span><span class="mq-item">RECREACIONES</span><span class="mq-item">E-COMMERCE</span><span class="mq-item">DASHBOARDS</span><span class="mq-item">MOTION</span><span class="mq-item">SITIOS ESTÁTICOS</span><span class="mq-item">3D WEB</span><span class="mq-item">SCROLL NARRATIVO</span><span class="mq-item">DISEÑO UI</span><span class="mq-item">RECREACIONES</span><span class="mq-item">E-COMMERCE</span><span class="mq-item">DASHBOARDS</span><span class="mq-item">MOTION</span>
+        </div>
+      </div>
+
+      <div class="hero-cue mono" aria-hidden="true">
+        <span class="cue-label">Recepción</span>
+        <span class="cue-line"></span>
+      </div>
+    </section>
+    <!-- Estudio -->
+    <section class="studio" id="estudio" aria-labelledby="estudio-title">
+      <div class="section-head">
+        <span class="ornament" aria-hidden="true"></span>
+        <h2 class="section-title" id="estudio-title">Un equipo pequeño,<br />piezas a escala completa</h2>
+        <p class="section-note">
+          54 ESTUDIO diseña y construye experiencias web de principio a fin:
+          dirección de arte, código y despliegue. Sin plantillas, sin intermediarios.
+        </p>
+      </div>
+      <ul class="craft-list">
+        <li class="craft-row" data-reveal>
+          <span class="mono craft-n">A</span>
+          <h3 class="craft-name">Experiencias 3D</h3>
+          <p class="craft-desc">WebGL y React Three Fiber: producto configurable, escenas ligeras que cargan rápido y corren en móvil.</p>
+        </li>
+        <li class="craft-row" data-reveal>
+          <span class="mono craft-n">B</span>
+          <h3 class="craft-name">Sitios estáticos</h3>
+          <p class="craft-desc">HTML, CSS y JS medidos. Sin servidores que mantener: rendimiento de primera carga y coste de operación mínimo.</p>
+        </li>
+        <li class="craft-row" data-reveal>
+          <span class="mono craft-n">C</span>
+          <h3 class="craft-name">Motion con criterio</h3>
+          <p class="craft-desc">Scroll narrativo y micro-interacciones que explican, no que decoran. Accesibles y con preferencia de movimiento reducido.</p>
+        </li>
+        <li class="craft-row" data-reveal>
+          <span class="mono craft-n">D</span>
+          <h3 class="craft-name">Producto</h3>
+          <p class="craft-desc">Dashboards y SaaS: densidad de datos legible, estados vacíos y de error cuidados, accesibilidad desde el primer commit.</p>
+        </li>
+      </ul>
+      <a class="section-cta" href="#demos" data-reveal>Ver las demos <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- Tecnologías -->
+    <section class="demos" id="demos" aria-labelledby="demos-title">
+      <div class="section-head">
+        <span class="ornament" aria-hidden="true"></span>
+        <h2 class="section-title" id="demos-title">Nuestros trabajos</h2>
+        <p class="section-note">Una presentación guiada: cada pieza se explora en vivo dentro del escenario, con su contexto al lado.</p>
+      </div>
+
+      <div class="show" data-reveal>
+        <!-- Panel de la presentación: contexto del trabajo activo -->
+        <aside class="show-info" id="show-info" aria-live="polite">
+          <span class="show-kicker mono" id="show-kicker">01 / 03</span>
+          <h3 class="show-name" id="show-name">Nuestros trabajos</h3>
+          <p class="show-desc" id="show-desc">Cuatro sitios completos recreados desde capturas reales: e-commerce de tecnología, portafolio de artista, salón de belleza y dulcería venezolana. Cada uno se recorre en vivo dentro de mockups de dispositivo.</p>
+          <p class="show-meta mono" id="show-meta">3 SITIOS · MULTI-PÁGINA · MOCKUPS DESKTOP/TABLET/MÓVIL</p>
+          <a class="show-link" id="show-link" href="./portfolio/">Abrir la escena <span aria-hidden="true">→</span></a>
+          <!-- Intersticial: una línea de contexto mientras la presentación avanza -->
+          <p class="show-inter mono" id="show-inter" aria-hidden="true"></p>
+        </aside>
+
+        <!-- Escenario 3D -->
+        <div class="reel">
+          <div class="reel-stage">
+            <div class="reel-track" id="reel-track">
+            <a class="reel-item" href="./portfolio/" aria-label="nuestros trabajos — la escena completa del portfolio">
+              <div class="demo-screen">
+                <div class="demo-poster">
+                  <span class="poster-mark" aria-hidden="true">LiV</span>
+                  <span class="mono poster-note">Cargando vista…</span>
+                </div>
+                <!-- Iframe perezoso: el src lo asigna el carrusel cuando la sección
+                     es visible y la tarjeta es centro o vecina -->
+                <iframe title="Vista en vivo de nuestros trabajos — la escena completa del portfolio" loading="lazy"
+                        tabindex="-1" scrolling="no" data-src="./portfolio/"
+                        onload="this.closest('.reel-item').classList.add('live')"></iframe>
+              </div>
+              <!-- Barra de título tipo ventana: marca, pieza y metadatos -->
+              <div class="screen-chrome" aria-hidden="true">
+                <img src="./assets/brand/liv-isotipo-white.svg" alt="" width="18" height="12" loading="lazy" />
+                <span class="chrome-brand">54 ESTUDIO</span>
+                <span class="chrome-sep"></span>
+                <span class="chrome-title">Horizonte de páginas</span>
+                <span class="chrome-meta">Escena · 4 sitios · mockups desktop / tablet / móvil</span>
+                <span class="chrome-dots"><i></i><i></i><i></i></span>
+              </div>
+              <span class="scene-vignette" aria-hidden="true"></span>
+              <span class="scene-frame" aria-hidden="true"></span>
+            </a>
+
+            <a class="reel-item" href="./demos/atelier-noir/" aria-label="ATELIER NOIR — moda editorial en 3D">
+              <div class="demo-screen">
+                <div class="demo-poster">
+                  <span class="poster-mark" aria-hidden="true">LiV</span>
+                  <span class="mono poster-note">Cargando vista…</span>
+                </div>
+                <!-- Iframe perezoso: el src lo asigna el carrusel cuando la sección
+                     es visible y la tarjeta es centro o vecina -->
+                <iframe title="Vista en vivo de ATELIER NOIR — moda editorial en 3D" loading="lazy"
+                        tabindex="-1" scrolling="no" data-src="./demos/atelier-noir/"
+                        onload="this.closest('.reel-item').classList.add('live')"></iframe>
+              </div>
+              <!-- Barra de título tipo ventana: marca, pieza y metadatos -->
+              <div class="screen-chrome" aria-hidden="true">
+                <img src="./assets/brand/liv-isotipo-white.svg" alt="" width="18" height="12" loading="lazy" />
+                <span class="chrome-brand">54 ESTUDIO</span>
+                <span class="chrome-sep"></span>
+                <span class="chrome-title">Atelier Noir — Colección 01</span>
+                <span class="chrome-meta">Demo · WebGL · scroll narrativo</span>
+                <span class="chrome-dots"><i></i><i></i><i></i></span>
+              </div>
+              <span class="scene-vignette" aria-hidden="true"></span>
+              <span class="scene-frame" aria-hidden="true"></span>
+            </a>
+
+            <a class="reel-item" href="./demos/mono/" aria-label="MONO — SaaS de productividad">
+              <div class="demo-screen">
+                <div class="demo-poster">
+                  <span class="poster-mark" aria-hidden="true">LiV</span>
+                  <span class="mono poster-note">Cargando vista…</span>
+                </div>
+                <!-- Iframe perezoso: el src lo asigna el carrusel cuando la sección
+                     es visible y la tarjeta es centro o vecina -->
+                <iframe title="Vista en vivo de MONO — SaaS de productividad" loading="lazy"
+                        tabindex="-1" scrolling="no" data-src="./demos/mono/"
+                        onload="this.closest('.reel-item').classList.add('live')"></iframe>
+              </div>
+              <!-- Barra de título tipo ventana: marca, pieza y metadatos -->
+              <div class="screen-chrome" aria-hidden="true">
+                <img src="./assets/brand/liv-isotipo-white.svg" alt="" width="18" height="12" loading="lazy" />
+                <span class="chrome-brand">54 ESTUDIO</span>
+                <span class="chrome-sep"></span>
+                <span class="chrome-title">MONO — Panel de control</span>
+                <span class="chrome-meta">Demo · SaaS · dashboard oscuro</span>
+                <span class="chrome-dots"><i></i><i></i><i></i></span>
+              </div>
+              <span class="scene-vignette" aria-hidden="true"></span>
+              <span class="scene-frame" aria-hidden="true"></span>
+            </a>
+
+            </div>
+          </div>
+          <div class="show-controls">
+            <button class="reel-arrow" id="reel-prev" aria-label="Trabajo anterior"><span aria-hidden="true">←</span></button>
+            <div class="show-progress" id="show-progress" role="tablist" aria-label="Ir a un trabajo"></div>
+            <button class="reel-arrow" id="reel-next" aria-label="Trabajo siguiente"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+      <a class="section-cta" href="#contacto" data-reveal>Pedir una pieza así <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="tech" id="tecnologias" aria-labelledby="tech-title">
+      <div class="section-head">
+        <span class="ornament" aria-hidden="true"></span>
+        <h2 class="section-title" id="tech-title">Herramientas que ya dominamos</h2>
+        <p class="section-note">Elegimos por problema, no por moda. Estas son las que aparecen una y otra vez en nuestro trabajo.</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-group" data-reveal>
+          <span class="mono tech-cat">3D y motion</span>
+          <ul>
+            <li>Three.js / React Three Fiber</li>
+            <li>GSAP + ScrollTrigger</li>
+            <li>Motion (Framer)</li>
+          </ul>
+        </div>
+        <div class="tech-group" data-reveal>
+          <span class="mono tech-cat">Interfaz</span>
+          <ul>
+            <li>React + Vite</li>
+            <li>HTML / CSS / JS vanilla</li>
+            <li>TypeScript</li>
+          </ul>
+        </div>
+        <div class="tech-group" data-reveal>
+          <span class="mono tech-cat">Entrega</span>
+          <ul>
+            <li>GitHub Pages / hosting estático</li>
+            <li>CI con GitHub Actions</li>
+            <li>Auditoría Lighthouse + axe</li>
+          </ul>
+        </div>
+      </div>
+      <a class="section-cta" href="#proceso" data-reveal>Cómo trabajamos <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- Proceso -->
+    <section class="process" id="proceso" aria-labelledby="proceso-title">
+      <div class="section-head">
+        <span class="ornament" aria-hidden="true"></span>
+        <h2 class="section-title" id="proceso-title">Cuatro pasos, sin cajas negras</h2>
+      </div>
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <span class="mono step-n">Paso 1</span>
+          <h3>Brief</h3>
+          <p>Una conversación y un documento corto: qué es la pieza, para quién y qué debe demostrar.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="mono step-n">Paso 2</span>
+          <h3>Dirección</h3>
+          <p>Propuesta visual cerrada: paleta, tipografía, tono y una escena de referencia antes de escribir código.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="mono step-n">Paso 3</span>
+          <h3>Construcción</h3>
+          <p>Iteraciones semanales con demo navegable. Se ve el avance real, no capturas.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="mono step-n">Paso 4</span>
+          <h3>Entrega</h3>
+          <p>Sitio publicado, código fuente en tu repositorio y una página de medida para cada cifra que el sitio afirme.</p>
+        </li>
+      </ol>
+      <a class="section-cta" href="#demos" data-reveal>Ver el resultado <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- Demos: escenas cinemáticas a pantalla completa -->
+    <!-- Tecnologías -->
+    <section class="tech" id="tecnologias" aria-labelledby="tech-title">
+      <div class="section-head">
+        <span class="ornament" aria-hidden="true"></span>
+        <h2 class="section-title" id="tech-title">Herramientas que ya dominamos</h2>
+        <p class="section-note">Elegimos por problema, no por moda. Estas son las que aparecen una y otra vez en nuestro trabajo.</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-group" data-reveal>
+          <span class="mono tech-cat">3D y motion</span>
+          <ul>
+            <li>Three.js / React Three Fiber</li>
+            <li>GSAP + ScrollTrigger</li>
+            <li>Motion (Framer)</li>
+          </ul>
+        </div>
+        <div class="tech-group" data-reveal>
+          <span class="mono tech-cat">Interfaz</span>
+          <ul>
+            <li>React + Vite</li>
+            <li>HTML / CSS / JS vanilla</li>
+            <li>TypeScript</li>
+          </ul>
+        </div>
+        <div class="tech-group" data-reveal>
+          <span class="mono tech-cat">Entrega</span>
+          <ul>
+            <li>GitHub Pages / hosting estático</li>
+            <li>CI con GitHub Actions</li>
+            <li>Auditoría Lighthouse + axe</li>
+          </ul>
+        </div>
+      </div>
+      <a class="section-cta" href="#proceso" data-reveal>Cómo trabajamos <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- Proceso -->
+    <section class="process" id="proceso" aria-labelledby="proceso-title">
+      <div class="section-head">
+        <span class="ornament" aria-hidden="true"></span>
+        <h2 class="section-title" id="proceso-title">Cuatro pasos, sin cajas negras</h2>
+      </div>
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <span class="mono step-n">Paso 1</span>
+          <h3>Brief</h3>
+          <p>Una conversación y un documento corto: qué es la pieza, para quién y qué debe demostrar.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="mono step-n">Paso 2</span>
+          <h3>Dirección</h3>
+          <p>Propuesta visual cerrada: paleta, tipografía, tono y una escena de referencia antes de escribir código.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="mono step-n">Paso 3</span>
+          <h3>Construcción</h3>
+          <p>Iteraciones semanales con demo navegable. Se ve el avance real, no capturas.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="mono step-n">Paso 4</span>
+          <h3>Entrega</h3>
+          <p>Sitio publicado, código fuente en tu repositorio y una página de medida para cada cifra que el sitio afirme.</p>
+        </li>
+      </ol>
+      <a class="section-cta" href="#demos" data-reveal>Ver el resultado <span aria-hidden="true">→</span></a>
+    </section>
+
+
+    <!-- Marcas (contenido de ejemplo: sustituir por clientes reales) -->
+    <section class="brands" id="marcas" aria-labelledby="marcas-title">
+      <div class="section-head">
+        <span class="ornament" aria-hidden="true"></span>
+        <h2 class="section-title" id="marcas-title">Dónde queremos estar</h2>
+        <p class="section-note">Espacio reservado para los clientes del estudio.</p>
+      </div>
+      <p class="demo-flag mono" data-reveal>Contenido de ejemplo — pendiente de clientes reales</p>
+      <ul class="brand-row" data-reveal>
+        <li><span class="brand-word" aria-label="Cliente de ejemplo">CLIENTE 01</span></li>
+        <li><span class="brand-word" aria-label="Cliente de ejemplo">CLIENTE 02</span></li>
+        <li><span class="brand-word" aria-label="Cliente de ejemplo">CLIENTE 03</span></li>
+        <li><span class="brand-word" aria-label="Cliente de ejemplo">CLIENTE 04</span></li>
+      </ul>
+    </section>
+
+    <!-- Reviews (contenido de ejemplo: sustituir por testimonios reales) -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="section-head">
+        <span class="ornament" aria-hidden="true"></span>
+        <h2 class="section-title" id="reviews-title">Lo que dirán quienes trabajen con nosotros</h2>
+      </div>
+      <p class="demo-flag mono" data-reveal>Contenido de ejemplo — pendiente de testimonios reales</p>
+      <div class="review-grid">
+        <figure class="review" data-reveal>
+          <blockquote>
+            «Espacio reservado para el testimonio de un cliente: qué pidió, qué entregamos y cómo quedó.»
+          </blockquote>
+          <figcaption class="mono">Cliente 01 — [cargo, empresa]</figcaption>
+        </figure>
+        <figure class="review" data-reveal>
+          <blockquote>
+            «Espacio reservado para el segundo testimonio: una frase corta, concreta y verificable.»
+          </blockquote>
+          <figcaption class="mono">Cliente 02 — [cargo, empresa]</figcaption>
+        </figure>
+        <figure class="review" data-reveal>
+          <blockquote>
+            «Espacio reservado para el tercer testimonio. Sin superlativos: hechos.»
+          </blockquote>
+          <figcaption class="mono">Cliente 03 — [cargo, empresa]</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Fundador -->
+    <section class="founder" id="fundador" aria-labelledby="founder-title">
+      <div class="section-head">
+        <span class="ornament" aria-hidden="true"></span>
+        <h2 class="section-title" id="founder-title">Quién está detrás</h2>
+      </div>
+      <div class="founder-card" data-reveal>
+        <div class="founder-portrait">
+          <img src="./assets/founder/yeison-arms.jpg" loading="lazy"
+               alt="Retrato de Yeison Arms, fundador de 54 ESTUDIO"
+               width="640" height="1138" />
+        </div>
+        <div class="founder-info">
+          <h3 class="founder-name">Yeison Arms</h3>
+          <p class="mono founder-role">Desarrollador web · Fundador de 54 ESTUDIO</p>
+          <p class="founder-bio">
+            Desarrollador web desde Venezuela. Técnico en Informática por el
+            Instituto Universitario de Tecnología de los Llanos, con paso por
+            Silvera Enterprises (2019–2021) y práctica autónoma desde entonces.
+          </p>
+          <p class="founder-bio">
+            Su foco actual: aplicaciones web y SaaS con inteligencia artificial,
+            sobre JavaScript, TypeScript, Node, PHP, Rust y PostgreSQL. Fundó
+            54 ESTUDIO para concentrar ese oficio en piezas completas:
+            dirección, código y publicación.
+          </p>
+          <div class="founder-links">
+            <a class="section-cta" href="https://www.linkedin.com/in/yeison-arms-b53388221/" target="_blank" rel="noreferrer">
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+            <a class="section-cta" href="https://github.com/AYeison" target="_blank" rel="noreferrer">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <span class="ornament" aria-hidden="true"></span>
+        <h2 class="section-title" id="faq-title">Antes de escribirnos</h2>
+      </div>
+      <div class="faq-list" data-reveal>
+        <details class="faq-item">
+          <summary>¿Cuánto cuesta una pieza como las demos?</summary>
+          <p>Cada pieza se presupuesta por alcance: número de secciones, si lleva 3D y rondas de revisión. El brief cierra el número antes de empezar.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuánto tarda una demo?</summary>
+          <p>Una portada narrativa: una a dos semanas. Una pieza con 3D y configurador: tres a cinco. El calendario se fija en el paso de dirección.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿El código es nuestro?</summary>
+          <p>Sí. Entregamos el repositorio completo y el sitio publicado a tu nombre. Sin dependencias de servicio propietario para mantenerlo en línea.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Funciona en móvil?</summary>
+          <p>Es el primer criterio de aceptación: cada pieza se prueba a 360, 768 y 1440 píxeles antes de entregar.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Y si ya tengo sitio?</summary>
+          <p>Se puede reconstruir por partes: primero la pieza de entrada, luego las secciones que más conversión aporten.</p>
+        </details>
+      </div>
+      <a class="section-cta" href="#contacto" data-reveal>Hacer otra pregunta <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contacto" aria-labelledby="contacto-title">
+      <span class="ornament" aria-hidden="true"></span>
+      <h2 class="section-title" id="contacto-title">¿Una pieza así para<br />tu producto?</h2>
+      <p class="section-note">
+        Cuota abierta por trimestre. Se responde en menos de dos días laborables.
+      </p>
+      <div class="contact-actions">
+        <a class="btn" href="https://github.com/AYeison/fittyfourteam-portafolio" target="_blank" rel="noreferrer">
+          <span class="btn-roll">
+            <span>Escribir por GitHub</span>
+            <span>Escribir por GitHub</span>
+          </span>
+        </a>
+        <a class="contact-alt" href="mailto:armasyeison54@gmail.com">armasyeison54@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 54 ESTUDIO · Trabajos demostrativos</span>
+    <a href="https://github.com/AYeison/fittyfourteam-portafolio" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"
+          integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"
+          integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
+  <script src="./assets/main.js"></script>
+</body>
+</html>
