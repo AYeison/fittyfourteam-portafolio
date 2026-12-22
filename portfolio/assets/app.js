@@ -23,6 +23,22 @@
       device: 'desktop',
     },
     {
+      name: "Daisy's Amazing Cakes",
+      short: 'CAKES',
+      desc: 'Pastelería artesanal: pasteles de boda, cupcakes, quince y más. Galería de trabajos y pedidos por contacto.',
+      tag: 'Pastelería, Pedidos',
+      dir: 'cakes',
+      accent: '#D83EAD',
+      pages: [
+        ['Inicio', 'index.html'],
+        ['Servicios', 'services.html'],
+        ['Portafolio', 'portafolio.html'],
+        ['Nosotros', 'about.html'],
+        ['Contacto', 'contact.html'],
+      ],
+      device: 'desktop',
+    },
+    {
       name: 'BIOBIO Technology',
       short: 'BIOBIO',
       desc: 'Tienda de tecnología con modo claro/oscuro, búsqueda, filtros, favoritos, carrito local, galería de producto y checkout de demostración.',
