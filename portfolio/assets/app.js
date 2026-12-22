@@ -72,8 +72,8 @@
       device: 'desktop',
     },
     {
-      name: 'Gema Henao Hair Stylist',
-      short: 'GEMA',
+      name: 'Luma Studio',
+      short: 'LUMA',
       desc: 'Salón de belleza y estética: servicios, depilación láser con precios por zona, galería, consejos y contacto. Secciones diagonales en crema.',
       tag: 'Negocio local, Belleza',
       dir: 'gema',
