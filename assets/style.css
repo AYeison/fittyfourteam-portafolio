@@ -1617,3 +1617,28 @@ html.anim .hero-cta > * {
   opacity: 1 !important;
   transform: none !important;
 }
+
+/* ---------- Iconos orientativos de secciones ---------- */
+.craft-icon,
+.tech-icon,
+.step-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--accent, #00D2C4);
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+
+.craft-row,
+.tech-group,
+.step {
+  position: relative;
+}
+
+.craft-icon + .craft-n,
+.tech-icon + .tech-cat,
+.step-icon + .step-n {
+  display: inline-block;
+  margin-left: 8px;
+  vertical-align: middle;
+}
