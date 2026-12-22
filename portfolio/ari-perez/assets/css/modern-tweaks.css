@@ -193,3 +193,11 @@ a, button, .btn-ari-button, .nav-link, .form-control {
 .dev-54:hover .dev-name {
   opacity: 0.8;
 }
+
+/* ---------- Centrar [LOGO] 54 ESTUDIO en el footer ---------- */
+.site-footer .bottom-foot .develop .dev-54 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
