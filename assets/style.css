@@ -1608,3 +1608,12 @@ html.anim .cue-line { transform: scaleX(0); transform-origin: left center; }
   .hero-marquee { bottom: 58px; }
   .mq-item { font-size: 10px; padding: 11px 14px; }
 }
+
+/* ---------- Fallback: CTAs del hero siempre visibles ---------- */
+/* Los CTAs del hero no deben quedar ocultos si la animación GSAP
+   se interrumpe o tiene delay largo. */
+html.anim .hero-cta,
+html.anim .hero-cta > * {
+  opacity: 1 !important;
+  transform: none !important;
+}
