@@ -1,0 +1,172 @@
+/* ============================================
+   Daisy's Amazing Cakes — Modernización media
+   Cargado después de assets/css/style.css
+   Actualiza footer, botones, navbar y cards
+   ============================================ */
+
+/* ---------- Tipografía moderna ---------- */
+body,
+h1, h2, h3, h4, h5, h6,
+.navbar-nav .nav-link,
+.btn {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+/* ---------- Navbar modernizado ---------- */
+.page-header {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+  transition: all 0.2s ease !important;
+  padding: 0.5rem 1rem !important;
+}
+
+.navbar-nav .nav-link:hover {
+  background: rgba(216, 62, 173, 0.08) !important;
+  color: #D83EAD !important;
+}
+
+.navbar-nav .nav-item.active .nav-link {
+  background: rgba(216, 62, 173, 0.12) !important;
+  color: #D83EAD !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- Botones modernizados ---------- */
+.btn,
+.button,
+.primary-button {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.btn-primary,
+.primary-button,
+.button.primary-button {
+  background: linear-gradient(135deg, #D83EAD 0%, #c42a9a 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(216, 62, 173, 0.3) !important;
+}
+
+.btn-primary:hover,
+.primary-button:hover,
+.button.primary-button:hover {
+  background: linear-gradient(135deg, #c42a9a 0%, #a82588 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(216, 62, 173, 0.4) !important;
+}
+
+/* ---------- Cards y secciones modernizadas ---------- */
+.card,
+.service,
+.ftco-section .card {
+  border-radius: 12px !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.card:hover,
+.service:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12) !important;
+  border-color: rgba(216, 62, 173, 0.2) !important;
+}
+
+/* ---------- Formularios modernizados ---------- */
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea,
+select {
+  border-radius: 8px !important;
+  border: 1px solid #e0e0e0 !important;
+  padding: 0.75rem 1rem !important;
+  transition: all 0.2s ease !important;
+}
+
+.form-control:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #D83EAD !important;
+  box-shadow: 0 0 0 3px rgba(216, 62, 173, 0.15) !important;
+  outline: none !important;
+}
+
+/* ============================================================
+   FOOTER MODERNIZADO
+   ============================================================ */
+
+.page-footer {
+  background: linear-gradient(180deg, #1d2434 0%, #0f1420 100%) !important;
+}
+
+/* Barra superior rosa del footer */
+.page-footer > div[style*="#D83EAD"] {
+  background: linear-gradient(135deg, #D83EAD 0%, #c42a9a 100%) !important;
+}
+
+.page-footer h6 {
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Iconos sociales */
+.page-footer .fb-ic,
+.page-footer .li-ic,
+.page-footer .ins-ic {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  transition: all 0.2s ease !important;
+}
+
+.page-footer .fb-ic:hover,
+.page-footer .li-ic:hover,
+.page-footer .ins-ic:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-2px) !important;
+}
+
+.page-footer .fb-ic i,
+.page-footer .li-ic i,
+.page-footer .ins-ic i {
+  margin: 0 !important;
+  font-size: 1.1rem !important;
+}
+
+/* Links del footer */
+.page-footer a:not(.fb-ic):not(.li-ic):not(.ins-ic) {
+  color: rgba(255, 255, 255, 0.7) !important;
+  transition: color 0.2s ease !important;
+}
+
+.page-footer a:not(.fb-ic):not(.li-ic):not(.ins-ic):hover {
+  color: #ffa8e6 !important;
+}
+
+/* Copyright */
+.page-footer .footer-copyright,
+.page-footer .copyright {
+  color: rgba(255, 255, 255, 0.5) !important;
+  font-size: 0.85rem !important;
+}
+
+/* Divider */
+.page-footer hr,
+.page-footer .border-top {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
