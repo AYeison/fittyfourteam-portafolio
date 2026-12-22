@@ -257,14 +257,6 @@
         link: './demos/atelier-noir/',
         hint: 'moda editorial en 3D',
       },
-      {
-        name: 'MONO',
-        desc: 'Producto SaaS de productividad: dashboard oscuro de alta densidad, jerarquía de datos medida y micro-interacciones en cada control.',
-        meta: 'REACT · DASHBOARD · DARK UI',
-        cta: 'Explorar la demo',
-        link: './demos/mono/',
-        hint: 'producto SaaS en modo oscuro',
-      },
     ]
 
     let reelIdx = 0
