@@ -96,8 +96,10 @@ $(document).ready(function(){
   });
 
   window.addEventListener("scroll", function(){
-    var header = document.querySelector("nav");
-    header.classList.toggle("sticky", window.scrollY > 0);
+    var nav = document.querySelector("nav");
+    var header = document.querySelector(".page-header");
+    nav.classList.toggle("sticky", window.scrollY > 0);
+    if (header) header.classList.toggle("scrolled", window.scrollY > 0);
   });
 
   $(document).on('click', 'ul li', function(){
