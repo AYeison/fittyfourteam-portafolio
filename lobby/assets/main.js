@@ -265,14 +265,6 @@
         link: './demos/mono/',
         hint: 'producto SaaS en modo oscuro',
       },
-      {
-        name: 'CASA LUZ',
-        desc: 'Restaurante de autor: hero fotográfico con parallax, carta medida palabra a palabra y una reserva que se siente como entrar al local.',
-        meta: 'PARALLAX · HERO FOTOGRÁFICO · MENÚ',
-        cta: 'Explorar la demo',
-        link: './demos/casa-luz/',
-        hint: 'restaurante de autor',
-      },
     ]
 
     let reelIdx = 0
@@ -321,7 +313,7 @@
     // consume más cuanto más tiempo llevas en él.
     const loadAround = (i) => {
       if (!reelSeen) return
-      const range = window.innerWidth < 760 ? 0 : 1
+      const range = 0  // Optimización: solo cargar el item activo
       items.forEach((el, j) => {
         const f = el.querySelector('iframe')
         if (!f) return
