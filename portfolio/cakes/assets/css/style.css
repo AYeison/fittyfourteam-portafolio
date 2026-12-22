@@ -1533,3 +1533,27 @@ footer .deep-purple.mg-top{
 .section-title p{
   margin: 0 25px;
  }
+/* ---------- Footer: [LOGO] 54 ESTUDIO ---------- */
+.dev-54 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.dev-54 .dev-mark {
+  max-height: 24px;
+  width: auto;
+}
+
+.dev-54 .dev-name {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.dev-54:hover .dev-name {
+  opacity: 0.8;
+}
