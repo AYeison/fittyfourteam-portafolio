@@ -1617,3 +1617,51 @@ html.anim .hero-cta > * {
   opacity: 1 !important;
   transform: none !important;
 }
+
+/* ---------- Cinta de tecnologías (tech marquee) ---------- */
+.tech-marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(13, 13, 13, 0.3);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  padding: 16px 0;
+}
+
+.tm-track {
+  display: flex;
+  width: max-content;
+  animation: tm-drift 40s linear infinite;
+}
+
+.tech-marquee:hover .tm-track { animation-play-state: paused; }
+
+.tm-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  white-space: nowrap;
+  color: var(--meta);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tm-item img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+@keyframes tm-drift {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-track { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .tm-item { font-size: 11px; padding: 6px 14px; }
+  .tm-item img { width: 22px; height: 22px; }
+}
