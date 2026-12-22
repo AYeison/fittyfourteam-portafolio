@@ -186,7 +186,10 @@ select:focus {
 }
 
 /* ---------- Restaurar tipografía original del hero ---------- */
-#hero h1,
+#hero h1 {
+  font-family: 'Pattaya', sans-serif !important;
+}
+
 #hero h2 {
   font-family: 'Noto Sans', sans-serif !important;
 }
