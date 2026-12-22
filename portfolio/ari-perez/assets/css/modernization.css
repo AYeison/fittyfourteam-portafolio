@@ -274,3 +274,38 @@ h1, h2, h3, h4, h5, h6,
 .site-footer .bottom-foot {
   border-color: rgba(255, 255, 255, 0.08) !important;
 }
+
+/* ============================================================
+   CENTRADO DE ELEMENTOS EN FOOTER
+   ============================================================ */
+
+/* Centrar verticalmente el texto del botón submit */
+.site-footer .form-mail input[type="submit"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1 !important;
+}
+
+/* Centrar el logo de AriPerez en el footer */
+.site-footer .brand-foot {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+.site-footer .brand-foot .navbar-brand {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+
+.site-footer .brand-foot .thumb {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
