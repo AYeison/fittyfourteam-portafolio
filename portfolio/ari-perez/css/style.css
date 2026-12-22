@@ -9459,13 +9459,10 @@ sup {
 }
 @media (hover: none) and (pointer: coarse) {
   .hero-section {
-    background-image: url(../assets/img/background-example.png);
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
+    background-image: none;
   }
   .hero-section video {
-    display: none;
+    display: block;
   }
 }
 
