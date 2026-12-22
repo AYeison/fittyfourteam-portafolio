@@ -14,10 +14,24 @@ h1, h2, h3, h4, h5, h6,
 
 /* ---------- Navbar modernizado ---------- */
 .page-header {
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  background: rgba(255, 255, 255, 0.92) !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  box-shadow: none !important;
+}
+
+.page-header .navbar-nav .nav-link {
+  color: #fff !important;
+}
+
+.page-header .navbar-nav .nav-link:hover {
+  background: rgba(216, 62, 173, 0.2) !important;
+  color: #fff !important;
+}
+
+.page-header .navbar-nav .nav-item.active .nav-link {
+  background: rgba(216, 62, 173, 0.3) !important;
+  color: #fff !important;
 }
 
 .navbar-nav .nav-link {
