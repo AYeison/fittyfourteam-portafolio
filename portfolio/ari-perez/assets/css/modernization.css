@@ -172,3 +172,105 @@ h1, h2, h3, h4, h5, h6,
   height: 3px !important;
   border-radius: 2px !important;
 }
+
+/* ============================================================
+   FOOTER MODERNIZADO
+   ============================================================ */
+
+.site-footer {
+  background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%) !important;
+  padding: 4rem 0 2rem !important;
+}
+
+/* Newsletter */
+.site-footer .form-mail p {
+  color: #888 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.15em !important;
+}
+
+.site-footer .form-mail .form-control {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px 0 0 8px !important;
+  color: #fff !important;
+}
+
+.site-footer .form-mail .form-control:focus {
+  border-color: #a46ccf !important;
+  box-shadow: 0 0 0 3px rgba(164, 108, 207, 0.2) !important;
+}
+
+.site-footer .form-mail input[type="submit"] {
+  background: linear-gradient(135deg, #a46ccf, #8b5cf6) !important;
+  border-radius: 0 8px 8px 0 !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.site-footer .form-mail input[type="submit"]:hover {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed) !important;
+}
+
+/* Logo en footer */
+.site-footer .brand-foot .thumb img {
+  max-height: 50px !important;
+  opacity: 0.9 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.site-footer .brand-foot .thumb img:hover {
+  opacity: 1 !important;
+}
+
+/* Iconos sociales */
+.site-footer .btn-icon {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.2s ease !important;
+}
+
+.site-footer .btn-icon:hover {
+  background: #a46ccf !important;
+  border-color: #a46ccf !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Links del footer */
+.site-footer .middle-foot .nav-link {
+  color: #888 !important;
+  font-size: 0.85rem !important;
+  transition: color 0.2s ease !important;
+}
+
+.site-footer .middle-foot .nav-link:hover {
+  color: #a46ccf !important;
+}
+
+/* Copyright */
+.site-footer .copy-ari p {
+  color: #666 !important;
+  font-size: 0.8rem !important;
+}
+
+/* Desarrollado por 54 Estudio */
+.site-footer .develop > span {
+  color: #666 !important;
+  font-size: 0.75rem !important;
+}
+
+.site-footer .dev-54 .dev-name {
+  color: #aaa !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+}
+
+.site-footer .dev-54:hover .dev-name {
+  color: #a46ccf !important;
+}
+
+/* Divider */
+.site-footer .top-foot,
+.site-footer .bottom-foot {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
